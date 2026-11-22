@@ -13,433 +13,336 @@ class _SettingsTabState extends State<SettingsTab> {
     super.initState();
     context.read<SettingsBloc>().add(const LoadSettings());
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      body: BlocConsumer<SettingsBloc, BaseState<UserSettingsModel>>(
-        listener: (context, state) {
-          if (state.metadata['action'] == 'logout') {
-            // Navigate to login — wire to your router
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (_) => BlocProvider(
-                  create: (_) => getIt<LoginBloc>(),
-                  child: const LoginScreen(),
-                ),
-              ),
-            );
-          }
-          if (state.metadata['action'] == 'reset_activation') {
-            // Navigate to activation screen
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (_) => BlocProvider(
-                  create: (context) {
-                    final bloc = getIt<ActivationBloc>();
-                    bloc.initDevice(context);
-                    return bloc;
-                  },
-                  child: const ActivationScreen(),
-                ),
-              ),
-            );
-
-            showCustomSnackBar(context, 'settings.reset_success'.tr());
-
-          }
-        },
-        builder: (context, state) {
-          final user = state.items.isNotEmpty
-              ? state.items.first
-              : const UserSettingsModel();
-          const systemInfo = SystemInfoModel(
-
-            lastSync: 'منذ ٥ دقائق',
-            isConnected: true,
-          );
-
-          return CustomScrollView(
-            slivers: [
-              HomeAppBar(isOnline: context.read<HomeBloc>().isOnline),
-
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // ── Page title ──
-                      Text(
-                        'settings.title'.tr(),
-                        style: AppTextTheme.heading1.copyWith(
-                          color: AppColors.black,
-                        ),
-                      ),
-                      SizedBox(height: 4.h),
-                      Text(
-                        'settings.subtitle'.tr(),
-                        style: AppTextTheme.body2.copyWith(
-                          color: AppColors.grey,
-                        ),
-                      ),
-                      SizedBox(height: 16.h),
-
-                      // ── User profile card ──
-                      UserProfileCard(user: user),
-                      SizedBox(height: 20.h),
-
-                      // ── Account section ──
-                      SettingsSection(
-                        title: 'settings.account'.tr(),
-                        tiles: [
-                          SettingsTile(
-                            icon: Icons.person_outline_rounded,
-                            iconColor: AppColors.mainAppColor,
-                            title: 'settings.user_info'.tr(),
-                            subtitle: user.fullName,
-                            onTap: () {},
-                          ),
-                          SettingsTile(
-                            icon: Icons.storefront_outlined,
-                            iconColor: AppColors.green,
-                            title: 'settings.branch'.tr(),
-                            subtitle: user.branch,
-                            onTap: () {},
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 20.h),
-
-                      // ── System section ──
-                      SettingsSection(
-                        title: 'settings.system'.tr(),
-                        tiles: [
-                          SettingsTile(
-                            icon: Icons.storage_rounded,
-                            iconColor: AppColors.purple,
-                            title: 'settings.update_database'.tr(),
-                            onTap: () => context.read<SettingsBloc>().add(
-                              const UpdateDatabase(),
-                            ),
-                          ),
-                          SettingsTile(
-                            icon: Icons.restart_alt_rounded,
-                            iconColor: Colors.orange,
-                            title: 'settings.reset_activation'.tr(),
-                            subtitle: 'settings.reset_activation_subtitle'.tr(),
-                            onTap: () => _showResetActivationDialog(context),
-                          ),
-                          SettingsTile(
-                            icon: Icons.notifications_outlined,
-                            iconColor: AppColors.secondaryColor,
-                            title: 'settings.notifications'.tr(),
-                            subtitle: 'settings.notifications_enabled'.tr(),
-                            onTap: () => context.read<SettingsBloc>().add(
-                              const ToggleNotifications(),
-                            ),
-                          ),
-                          SettingsTile(
-                            icon: Icons.print_outlined,
-                            iconColor: AppColors.mainAppColor,
-                            title: 'settings.print_settings'.tr(),
-                            onTap: () {},
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 20.h),
-
-                      // ── Info section ──
-                      // SettingsSection(
-                      //   title: 'settings.information'.tr(),
-                      //   tiles: [
-                      //     SettingsTile(
-                      //       icon: Icons.info_outline_rounded,
-                      //       iconColor: AppColors.grey,
-                      //       title: 'settings.about_app'.tr(),
-                      //       subtitle: systemInfo.appVersion,
-                      //       onTap: () {},
-                      //     ),
-                      //   ],
-                      // ),
-                      SizedBox(height: 20.h),
-
-                      // ── System info card ──
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          'settings.system_info'.tr(),
-                          style: AppTextTheme.body2Bold.copyWith(
-                            color: AppColors.black,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 10.h),
-                      SystemInfoCard(info: systemInfo),
-                      SizedBox(height: 24.h),
-
-                      // ── App branding ──
-                      _AppBranding(),
-                      SizedBox(height: 16.h),
-
-                      // ── Logout button ──
-                      _LogoutButton(onTap: () => _showLogoutDialog(context)),
-                      SizedBox(height: 32.h),
-                    ],
+      body: SafeArea(
+        child: BlocConsumer<SettingsBloc, BaseState<UserSettingsModel>>(
+          listener: (context, state) {
+            // Logout navigation is owned by SessionManager (confirm button +
+            // SettingsBloc._onLogout) — no 'logout' branch here. Reset
+            // activation is a SEPARATE operation and navigates to Activation.
+            if (state.metadata['action'] == 'reset_activation') {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => BlocProvider(
+                    create: (context) {
+                      final bloc = getIt<ActivationBloc>();
+                      bloc.initDevice(context);
+                      return bloc;
+                    },
+                    child: const ActivationScreen(),
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+              );
+              showCustomSnackBar(
+                context,
+                'settings.reset_success'.tr(),
+                type: AppSnackBarType.success,
+              );
+            }
+            if (state.status == Status.failure &&
+                state.metadata['action'] == 'reset_activation_failed') {
+              showCustomSnackBar(
+                context,
+                state.errorMessage ?? 'common.error'.tr(),
+                type: AppSnackBarType.error,
+              );
+            }
+          },
+          builder: (context, state) {
+            if (state.status == Status.loading && state.items.isEmpty) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (state.status == Status.failure && state.items.isEmpty) {
+              return _SettingsError(
+                onRetry: () =>
+                    context.read<SettingsBloc>().add(const LoadSettings()),
+              );
+            }
+            final user = state.items.isNotEmpty
+                ? state.items.first
+                : const UserSettingsModel();
+            return _SettingsBody(user: user);
+          },
+        ),
       ),
     );
   }
 }
 
-void _showLogoutDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    builder: (_) => AlertDialog(
-      backgroundColor: AppColors.whiteColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-      title: Text(
-        'common.logout_confirmation'.tr(),
-        textAlign: TextAlign.center,
-        style: AppTextTheme.body2Bold.copyWith(color: AppColors.black),
-      ),
-      content: Icon(Icons.logout_rounded, size: 48.sp, color: AppColors.red),
-      actions: [
-        Row(
-          children: [
-            Expanded(
-              child: TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(
-                  'common.cancel'.tr(),
-                  style: AppTextTheme.body2.copyWith(color: AppColors.grey),
-                ),
-              ),
-            ),
-            Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.red,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  elevation: 0,
-                ),
-                onPressed: () {
-                  Navigator.pushReplacement(context,
-                      MaterialPageRoute(builder: (_) => BlocProvider(
-                        create: (_) => getIt<LoginBloc>(),
-                        child: const LoginScreen(),
-                      )));
+class _SettingsBody extends StatelessWidget {
+  final UserSettingsModel user;
+  const _SettingsBody({required this.user});
 
-                },
-                child: Text(
-                  'common.confirm'.tr(),
-                  style: AppTextTheme.body2Bold.copyWith(
-                    color: AppColors.white,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
-    ),
-  );
-}
-void _showResetActivationDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    builder: (dialogContext) {
-      return AlertDialog(
-        backgroundColor: AppColors.whiteColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        contentPadding: EdgeInsets.all(24.w),
-        title: Column(
+  /// Content width cap on tablets; phones use the full width.
+  static const double maxContentWidth = 720;
+
+  @override
+  Widget build(BuildContext context) {
+    final gap = SizedBox(height: 20.h);
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: maxContentWidth),
+        child: ListView(
+          key: const ValueKey('settings_list'),
+          padding: EdgeInsetsDirectional.fromSTEB(16.w, 16.h, 16.w, 32.h),
           children: [
-            Container(
-              width: 64.w,
-              height: 64.w,
-              decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.restart_alt_rounded,
-                color: Colors.orange,
-                size: 34.sp,
-              ),
+            // ── Header ──
+            Text(
+              'settings.title'.tr(),
+              style: AppTextTheme.heading2.copyWith(color: AppColors.textDark),
+            ),
+            SizedBox(height: 2.h),
+            Text(
+              'settings.subtitle'.tr(),
+              style: AppTextTheme.caption.copyWith(color: AppColors.textMuted),
             ),
             SizedBox(height: 16.h),
-            Text(
-              'settings.reset_activation_title'.tr(),
-              textAlign: TextAlign.center,
-              style: AppTextTheme.body1Bold.copyWith(
-                color: AppColors.black,
-              ),
+
+            // ── Identity (real session data only) ──
+            UserProfileCard(user: user),
+            gap,
+
+            // ── Account (display-only, real session data) ──
+            SettingsSection(
+              title: 'settings.account'.tr(),
+              tiles: [
+                SettingsTile(
+                  icon: Icons.person_outline_rounded,
+                  title: 'settings.username'.tr(),
+                  subtitle: user.username.isNotEmpty ? user.username : '—',
+                ),
+                SettingsTile(
+                  icon: Icons.badge_outlined,
+                  title: 'settings.role'.tr(),
+                  subtitle: user.role.isNotEmpty ? user.role.tr() : '—',
+                ),
+                SettingsTile(
+                  icon: Icons.storefront_outlined,
+                  title: 'settings.branch'.tr(),
+                  subtitle: user.branch.isNotEmpty ? user.branch : '—',
+                ),
+              ],
             ),
+            gap,
+
+            // ── Preferences: language ──
+            SettingsSection(
+              title: 'settings.preferences'.tr(),
+              tiles: [
+                SettingsTile(
+                  key: const ValueKey('settings_language_tile'),
+                  icon: Icons.language_rounded,
+                  title: 'settings.language'.tr(),
+                  subtitle: 'settings.language_subtitle'.tr(),
+                  trailing: SettingsValueBadge(
+                    text: currentLanguageName(context),
+                  ),
+                  onTap: () => showLanguageSheet(context),
+                ),
+              ],
+            ),
+            gap,
+
+            // ── Printing ──
+            SettingsSection(
+              title: 'settings.printing'.tr(),
+              tiles: [
+                SettingsTile(
+                  icon: Icons.receipt_long_outlined,
+                  title: 'settings.receipt_designer'.tr(),
+                  subtitle: 'settings.receipt_designer_subtitle'.tr(),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const PrintSettingsScreen(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            gap,
+
+            // ── Application ──
+            SettingsSection(
+              title: 'settings.application'.tr(),
+              tiles: [
+                SettingsTile(
+                  icon: Icons.info_outline_rounded,
+                  title: 'settings.app_version'.tr(),
+                  trailing: Text(
+                    _versionText(),
+                    textDirection: TextDirection.ltr,
+                    style: AppTextTheme.caption.copyWith(
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ),
+                SettingsTile(
+                  icon: Icons.quiz_outlined,
+                  title: 'settings.faq'.tr(),
+                  subtitle: 'settings.faq_subtitle'.tr(),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const FaqScreen()),
+                  ),
+                ),
+                SettingsTile(
+                  icon: Icons.support_agent_rounded,
+                  title: 'settings.support'.tr(),
+                  subtitle: 'settings.support_subtitle'.tr(),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SupportScreen()),
+                  ),
+                ),
+              ],
+            ),
+            gap,
+
+            // ── Session (dangerous actions in red) ──
+            SettingsSection(
+              title: 'settings.session'.tr(),
+              tiles: [
+                SettingsTile(
+                  key: const ValueKey('settings_reset_activation_tile'),
+                  icon: Icons.restart_alt_rounded,
+                  title: 'settings.reset_activation'.tr(),
+                  subtitle: 'settings.reset_activation_subtitle'.tr(),
+                  destructive: true,
+                  onTap: () => _confirmResetActivation(context),
+                ),
+                SettingsTile(
+                  key: const ValueKey('settings_logout_tile'),
+                  icon: Icons.logout_rounded,
+                  title: 'settings.logout'.tr(),
+                  destructive: true,
+                  onTap: () => _confirmLogout(context),
+                ),
+              ],
+            ),
+            SizedBox(height: 24.h),
+
+            _AppFooter(version: _versionText()),
           ],
         ),
-        content: Text(
-          'settings.reset_activation_message'.tr(),
-          textAlign: TextAlign.center,
-          style: AppTextTheme.body2.copyWith(
-            color: AppColors.grey,
-            height: 1.5,
-          ),
-        ),
-        actionsPadding: EdgeInsets.fromLTRB(
-          16.w,
-          0,
-          16.w,
-          16.h,
-        ),
-        actions: [
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => Navigator.pop(dialogContext),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(
-                      color: AppColors.backgroundColor,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    padding: EdgeInsets.symmetric(
-                      vertical: 13.h,
-                    ),
-                  ),
-                  child: Text(
-                    'common.cancel'.tr(),
-                    style: AppTextTheme.body2Bold.copyWith(
-                      color: AppColors.grey,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pop(dialogContext);
+      ),
+    );
+  }
 
-                    context.read<SettingsBloc>().add(
-                      const ResetActivationRequested(),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    padding: EdgeInsets.symmetric(
-                      vertical: 13.h,
-                    ),
-                  ),
-                  child: Text(
-                    'settings.reset'.tr(),
-                    style: AppTextTheme.body2Bold.copyWith(
-                      color: AppColors.whiteColor,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      );
-    },
-  );
+  String _versionText() {
+    if (user.appVersion.isEmpty) return 'settings.version_unavailable'.tr();
+    return user.buildNumber.isNotEmpty
+        ? '${user.appVersion} (${user.buildNumber})'
+        : user.appVersion;
+  }
 }
-// ── App Branding ─────────────────────────────────────────────────────────────
-class _AppBranding extends StatelessWidget {
+
+class _SettingsError extends StatelessWidget {
+  final VoidCallback onRetry;
+  const _SettingsError({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(24.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.error_outline_rounded,
+              size: 48,
+              color: AppColors.red,
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              'settings.load_error'.tr(),
+              textAlign: TextAlign.center,
+              style: AppTextTheme.body2.copyWith(color: AppColors.textMuted),
+            ),
+            SizedBox(height: 16.h),
+            FilledButton(onPressed: onRetry, child: Text('common.retry'.tr())),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// App identity + version. "TheOne POS" is the product (brand) name, not
+/// translatable UI copy.
+class _AppFooter extends StatelessWidget {
+  final String version;
+  const _AppFooter({required this.version});
+
+  static const String productName = 'TheOne POS';
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Container(
-          width: 72.w,
-          height: 72.w,
+          width: 52,
+          height: 52,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.whiteColor,
             image: DecorationImage(
               image: AssetImage(AppAssets.appLogo),
               fit: BoxFit.contain,
             ),
             shape: BoxShape.circle,
-            border: Border.all(color: AppColors.tealAccentColor, width: 3),
+            border: Border.all(color: AppColors.line),
           ),
         ),
-        SizedBox(height: 12.h),
-        Text(
-          'The One POS',
-          style: AppTextTheme.titleSmallBold.copyWith(color: AppColors.black),
-        ),
-        SizedBox(height: 4.h),
-        Text(
-          'home.pos_subtitle'.tr(),
-          style: AppTextTheme.body2.copyWith(color: AppColors.grey),
-        ),
-        SizedBox(height: 4.h),
-        Text(
-          'settings.app_description'.tr(),
-          style: AppTextTheme.caption.copyWith(color: AppColors.grey),
-          textAlign: TextAlign.center,
-        ),
-        SizedBox(height: 12.h),
-        Divider(color: AppColors.backgroundColor, thickness: 1),
         SizedBox(height: 8.h),
         Text(
+          productName,
+          style: AppTextTheme.body2Bold.copyWith(color: AppColors.textDark),
+        ),
+        Text(
+          version,
+          textDirection: TextDirection.ltr,
+          style: AppTextTheme.caption.copyWith(color: AppColors.textMuted),
+        ),
+        SizedBox(height: 4.h),
+        Text(
           'settings.copyright'.tr(),
-          style: AppTextTheme.caption.copyWith(color: AppColors.grey),
+          style: AppTextTheme.caption.copyWith(color: AppColors.textMuted),
+          textAlign: TextAlign.center,
         ),
       ],
     );
   }
 }
 
-// ── Logout Button ─────────────────────────────────────────────────────────────
-class _LogoutButton extends StatelessWidget {
-  final VoidCallback onTap;
+// ── Logout → the ONE centralized SessionManager.logout() (Phase-02) ──
+Future<void> _confirmLogout(BuildContext context) async {
+  final ok = await AppDialog.confirm(
+    context,
+    title: 'common.logout_confirmation'.tr(),
+    icon: Icons.logout_rounded,
+    destructive: true,
+  );
+  // Does NOT deactivate the device.
+  if (ok) getIt<SessionManager>().logout();
+}
 
-  const _LogoutButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14.r),
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(vertical: 16.h),
-        decoration: BoxDecoration(
-          color: AppColors.redBg,
-          borderRadius: BorderRadius.circular(14.r),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.logout_rounded, color: AppColors.red, size: 20.sp),
-            SizedBox(width: 8.w),
-            Text(
-              'settings.logout'.tr(),
-              style: AppTextTheme.body2Bold.copyWith(color: AppColors.red),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+// ── Device reset / deactivation — SEPARATE from logout. ──
+Future<void> _confirmResetActivation(BuildContext context) async {
+  final bloc = context.read<SettingsBloc>();
+  final ok = await AppDialog.confirm(
+    context,
+    title: 'settings.reset_activation_title'.tr(),
+    message: 'settings.reset_activation_message'.tr(),
+    confirmLabel: 'settings.reset'.tr(),
+    icon: Icons.restart_alt_rounded,
+    destructive: true,
+  );
+  if (ok) bloc.add(const ResetActivationRequested());
 }

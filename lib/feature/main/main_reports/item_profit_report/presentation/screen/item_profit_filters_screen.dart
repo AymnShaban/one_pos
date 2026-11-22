@@ -3,12 +3,13 @@
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../../../core/services/service_locator/services_imports.dart';
-import '../../../shared/widget/loading_overlay.dart';
+import '../../../../../../core/widgets/state_views/state_views.dart';
 import '../../item_profit_import.dart';
 
 import '../widget/bootom_bar.dart';
 
 import '../widget/filter_content_widget.dart';
+import 'package:one_pos/core/widgets/feedback/feedback.dart';
 
 class ItemProfitScreen extends StatelessWidget {
   const ItemProfitScreen({super.key});
@@ -19,12 +20,12 @@ class ItemProfitScreen extends StatelessWidget {
       providers: [
         BlocProvider<BranchesBloc>(
           create: (_) => BranchesBloc(
-            dataSource: getIt<BranchesDataSource>(),
+            dataSource: getIt<ReportsLookupDataSource>(),
           )..add(LoadBranches()),
         ),
         BlocProvider<ItemProfitBloc>(
           create: (_) => ItemProfitBloc(
-            dataSource: getIt<ItemProfitDataSource>(),
+            dataSource: getIt<MainReportsDataSource>(),
           ),
         ),
       ],
@@ -82,12 +83,8 @@ class _ItemProfitFiltersScreenState extends State<ItemProfitFiltersScreen> {
     final branchState = context.read<BranchesBloc>().state;
 
     if (branchState.selectedBranchIds.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('select_branch'.tr()),
-          backgroundColor: Colors.red,
-        ),
-      );
+      AppSnackBar.show(context, 'select_branch'.tr(),
+          type: AppSnackBarType.warning);
       return;
     }
 
@@ -173,13 +170,8 @@ class _ItemProfitFiltersScreenState extends State<ItemProfitFiltersScreen> {
         }
 
         if (state.status == Status.failure && state.errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.errorMessage!),
-              backgroundColor: Colors.red,
-              duration: const Duration(seconds: 3),
-            ),
-          );
+          AppSnackBar.show(context, state.errorMessage!,
+              type: AppSnackBarType.error);
         }
       },
       builder: (context, state) {
@@ -212,7 +204,7 @@ class _ItemProfitFiltersScreenState extends State<ItemProfitFiltersScreen> {
           return Stack(
             children: [
               content,
-              const ReportsLoadingOverlay(),
+              const AppLoadingOverlay(),
             ],
           );
         }

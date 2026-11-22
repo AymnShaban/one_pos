@@ -1,6 +1,6 @@
 import '../../item_movement_balance_import.dart';
 class ItemMovementBalanceBloc extends Bloc<ItemMovementBalanceEvent, BaseState<ItemMovementBalanceResponseModel>> {
-  final ItemMovementBalanceDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   ItemMovementBalanceBloc({required this.dataSource})
       : super(const BaseState<ItemMovementBalanceResponseModel>()) {
@@ -18,7 +18,7 @@ class ItemMovementBalanceBloc extends Bloc<ItemMovementBalanceEvent, BaseState<I
       data: null,
     ));
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getItemMovementBalanceReport(event.request);
 
     result.fold(
           (failure) => emit(

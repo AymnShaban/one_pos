@@ -43,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: BlocListener<LoginBloc, BaseState<String>>(
         listener: (context, state) {
           if (state.status == Status.success) {
-            showCustomSnackBar(context, 'auth.login_success'.tr());
+            showCustomSnackBar(context, 'auth.login_success'.tr(), type: AppSnackBarType.success);
             Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(
@@ -78,8 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
               context,
               state.errorMessage == 'no_configuration_found'
                   ? 'auth.no_configuration_found'.tr()
-                  : 'auth.please_check_your_phone_number_and_password'.tr(),
-            );
+                  : 'auth.please_check_your_phone_number_and_password'.tr(), type: AppSnackBarType.error);
           }
         },
         child: SafeArea(

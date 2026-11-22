@@ -74,10 +74,7 @@ abstract class AppColors {
   static const gold = Color(0xFFE8A33D);
   static const goldLight = Color(0xFFF2B955);
 
-
   static const greenDark = Color(0xFF158A49);
-
-
 
   static const ink = Color(0xFF1F2A3C);
   static const muted = Color(0xFF8892A0);
@@ -100,15 +97,12 @@ abstract class AppColors {
   static const navyGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [navyLight, navyMid, navyDark],
+    colors: [mainAppColor, brand, brandDark],
   );
   // ── Gradients ────────────────────────────────────
   static const LinearGradient headerGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      brand,
-      brandDark,
-    ],
+    colors: [brand, brandDark],
   );
 }

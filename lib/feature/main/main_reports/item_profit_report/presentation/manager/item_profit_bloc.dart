@@ -2,7 +2,7 @@
 import '../../item_profit_import.dart';
 
 class ItemProfitBloc extends Bloc<ItemProfitEvent, BaseState<ItemProfitResponseModel>> {
-  final ItemProfitDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   ItemProfitBloc({required this.dataSource})
       : super(const BaseState<ItemProfitResponseModel>()) {
@@ -20,7 +20,7 @@ class ItemProfitBloc extends Bloc<ItemProfitEvent, BaseState<ItemProfitResponseM
       data: null,
     ));
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getItemProfitReport(event.request);
 
     result.fold(
           (failure) => emit(

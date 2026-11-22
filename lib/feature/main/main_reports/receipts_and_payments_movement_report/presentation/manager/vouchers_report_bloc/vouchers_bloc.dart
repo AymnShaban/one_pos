@@ -1,6 +1,6 @@
 import '../../../receipts_and_payments_movement_report_import.dart';
 class VouchersBloc extends Bloc<VouchersEvent, VouchersState> {
-  final VouchersDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   VouchersBloc({required this.dataSource}) : super(const VouchersState()) {
     on<LoadVouchersReport>(_onLoadVouchersReport);
@@ -20,7 +20,7 @@ class VouchersBloc extends Bloc<VouchersEvent, VouchersState> {
       ),
     );
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getVouchersReport(event.request);
 
     result.fold(
           (failure) => emit(

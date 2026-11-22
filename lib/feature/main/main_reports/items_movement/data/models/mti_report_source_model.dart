@@ -1,4 +1,3 @@
-import '../../items_movement_import.dart';
 class MTIReportSourceModel {
   final String name;
   final int supposeType;

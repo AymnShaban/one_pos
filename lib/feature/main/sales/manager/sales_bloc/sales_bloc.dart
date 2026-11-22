@@ -56,6 +56,10 @@ class SalesBloc extends Bloc<SalesEvent, BaseState<ItemModel>> {
   Future<void> _onLoadMore(
       LoadMoreProducts event, Emitter<BaseState<ItemModel>> emit) async {
     if (!_isReady) return;
+    // API-004: the products endpoint is NOT paginated yet (see
+    // SalesDataSourceImpl.getProducts) — the first page already holds the
+    // whole list, so asking for "more" would append the same list again.
+    if (!SalesDataSourceImpl.isServerPaginated) return;
     await _paginationHandler.fetchData(
       (page, limit, [params]) => _dataSource.getProducts(
         page: page,

@@ -1,6 +1,4 @@
-
 import '../../../../invoice_profit_imports.dart';
-
 
 class CustomersState extends Equatable {
   final Status status;
@@ -19,7 +17,7 @@ class CustomersState extends Equatable {
     if (selectedCustomerId == null) return null;
     try {
       return customers.firstWhere(
-            (customer) => customer.acID == selectedCustomerId,
+        (customer) => customer.acID == selectedCustomerId,
       );
     } catch (e) {
       return null;
@@ -32,6 +30,7 @@ class CustomersState extends Equatable {
     int? selectedCustomerId,
     String? errorMessage,
     bool clearSelected = false,
+    bool clearError = false,
   }) {
     return CustomersState(
       status: status ?? this.status,
@@ -39,7 +38,7 @@ class CustomersState extends Equatable {
       selectedCustomerId: clearSelected
           ? null
           : (selectedCustomerId ?? this.selectedCustomerId),
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
     );
   }
 

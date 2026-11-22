@@ -9,6 +9,13 @@ class InvoiceDetailsModel extends Equatable {
   final DateTime? invoiceDate;
   final int? invoiceTypeId;
   final String? customerName;
+
+  /// Optional customer contact / delivery details used by the Default Invoice.
+  /// Parsed tolerantly when the backend sends them; null otherwise, in which
+  /// case the receipt simply omits the row (nothing is fabricated).
+  final String? customerPhone;
+  final String? deliveryAddress;
+  final String? orderStatus;
   final int payingType;
   final double totalValue;
   final double totalDiscount;
@@ -29,6 +36,9 @@ class InvoiceDetailsModel extends Equatable {
     this.invoiceDate,
     this.invoiceTypeId,
     this.customerName,
+    this.customerPhone,
+    this.deliveryAddress,
+    this.orderStatus,
     this.payingType = 0,
     this.totalValue = 0,
     this.totalDiscount = 0,
@@ -60,6 +70,26 @@ class InvoiceDetailsModel extends Equatable {
       invoiceDate: DateTime.tryParse(json['invoiceDate']?.toString() ?? ''),
       invoiceTypeId: (json['invoiceTypeID'] as num?)?.toInt(),
       customerName: json['customerName'] as String?,
+      customerPhone: _firstText(json, const [
+        'customerPhone',
+        'customerMobile',
+        'customerTel',
+        'phone',
+        'mobile',
+      ]),
+      deliveryAddress: _firstText(json, const [
+        'deliveryAddress',
+        'customerAddress',
+        'shippingAddress',
+        'address',
+      ]),
+      orderStatus: _firstText(json, const [
+        'deliveryStatusName',
+        'deliveryStatus',
+        'orderStatusName',
+        'orderStatus',
+        'statusName',
+      ]),
       payingType: (json['payingType'] as num?)?.toInt() ?? 0,
       totalValue: (json['totalValue'] as num?)?.toDouble() ?? 0,
       totalDiscount: (json['totalDiscount'] as num?)?.toDouble() ?? 0,
@@ -74,6 +104,15 @@ class InvoiceDetailsModel extends Equatable {
       payWays: parse('salesInvoicePayWays', InvoiceDetailsPayWay.fromJson),
       discounts: parse('salesInvoiceDiscounts', InvoiceDetailsDiscount.fromJson),
     );
+  }
+
+  /// First non-empty string value among [keys], or null.
+  static String? _firstText(Map<String, dynamic> json, List<String> keys) {
+    for (final k in keys) {
+      final v = json[k];
+      if (v is String && v.trim().isNotEmpty) return v.trim();
+    }
+    return null;
   }
 
   @override

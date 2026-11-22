@@ -2,7 +2,7 @@
 import '../../../../invoice_profit_imports.dart';
 
 class EmployeesBloc extends Bloc<EmployeesEvent, EmployeesState> {
-  final EmployeesDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   EmployeesBloc({required this.dataSource}) : super(const EmployeesState()) {
     on<LoadEmployees>(_onLoadEmployees);

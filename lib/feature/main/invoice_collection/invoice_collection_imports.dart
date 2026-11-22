@@ -6,6 +6,7 @@ import 'package:equatable/equatable.dart';
 import '../../../core/constant/end_points.dart';
 import '../../../core/helper/helper.dart';
 import '../../../core/widgets/custom_snack_bar.dart';
+import '../../../core/widgets/state_views/state_views.dart';
 import '../basket/basket_imports.dart' show
     CustomerAccountModel,
     CustomerSearchDialog;

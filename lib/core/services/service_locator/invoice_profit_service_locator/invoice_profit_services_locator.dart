@@ -1,129 +1,36 @@
-
-import '../../../../feature/main/main_reports/invoices_profit/data/datasource/bill_revenue_report_datasource.dart';
 import '../../../../feature/main/main_reports/invoices_profit/invoice_profit_imports.dart';
 
 class InvoiceProfitServiceLocator {
   static Future<void> init({required GetIt getIt}) async {
-    // Data Sources
-    getIt.registerLazySingleton<ParentAccountsDataSource>(
-          () => ParentAccountsDataSourceImpl(
-       getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<CustomersDataSource>(
-          () => CustomersDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<EmployeesDataSource>(
-          () => EmployeesDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<CostCentersDataSource>(
-          () => CostCentersDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<CurrenciesDataSource>(
-          () => CurrenciesDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<UsersDataSource>(
-          () => UsersDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<BranchesDataSource>(
-          () => BranchesDataSourceImpl(
-        getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<PayWaysDataSource>(
-          () => PayWaysDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-
-    getIt.registerLazySingleton<BillSourcesDataSource>(
-          () => BillSourcesDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-    getIt.registerLazySingleton<InvoiceProfitDataSource>(
-          () => InvoiceProfitDataSourceImpl(
-        genericDataSource: getIt<GenericDataSource>(),
-      ),
-    );
-
-
-    // Blocs
     getIt.registerFactory<ParentAccountsBloc>(
-          () => ParentAccountsBloc(
-        dataSource: getIt<ParentAccountsDataSource>(),
-      ),
+      () => ParentAccountsBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<CustomersBloc>(
-          () => CustomersBloc(
-        dataSource: getIt<CustomersDataSource>(),
-      ),
+      () => CustomersBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<EmployeesBloc>(
-          () => EmployeesBloc(
-        dataSource: getIt<EmployeesDataSource>(),
-      ),
+      () => EmployeesBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<CostCentersBloc>(
-          () => CostCentersBloc(
-        dataSource: getIt<CostCentersDataSource>(),
-      ),
+      () => CostCentersBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<CurrenciesBloc>(
-          () => CurrenciesBloc(
-        dataSource: getIt<CurrenciesDataSource>(),
-      ),
+      () => CurrenciesBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<UsersBloc>(
-          () => UsersBloc(
-        dataSource: getIt<UsersDataSource>(),
-      ),
+      () => UsersBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<BranchesBloc>(
-          () => BranchesBloc(
-        dataSource: getIt<BranchesDataSource>(),
-      ),
+      () => BranchesBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<PayWaysBloc>(
-          () => PayWaysBloc(
-        dataSource: getIt<PayWaysDataSource>(),
-      ),
+      () => PayWaysBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
-
     getIt.registerFactory<BillSourcesBloc>(
-          () => BillSourcesBloc(
-        dataSource: getIt<BillSourcesDataSource>(),
-      ),
+      () => BillSourcesBloc(dataSource: getIt<ReportsLookupDataSource>()),
     );
     getIt.registerFactory<InvoiceProfitBloc>(
-          () => InvoiceProfitBloc(
-        dataSource: getIt<InvoiceProfitDataSource>(),
-      ),
+      () => InvoiceProfitBloc(dataSource: getIt<MainReportsDataSource>()),
     );
-
   }
 }

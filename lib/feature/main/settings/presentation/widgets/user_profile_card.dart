@@ -1,138 +1,122 @@
 part of '../../settings_imports.dart';
 
+/// Compact identity card at the top of Settings, built only from the real
+/// session ([UserSettingsModel]): name, role, branch, username and last login.
+/// Empty fields are omitted — nothing is fabricated.
 class UserProfileCard extends StatelessWidget {
   final UserSettingsModel user;
   const UserProfileCard({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
+    final meta = [
+      if (user.role.isNotEmpty) user.role.tr(),
+      if (user.branch.isNotEmpty) user.branch,
+    ].join(' · ');
     return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(20.w),
+      key: const ValueKey('settings_profile_card'),
+      padding: EdgeInsetsDirectional.fromSTEB(14.w, 14.h, 14.w, 14.h),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [AppColors.mainAppColor, AppColors.tealAccentColor],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: AppColors.line),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.textDark.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Top row: name + avatar
           Row(
             children: [
-              // Avatar
               Container(
-                width: 70.w,
-                height: 70.w,
-                decoration: BoxDecoration(
+                width: 52,
+                height: 52,
+                decoration: const BoxDecoration(
+                  color: AppColors.backgroundColor2,
                   shape: BoxShape.circle,
-                  color: AppColors.white.withValues(alpha: 0.25),
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.person_outline_rounded,
-                  color: AppColors.white,
-                  size: 36.sp,
+                  color: AppColors.mainAppColor,
+                  size: 28,
                 ),
               ),
-              SizedBox(width: 16.w),
-              // Name + role + branch
+              SizedBox(width: 14.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      user.fullName,
-                      style: AppTextTheme.titleSmallBold.copyWith(
-                        color: AppColors.white,
+                      user.fullName.isNotEmpty ? user.fullName : '—',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextTheme.body1Bold.copyWith(
+                        color: AppColors.textDark,
                       ),
                     ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      user.role,
-                      style: AppTextTheme.body2.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.85),
+                    if (meta.isNotEmpty)
+                      Text(
+                        meta,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextTheme.caption.copyWith(
+                          color: AppColors.textMuted,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 2.h),
-                    Text(
-                      user.branch,
-                      style: AppTextTheme.caption.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.7),
+                    if (user.username.isNotEmpty)
+                      Text(
+                        '@${user.username}',
+                        textDirection: TextDirection.ltr,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextTheme.caption.copyWith(
+                          color: AppColors.mainAppColor,
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
             ],
           ),
-          SizedBox(height: 16.h),
-
-          // Divider
-          Divider(color: AppColors.white.withValues(alpha: 0.3), height: 1),
-          SizedBox(height: 14.h),
-
-          // Bottom row: last login + online badge
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'settings.last_login'.tr(),
-                    style: AppTextTheme.labelMedium11.copyWith(
-                      color: AppColors.white.withValues(alpha: 0.7),
-                    ),
+          if (user.lastLogin.isNotEmpty) ...[
+            SizedBox(height: 12.h),
+            Divider(height: 1, thickness: 1, color: AppColors.line),
+            SizedBox(height: 10.h),
+            Row(
+              children: [
+                Icon(
+                  Icons.schedule_rounded,
+                  size: 16,
+                  color: AppColors.textMuted,
+                ),
+                SizedBox(width: 6.w),
+                Text(
+                  '${'settings.last_login'.tr()}: ',
+                  style: AppTextTheme.caption.copyWith(
+                    color: AppColors.textMuted,
                   ),
-                  Text(
+                ),
+                Expanded(
+                  child: Text(
                     user.lastLogin,
+                    textDirection: TextDirection.ltr,
+                    textAlign: TextAlign.start,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: AppTextTheme.caption.copyWith(
-                      color: AppColors.white,
+                      color: AppColors.textDark,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                ],
-              ),
-              // Online toggle badge
-              Container(
-                padding:
-                EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: AppColors.white.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(20.r),
                 ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 8.w,
-                      height: 8.w,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: user.isOnline
-                            ? AppColors.green
-                            : AppColors.redDynamic,
-                      ),
-                    ),
-                    SizedBox(width: 6.w),
-                    Text(
-                      user.isOnline
-                          ? 'settings.online'.tr()
-                          : 'settings.offline'.tr(),
-                      style: AppTextTheme.caption.copyWith(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Last login
-
-            ],
-          ),
+              ],
+            ),
+          ],
         ],
       ),
     );

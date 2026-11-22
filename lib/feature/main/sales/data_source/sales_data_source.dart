@@ -14,6 +14,10 @@ class SalesDataSourceImpl implements SalesDataSource {
 
   SalesDataSourceImpl(this._genericDataSource);
 
+  /// Flip to true once the endpoint accepts page/pageSize (and pass them
+  /// below). While false, SalesBloc never requests a second page (API-004).
+  static const bool isServerPaginated = false;
+
   @override
   Future<Either<Failure, List<ItemModel>>> getProducts({
     required int page,

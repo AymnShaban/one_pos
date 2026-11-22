@@ -32,8 +32,9 @@ export '../../main_reports/shared/branches/branches_import.dart';
 // Data
 export 'data/models/branch_profit_request_model.dart';
 export 'data/models/branch_profit_response_model.dart';
-export 'data/datasource/branch_profit_datasource.dart';
 
 // Bloc
 export 'presentation/manager/bloc/branch_profit_bloc.dart';
 export 'presentation/manager/bloc/branch_profit_event.dart';
+export '../shared/data/reports_lookup_data_source.dart';
+export '../shared/data/reports_data_source.dart';

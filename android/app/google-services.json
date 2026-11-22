@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "991923128551",
+    "project_id": "theoneaipos",
+    "storage_bucket": "theoneaipos.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:991923128551:android:5cd7f57e0ad71a9ace3a42",
+        "android_client_info": {
+          "package_name": "com.TheOneSystem.TheOneAppPos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7GFnAPXD5mTx9NsRCxCRc3hfFFQJnyiE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

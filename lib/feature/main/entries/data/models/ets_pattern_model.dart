@@ -1,4 +1,3 @@
-import  '../../entries_imports.dart';
 class EtsPatternModel {
   final int? frmNum;
   final String? arName;

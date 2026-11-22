@@ -61,10 +61,12 @@ class InvoicesBloc extends Bloc<InvoicesEvent, BaseState<InvoiceModel>> {
         errorMessage: failure.message,
       )),
           (_) {
-        final updated = state.items
-            .where((inv) => inv.invoiceId != event.invoiceId)
-            .toList();
-        emit(state.copyWith(status: Status.success, items: updated));
+        // Remove from the handler's list too, so a later load-more does not
+        // bring the deleted invoice back (API-011).
+        _paginationHandler.removeWhere(
+          (inv) => inv.invoiceId == event.invoiceId,
+        );
+        emit(state.copyWith(status: Status.success));
       },
     );
   }

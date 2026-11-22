@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../core/constant/end_points.dart';
 import '../../../core/helper/helper.dart';
+import '../../../core/permissions/permissions.dart';
 
 part 'manager/invoice_setup_bloc/invoice_setup_bloc.dart';
 part 'manager/invoice_setup_bloc/invoice_setup_event.dart';

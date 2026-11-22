@@ -27,19 +27,19 @@ void main() {
 
     final json = request.toJson();
 
-    expect(json['InvoiceID'], 2);
-    expect(json['InvoiceDate'], "2026/04/23");
-    expect(json['CompanyBranchID'], 1);
-    expect(json['PayingType'], 0);
-    expect(json['CurrencyID'], 1);
-    expect(json['Rate'], 1);
-    expect(json['CustomerID'], 60);
-    expect(json['Createdby'], "مدير");
-    expect(json['TotalValue'], 90);
-    expect(json['TotalAddition'], 0);
-    expect(json['TotalDiscount'], 0);
-    expect(json['FinalValue'], 90);
-    expect(json['Remainder'], 0);
-    expect(json['PrePaid'], 90);
+    expect(json['invoiceID'], 2);
+    expect(json['invoiceDate'], "2026/04/23");
+    expect(json['companyBranchID'], 1);
+    expect(json['payingType'], 0);
+    expect(json['currencyID'], 1);
+    expect(json['rate'], 1);
+    expect(json['customerID'], 60);
+    expect(json['createdBy'], "مدير");
+    expect(json['totalValue'], 90);
+    expect(json['totalAddition'], 0);
+    expect(json['totalDiscount'], 0);
+    expect(json['finalValue'], 90);
+    expect(json['remainder'], 0);
+    expect(json['prePaid'], 90);
   });
 }

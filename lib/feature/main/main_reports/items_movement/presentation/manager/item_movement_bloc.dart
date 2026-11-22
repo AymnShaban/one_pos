@@ -4,7 +4,7 @@ class ItemMovementBloc extends Bloc<
     ItemMovementEvent,
     BaseState<ItemMovementResponseModel>
 > {
-  final ItemMovementDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   ItemMovementBloc({
     required this.dataSource,
@@ -32,7 +32,7 @@ class ItemMovementBloc extends Bloc<
       ),
     );
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getItemMovementReport(event.request);
 
     result.fold(
           (failure) {

@@ -77,27 +77,54 @@ extension CheckoutButtonExt on _BasketPosSummaryState {
     final user = getIt<IUserCache>().getUserModel();
 
     if (basketState.items.isEmpty) {
-      showCustomSnackBar(context, 'cart_is_empty'.tr());
+      showCustomSnackBar(context, 'cart_is_empty'.tr(), type: AppSnackBarType.warning);
       return;
     }
     if (setupState.selectedPattern == null) {
-      showCustomSnackBar(context, 'Please select an invoice pattern');
+      showCustomSnackBar(context, 'Please select an invoice pattern', type: AppSnackBarType.warning);
       return;
     }
     if (setupState.selectedCurrency == null) {
-      showCustomSnackBar(context, 'Please select a currency');
+      showCustomSnackBar(context, 'Please select a currency', type: AppSnackBarType.warning);
       return;
     }
     if (user == null) {
-      showCustomSnackBar(context, 'User not authenticated');
+      showCustomSnackBar(context, 'User not authenticated', type: AppSnackBarType.error);
       return;
     }
+    // Phase-03 (D-03): defense in depth — never submit a negative invoice
+    // total. The UI already clamps the discount, so this should be unreachable;
+    // it guards against any future path that could compute a negative value.
+    final totalPaid = _payments.fold<double>(
+      0,
+      (sum, p) => sum + (p['amount'] as double),
+    );
+    switch (BasketCheckout.validate(
+      branchId: selectedBranch?.branchId,
+      finalValue: finalValue,
+      totalPaid: totalPaid,
+      hasCustomer: _selectedAccount != null,
+    )) {
+      case CheckoutBlocker.noBranch:
+        // POS-015: never post to a default branch silently.
+        showCustomSnackBar(context, 'checkout.select_branch'.tr(),
+            type: AppSnackBarType.warning);
+        return;
+      case CheckoutBlocker.negativeTotal:
+        showCustomSnackBar(context, 'common.error'.tr(),
+            type: AppSnackBarType.error);
+        return;
+      case CheckoutBlocker.unpaidWithoutCustomer:
+        // POS-007: an unpaid / partly paid invoice needs a customer account.
+        showCustomSnackBar(context, 'checkout.customer_required_for_credit'.tr(),
+            type: AppSnackBarType.warning);
+        return;
+      case null:
+        break;
+    }
 
-    final items = basketState.items
-        .asMap()
-        .entries
-        .map((e) => e.value.toCartItem(rowNumber: e.key + 1))
-        .toList();
+    // POS-001: rows reconcile with the header total (offer lines are split).
+    final items = BasketCheckout.buildItems(basketState.items);
 
     // Map the entered payments to the API receipt model.
     final payWays = _payments.map((p) {
@@ -121,7 +148,7 @@ extension CheckoutButtonExt on _BasketPosSummaryState {
       // binding to null → "The invoice field is required." Verified against
       // the working Swagger cURL, which sends `2026-07-08`.
       invoiceDate: DateFormat('yyyy-MM-dd', 'en_US').format(DateTime.now()),
-      companyBranchId: selectedBranch?.branchId ?? 1,
+      companyBranchId: selectedBranch!.branchId,
       remainder: remaining,
       currencyId: setupState.selectedCurrency!.currencyId,
       currencyRate: setupState.selectedCurrency!.rate,

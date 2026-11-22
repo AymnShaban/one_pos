@@ -35,7 +35,6 @@ class CartItemsTable extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // ── Header ──
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
             decoration: BoxDecoration(
@@ -56,7 +55,6 @@ class CartItemsTable extends StatelessWidget {
             ),
           ),
 
-          // ── Rows ──
           ...active.asMap().entries.map((entry) {
             final i    = entry.key;
             final item = entry.value;
@@ -84,7 +82,6 @@ class CartItemsTable extends StatelessWidget {
   }
 }
 
-// ── Header Cell ───────────────────────────────────────────────────────────────
 class _HeaderCell extends StatelessWidget {
   final String text;
   final int flex;
@@ -107,7 +104,6 @@ class _HeaderCell extends StatelessWidget {
   }
 }
 
-// ── Cart Row ──────────────────────────────────────────────────────────────────
 class _CartRow extends StatelessWidget {
   final CartItemModel item;
   final int index;
@@ -141,7 +137,6 @@ class _CartRow extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
         child: Row(
           children: [
-            // Name — tap for note
             Expanded(
               flex: 3,
               child: GestureDetector(
@@ -157,7 +152,6 @@ class _CartRow extends StatelessWidget {
               ),
             ),
 
-            // Discount — tap to edit
             Expanded(
               flex: 2,
               child: GestureDetector(
@@ -172,7 +166,6 @@ class _CartRow extends StatelessWidget {
               ),
             ),
 
-            // Quantity
             Expanded(
               flex: 1,
               child: Text(
@@ -185,7 +178,6 @@ class _CartRow extends StatelessWidget {
               ),
             ),
 
-            // Price — tap to edit
             Expanded(
               flex: 2,
               child: GestureDetector(
@@ -202,7 +194,6 @@ class _CartRow extends StatelessWidget {
               ),
             ),
 
-            // Line total
             Expanded(
               flex: 2,
               child: Text(
@@ -213,7 +204,6 @@ class _CartRow extends StatelessWidget {
               ),
             ),
 
-            // Stock
             Expanded(
               flex: 2,
               child: Text(
@@ -224,7 +214,6 @@ class _CartRow extends StatelessWidget {
               ),
             ),
 
-            // Delete button
             GestureDetector(
               onTap: onRemove,
               child: Icon(
@@ -239,17 +228,15 @@ class _CartRow extends StatelessWidget {
     );
   }
 
-  // ── Dialogs ─────────────────────────────────────────────────────────────
   void _showPriceDialog(
       BuildContext context, double current, int idx) {
-    final ctrl = TextEditingController(text: current.toString());
     showDialog(
       context: context,
       builder: (_) => _EditDialog(
         title: 'new_invoice.edit_item_price'.tr(),
-        controller: ctrl,
-        onConfirm: () {
-          final v = double.tryParse(ctrl.text);
+        initialValue: current.toString(),
+        onConfirm: (text) {
+          final v = double.tryParse(text);
           if (v != null) onPriceEdit(idx, v);
         },
       ),
@@ -258,15 +245,14 @@ class _CartRow extends StatelessWidget {
 
   void _showDiscountDialog(
       BuildContext context, num current, int idx) {
-    final ctrl = TextEditingController(text: current.toString());
     showDialog(
       context: context,
       builder: (_) => _EditDialog(
-        title:      'new_invoice.edit_discount_percent'.tr(),
-        controller: ctrl,
-        suffix:     '%',
-        onConfirm: () {
-          final v = num.tryParse(ctrl.text);
+        title:        'new_invoice.edit_discount_percent'.tr(),
+        initialValue: current.toString(),
+        suffix:       '%',
+        onConfirm: (text) {
+          final v = num.tryParse(text);
           if (v != null) onDiscountEdit(idx, v);
         },
       ),
@@ -275,99 +261,14 @@ class _CartRow extends StatelessWidget {
 
   void _showNoteDialog(
       BuildContext context, String current, int idx) {
-    final ctrl = TextEditingController(text: current);
     showDialog(
       context: context,
       builder: (_) => _EditDialog(
-        title:      'new_invoice.add_note'.tr(),
-        controller: ctrl,
-        isText:     true,
-        onConfirm:  () => onNoteEdit(idx, ctrl.text),
+        title:        'new_invoice.add_note'.tr(),
+        initialValue: current,
+        isText:       true,
+        onConfirm:    (text) => onNoteEdit(idx, text),
       ),
-    );
-  }
-}
-
-// ── Edit Dialog ───────────────────────────────────────────────────────────────
-class _EditDialog extends StatelessWidget {
-  final String title;
-  final TextEditingController controller;
-  final String? suffix;
-  final bool isText;
-  final VoidCallback onConfirm;
-
-  const _EditDialog({
-    required this.title,
-    required this.controller,
-    required this.onConfirm,
-    this.suffix,
-    this.isText = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: AppColors.whiteColor,
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r)),
-      title: Text(title,
-          style: AppTextTheme.body2Bold.copyWith(color: AppColors.black)),
-      content: TextField(
-        controller: controller,
-        keyboardType:
-        isText ? TextInputType.text : TextInputType.number,
-        decoration: InputDecoration(
-          suffixText: suffix,
-          border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r)),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8.r),
-            borderSide:
-            BorderSide(color: AppColors.mainAppColor, width: 2),
-          ),
-        ),
-      ),
-      actions: [
-        Row(
-          children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () => Navigator.pop(context),
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: AppColors.mainAppColor),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r)),
-                ),
-                child: Text(
-                  'common.cancel'.tr(),
-                  style: AppTextTheme.caption
-                      .copyWith(color: AppColors.mainAppColor),
-                ),
-              ),
-            ),
-            SizedBox(width: 8.w),
-            Expanded(
-              child: ElevatedButton(
-                onPressed: () {
-                  onConfirm();
-                  Navigator.pop(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mainAppColor,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8.r)),
-                  elevation: 0,
-                ),
-                child: Text(
-                  'common.confirm'.tr(),
-                  style: AppTextTheme.caption
-                      .copyWith(color: AppColors.white),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 }

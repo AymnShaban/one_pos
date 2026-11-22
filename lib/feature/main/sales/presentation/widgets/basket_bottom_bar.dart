@@ -35,7 +35,8 @@ class BasketBottomBar extends StatelessWidget {
                     BlocProvider.value(value: getIt<BasketBloc>()),
                     BlocProvider.value(value: setupBloc),
                     BlocProvider.value(value: branchBloc),
-                    BlocProvider.value(value: getIt<NewInvoiceBloc>()),
+                    // ARCH-004: NewInvoiceBloc is a factory — let the provider own (and close) it.
+                    BlocProvider(create: (_) => getIt<NewInvoiceBloc>()),
                   ],
                   child: const BasketScreen(),
                 ),
@@ -71,17 +72,23 @@ class BasketBottomBar extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                       Icon(Icons.shopping_basket_rounded, color: Colors.white, size: 18.sp),
-                       SizedBox(width: 8.w),
-                       Text(
+                      Icon(
+                        Icons.shopping_basket_rounded,
+                        color: Colors.white,
+                        size: 18.sp,
+                      ),
+                      SizedBox(width: 8.w),
+                      Text(
                         '$totalItems',
-                        style: AppTextTheme.body2Bold.copyWith(color: Colors.white),
+                        style: AppTextTheme.body2Bold.copyWith(
+                          color: Colors.white,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(width: 16.w),
-                
+
                 // Basket Info
                 Expanded(
                   child: Column(
@@ -108,10 +115,16 @@ class BasketBottomBar extends StatelessWidget {
                 // Navigate text/icon
                 Text(
                   'view_basket'.tr(),
-                  style: AppTextTheme.labelMedium11Bold.copyWith(color: Colors.white),
+                  style: AppTextTheme.labelMedium11Bold.copyWith(
+                    color: Colors.white,
+                  ),
                 ),
                 SizedBox(width: 4.w),
-                const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 14),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: Colors.white,
+                  size: 14,
+                ),
               ],
             ),
           ),
@@ -120,5 +133,3 @@ class BasketBottomBar extends StatelessWidget {
     );
   }
 }
-
-

@@ -1,7 +1,7 @@
 import '../../../expense_analysis_imports.dart';
 
 class ExpenseAccountsBloc extends Bloc<ExpenseAccountsEvent, ExpenseAccountsState> {
-  final ExpenseAccountsDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   ExpenseAccountsBloc({required this.dataSource})
       : super(const ExpenseAccountsState()) {

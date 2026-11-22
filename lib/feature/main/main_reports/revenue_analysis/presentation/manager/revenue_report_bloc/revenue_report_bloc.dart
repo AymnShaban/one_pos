@@ -1,7 +1,7 @@
 import '../../../revenue_analysis_import.dart';
 
 class RevenueReportBloc extends Bloc<RevenueReportEvent, RevenueReportState> {
-  final RevenueReportDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   RevenueReportBloc({required this.dataSource})
       : super(const RevenueReportState()) {
@@ -19,7 +19,7 @@ class RevenueReportBloc extends Bloc<RevenueReportEvent, RevenueReportState> {
       clearReport: true,
     ));
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getRevenueReport(event.request);
 
     result.fold(
           (failure) => emit(

@@ -1,7 +1,7 @@
 import '../../../branches_import.dart';
 
 class BranchesBloc extends Bloc<BranchesEvent, BranchesState> {
-  final BranchesDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   BranchesBloc({required this.dataSource})
       : super(const BranchesState()) {

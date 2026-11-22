@@ -8,7 +8,14 @@ abstract interface class IBasket {
   Future<void> setBasketItemQuantity(ItemModel item, int quantity);
 
   Future<List<ItemModel>> getBasketItems();
-  Future<void> deleteBasketItem(int productId, String barCode);
+
+  /// With [matchUnit], only the line of that unit size is affected (POS-019).
+  Future<void> deleteBasketItem(
+    int productId,
+    String barCode, {
+    num? unitValue,
+    bool matchUnit = false,
+  });
 
   /// Replaces the stored line for [item] (matched by product + barcode) with
   /// the given snapshot — used for inline edits of quantity / price / discount.

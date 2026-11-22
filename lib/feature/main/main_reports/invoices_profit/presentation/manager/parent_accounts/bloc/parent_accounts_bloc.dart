@@ -1,7 +1,6 @@
-import '../../../../data/datasource/parent_accounts_datasource.dart';
 import '../../../../invoice_profit_imports.dart';
 class ParentAccountsBloc extends Bloc<ParentAccountsEvent, ParentAccountsState> {
-  final ParentAccountsDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   ParentAccountsBloc({required this.dataSource})
       : super(const ParentAccountsState()) {

@@ -3,7 +3,7 @@ class MaterialGroupMotionReportSourceBloc
     extends Bloc<
         MaterialGroupMotionReportSourceEvent,
         MaterialGroupMotionReportSourceState> {
-  final MaterialGroupMotionReportSourceDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   MaterialGroupMotionReportSourceBloc({
     required this.dataSource,

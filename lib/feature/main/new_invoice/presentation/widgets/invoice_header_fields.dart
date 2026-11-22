@@ -22,10 +22,8 @@ class InvoiceHeaderFields extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
           child: Column(
             children: [
-              // ── Row 1: Seller + Pattern ──────────────────────────────────
               Row(
                 children: [
-                  // Seller (read-only)
                   Expanded(
                     child: _LabeledField(
                       label: 'new_invoice.seller'.tr(),
@@ -49,14 +47,13 @@ class InvoiceHeaderFields extends StatelessWidget {
                   ),
                   SizedBox(width: 10.w),
 
-                  // Pattern dropdown
                   Expanded(
                     child: _LabeledField(
                       label: isPriceQuote
                           ? 'new_invoice.price_quote_pattern'.tr()
                           : 'new_invoice.pattern'.tr(),
                       child: colState.patternsStatus == Status.loading
-                          ? _LoadingField()
+                          ? const AppLoadingField()
                           : _StyledDropdown<InvoicePatternModel>(
                         value: colState.selectedPattern,
                         hint: isPriceQuote
@@ -94,17 +91,15 @@ class InvoiceHeaderFields extends StatelessWidget {
               ),
               SizedBox(height: 8.h),
 
-              // ── Row 2: Branch + Currency ─────────────────────────────────
               Row(
                 children: [
-                  // Branch dropdown — sourced from the shared [BranchBloc].
                   Expanded(
                     child: _LabeledField(
                       label: 'new_invoice.branch'.tr(),
                       child: BlocBuilder<BranchBloc, BaseState<BranchModel>>(
                         builder: (context, bs) {
                           if (bs.status == Status.loading) {
-                            return _LoadingField();
+                            return const AppLoadingField();
                           }
                           final branchBloc = context.read<BranchBloc>();
                           return _StyledDropdown<BranchModel>(
@@ -126,8 +121,6 @@ class InvoiceHeaderFields extends StatelessWidget {
                             onChanged: (b) {
                               if (b != null) {
                                 branchBloc.add(SelectBranchById(b.branchId));
-                                // Branch change → reload patterns for that
-                                // branch (BranchBloc no longer owns it).
                                 context.read<InvoiceSetupBloc>().add(
                                       LoadPatternsByBranch(
                                         branchId: b.branchId,
@@ -146,12 +139,11 @@ class InvoiceHeaderFields extends StatelessWidget {
                   ),
                   SizedBox(width: 10.w),
 
-                  // Currency dropdown
                   Expanded(
                     child: _LabeledField(
                       label: 'new_invoice.currency'.tr(),
                       child: colState.currenciesStatus == Status.loading
-                          ? _LoadingField()
+                          ? const AppLoadingField()
                           : _StyledDropdown<CurrencyModel>(
                         value: colState.selectedCurrency,
                         hint: 'new_invoice.currency'.tr(),
@@ -199,7 +191,6 @@ class InvoiceHeaderFields extends StatelessWidget {
   }
 }
 
-// ── Labeled Field ─────────────────────────────────────────────────────────────
 class _LabeledField extends StatelessWidget {
   final String label;
   final Widget child;
@@ -222,7 +213,6 @@ class _LabeledField extends StatelessWidget {
   }
 }
 
-// ── Styled Dropdown ───────────────────────────────────────────────────────────
 class _StyledDropdown<T> extends StatelessWidget {
   final T? value;
   final String hint;
@@ -239,7 +229,7 @@ class _StyledDropdown<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<T>(
-      initialValue:      value,        // ← fixed: was initialValue
+      initialValue:      value,
       isExpanded: true,
       decoration: InputDecoration(
         filled:    true,
@@ -266,31 +256,6 @@ class _StyledDropdown<T> extends StatelessWidget {
       items:     items,
       onChanged: onChanged,
       style:     AppTextTheme.caption.copyWith(color: AppColors.black),
-    );
-  }
-}
-
-// ── Loading placeholder ───────────────────────────────────────────────────────
-class _LoadingField extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 40.h,
-      decoration: BoxDecoration(
-        color:        AppColors.backgroundColor,
-        borderRadius: BorderRadius.circular(8.r),
-        border:       Border.all(color: Colors.grey.shade300),
-      ),
-      child: Center(
-        child: SizedBox(
-          width: 16.w,
-          height: 16.w,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: AppColors.mainAppColor,
-          ),
-        ),
-      ),
     );
   }
 }

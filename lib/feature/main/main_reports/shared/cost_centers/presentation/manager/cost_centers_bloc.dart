@@ -1,6 +1,6 @@
 import '../../../shared_imports.dart';
 class CostCentersBloc extends Bloc<CostCentersEvent, CostCentersState> {
-  final CostCentersDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   CostCentersBloc({required this.dataSource}) : super(const CostCentersState()) {
     on<LoadCostCenters>(_onLoadCostCenters);

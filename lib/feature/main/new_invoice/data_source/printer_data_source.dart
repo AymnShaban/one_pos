@@ -23,6 +23,33 @@ class PrinterDataSourceImpl implements PrinterDataSource {
   bool _isBuiltInPrinter = false;
   bool _builtInConnected = false;
 
+  /// PRN-003: an unreachable / powered-off printer must not leave the print
+  /// sheet "busy" forever.
+  static const Duration connectTimeout = Duration(seconds: 10);
+  static const Duration writeTimeout = Duration(seconds: 30);
+
+  /// Runs a printer plugin call with a timeout and maps the outcome to the
+  /// data-source result. `false`, a timeout or an exception are failures —
+  /// never retried here (a retry after a partial write would print part of
+  /// the receipt twice, PRN-013).
+  @visibleForTesting
+  static Future<Either<Failure, bool>> guarded(
+    Future<bool> Function() op, {
+    required Duration timeout,
+    required String failureKey,
+  }) async {
+    try {
+      final ok = await op().timeout(timeout);
+      return ok
+          ? const Right(true)
+          : Left(ServerFailure(message: failureKey.tr()));
+    } on TimeoutException {
+      return Left(ServerFailure(message: 'printing.timeout'.tr()));
+    } catch (e) {
+      return Left(ServerFailure(message: failureKey.tr()));
+    }
+  }
+
   @override
   Future<Either<Failure, List<BluetoothInfo>>> pairedDevices() async {
     try {
@@ -66,10 +93,11 @@ class PrinterDataSourceImpl implements PrinterDataSource {
       } else {
         // ✅ للبلوتوث الخارجي (الكود القديم)
         _isBuiltInPrinter = false;
-        final ok = await PrintBluetoothThermal.connect(macPrinterAddress: mac);
-        return ok
-            ? const Right(true)
-            : Left(ServerFailure(message: 'printing.connect_failed'.tr()));
+        return guarded(
+          () => PrintBluetoothThermal.connect(macPrinterAddress: mac),
+          timeout: connectTimeout,
+          failureKey: 'printing.connect_failed',
+        );
       }
     } catch (e) {
       return Left(ServerFailure(message: e.toString()));
@@ -96,25 +124,13 @@ class PrinterDataSourceImpl implements PrinterDataSource {
   Future<Either<Failure, bool>> writeBytes(List<int> bytes) async {
     try {
       // ✅ إذا كانت طابعة مدمجة
-      if (_isBuiltInPrinter) {
-        try {
-          final ok = await PrintBluetoothThermal.writeBytes(bytes);
-          return ok
-              ? const Right(true)
-              : Left(ServerFailure(message: 'printing.write_failed'.tr()));
-        } catch (e) {
-          final ok = await PrintBluetoothThermal.writeBytes(bytes);
-          return ok
-              ? const Right(true)
-              : Left(ServerFailure(message: 'printing.write_failed'.tr()));
-        }
-      } else {
-        // ✅ للبلوتوث الخارجي (الكود القديم)
-        final ok = await PrintBluetoothThermal.writeBytes(bytes);
-        return ok
-            ? const Right(true)
-            : Left(ServerFailure(message: 'printing.write_failed'.tr()));
-      }
+      // Same socket write for the built-in and the external printer; one
+      // attempt only (PRN-013), bounded by a timeout (PRN-003).
+      return guarded(
+        () => PrintBluetoothThermal.writeBytes(bytes),
+        timeout: writeTimeout,
+        failureKey: 'printing.write_failed',
+      );
     } catch (e) {
       return Left(ServerFailure(message: e.toString()));
     }
@@ -132,8 +148,8 @@ class PrinterDataSourceImpl implements PrinterDataSource {
         final ok = await PrintBluetoothThermal.writeBytes(testBytes);
         return Right(ok);
       } catch (e) {
-        // لو فشل، نرجع true لأن الطابعة موجودة في PAX
-        return const Right(true);
+        // PRN-001: a failed probe is NOT proof that a built-in printer exists.
+        return const Right(false);
       }
     } catch (e) {
       return Left(ServerFailure(message: e.toString()));

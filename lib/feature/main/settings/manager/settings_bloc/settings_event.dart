@@ -15,13 +15,6 @@ class LogoutRequested extends SettingsEvent {
   const LogoutRequested();
 }
 
-class UpdateDatabase extends SettingsEvent {
-  const UpdateDatabase();
-}
-
-class ToggleNotifications extends SettingsEvent {
-  const ToggleNotifications();
-}
 class ResetActivationRequested extends SettingsEvent {
   const ResetActivationRequested();
 }

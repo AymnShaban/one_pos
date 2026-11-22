@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -75,14 +76,14 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
     // BaseURL القادم من API
     // ============================================================
 
-    debugPrint('');
-    debugPrint('════════════════════════════════════════════');
-    debugPrint('[Activation] API Response');
-    debugPrint('[Activation] BaseURL from API:');
-    debugPrint(
+    _debugLog('');
+    _debugLog('════════════════════════════════════════════');
+    _debugLog('[Activation] API Response');
+    _debugLog('[Activation] BaseURL from API:');
+    _debugLog(
       config.baseUrl.isNotEmpty ? config.baseUrl : 'NULL / EMPTY',
     );
-    debugPrint('════════════════════════════════════════════');
+    _debugLog('════════════════════════════════════════════');
 
     final activationCode =
         '${event.key1}-${event.key2}-${event.key3}-${event.key4}';
@@ -133,19 +134,19 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
 
     final savedBaseUrl = hive.getBaseUrl();
 
-    debugPrint('');
-    debugPrint('════════════════════════════════════════════');
-    debugPrint('[Activation] Check Device');
-    debugPrint('[Activation] Activation Code: $activationCode');
-    debugPrint('[Activation] BaseURL from Hive:');
-    debugPrint(
+    _debugLog('');
+    _debugLog('════════════════════════════════════════════');
+    _debugLog('[Activation] Check Device');
+    _debugLog('[Activation] Activation Code: $activationCode');
+    _debugLog('[Activation] BaseURL from Hive:');
+    _debugLog(
       savedBaseUrl != null && savedBaseUrl.trim().isNotEmpty
           ? savedBaseUrl
           : 'NULL / EMPTY',
     );
-    debugPrint('[Activation] Full App Config:');
-    debugPrint(hive.getAppConfig().toString());
-    debugPrint('════════════════════════════════════════════');
+    _debugLog('[Activation] Full App Config:');
+    _debugLog(hive.getAppConfig().toString());
+    _debugLog('════════════════════════════════════════════');
 
     emit(
       state.copyWith(
@@ -161,25 +162,26 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
       deviceName: _deviceInfo.deviceName ?? '',
     );
 
+    // SEC-012: the failure path awaits _clearConfig() BEFORE emitting, inside
+    // the handler (a fold with an un-awaited async callback emitted after the
+    // handler had completed, which bloc rejects).
+    final failure = result.fold((f) => f, (_) => null);
+    if (failure != null) {
+      if (failure.message == 'device_deactivated') {
+        await _clearConfig();
+      }
+      emit(
+        state.copyWith(
+          status: Status.failure,
+          errorMessage: failure.message,
+        ),
+      );
+      return;
+    }
     result.fold(
-          (failure) async {
-        // ========================================================
-        // Device Deactivated
-        // ========================================================
-
-        if (failure.message == 'device_deactivated') {
-          await _clearConfig();
-        }
-
-        emit(
-          state.copyWith(
-            status: Status.failure,
-            errorMessage: failure.message,
-          ),
-        );
-      },
+          (_) {},
           (_) {
-        debugPrint(
+        _debugLog(
           '[Activation] Device activation check succeeded',
         );
 
@@ -211,22 +213,22 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
     // Before Hive Save
     // ============================================================
 
-    debugPrint('');
-    debugPrint('════════════════════════════════════════════');
-    debugPrint('[Activation] Before Hive Save');
+    _debugLog('');
+    _debugLog('════════════════════════════════════════════');
+    _debugLog('[Activation] Before Hive Save');
 
-    debugPrint('[Activation] Activation Code:');
-    debugPrint(activationCode);
+    _debugLog('[Activation] Activation Code:');
+    _debugLog(activationCode);
 
-    debugPrint('[Activation] BaseURL from API:');
-    debugPrint(
+    _debugLog('[Activation] BaseURL from API:');
+    _debugLog(
       config.baseUrl.isNotEmpty ? config.baseUrl : 'NULL / EMPTY',
     );
 
-    debugPrint('[Activation] App Config to Save:');
-    debugPrint(json.toString());
+    _debugLog('[Activation] App Config to Save:');
+    _debugLog(json.toString());
 
-    debugPrint('════════════════════════════════════════════');
+    _debugLog('════════════════════════════════════════════');
 
     // ============================================================
     // Save Activation Code
@@ -261,34 +263,34 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
     // After Hive Save
     // ============================================================
 
-    debugPrint('');
-    debugPrint('════════════════════════════════════════════');
-    debugPrint('[Activation] After Hive Save');
+    _debugLog('');
+    _debugLog('════════════════════════════════════════════');
+    _debugLog('[Activation] After Hive Save');
 
-    debugPrint('[Activation] Activation Code from Hive:');
-    debugPrint(
+    _debugLog('[Activation] Activation Code from Hive:');
+    _debugLog(
       savedActivationCode ?? 'NULL',
     );
 
-    debugPrint('[Activation] BaseURL from API:');
-    debugPrint(
+    _debugLog('[Activation] BaseURL from API:');
+    _debugLog(
       config.baseUrl.isNotEmpty ? config.baseUrl : 'NULL / EMPTY',
     );
 
-    debugPrint('[Activation] BaseURL from Hive:');
-    debugPrint(
+    _debugLog('[Activation] BaseURL from Hive:');
+    _debugLog(
       savedBaseUrl != null && savedBaseUrl.trim().isNotEmpty
           ? savedBaseUrl
           : 'NULL / EMPTY',
     );
 
-    debugPrint('[Activation] Full App Config from Hive:');
-    debugPrint(
+    _debugLog('[Activation] Full App Config from Hive:');
+    _debugLog(
       savedConfig?.toString() ?? 'NULL',
     );
 
-    debugPrint('════════════════════════════════════════════');
-    debugPrint('');
+    _debugLog('════════════════════════════════════════════');
+    _debugLog('');
   }
 
   // ============================================================
@@ -298,6 +300,9 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
   Future<void> _clearConfig() async {
     final hive = HiveServiceImpl.instance;
 
+    // SEC-013: a deactivated device also drops the user session (token, user,
+    // basket, lookup cache), not only the activation config.
+    await hive.clearSession();
     await hive.clearAppConfig();
 
     final baseUrlAfterClear =
@@ -306,19 +311,19 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
     final activationCodeAfterClear =
     hive.getActivationCode();
 
-    debugPrint('');
-    debugPrint('════════════════════════════════════════════');
-    debugPrint('[Activation] App Config Cleared');
-    debugPrint(
+    _debugLog('');
+    _debugLog('════════════════════════════════════════════');
+    _debugLog('[Activation] App Config Cleared');
+    _debugLog(
       '[Activation] Activation Code after clear: '
           '${activationCodeAfterClear ?? 'NULL'}',
     );
-    debugPrint(
+    _debugLog(
       '[Activation] BaseURL after clear: '
           '${baseUrlAfterClear ?? 'NULL'}',
     );
-    debugPrint('════════════════════════════════════════════');
-    debugPrint('');
+    _debugLog('════════════════════════════════════════════');
+    _debugLog('');
   }
 
   // ============================================================
@@ -391,4 +396,10 @@ class ActivationBloc extends Bloc<ActivationEvent, BaseState<ActivationModel>> {
 
     return super.close();
   }
+}
+
+/// SEC-004: activation/config diagnostics only in debug builds (debugPrint
+/// is not stripped from release builds and would leak codes/config to logcat).
+void _debugLog(String? message) {
+  if (kDebugMode) debugPrint(message);
 }

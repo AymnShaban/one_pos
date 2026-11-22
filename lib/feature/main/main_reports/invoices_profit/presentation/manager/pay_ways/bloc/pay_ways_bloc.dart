@@ -1,7 +1,7 @@
 import '../../../../invoice_profit_imports.dart';
 
 class PayWaysBloc extends Bloc<PayWaysEvent, PayWaysState> {
-  final PayWaysDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   PayWaysBloc({required this.dataSource}) : super(const PayWaysState()) {
     on<LoadPayWays>(_onLoadPayWays);

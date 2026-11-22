@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../../../core/helper/helper.dart';
+import 'package:one_pos/core/widgets/feedback/feedback.dart';
 
 class SelectedIcon extends StatelessWidget {
   const SelectedIcon({super.key});
@@ -38,7 +39,6 @@ void showLookupPicker<T>({
   showDialog(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16.r),
       ),
@@ -114,10 +114,6 @@ void showLookupPicker<T>({
 }
 
 void showNoDataSnackBar(BuildContext context) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text('no_data_available'.tr()),
-      backgroundColor: AppColors.red,
-    ),
-  );
+  AppSnackBar.show(context, 'no_data_available'.tr(),
+      type: AppSnackBarType.warning);
 }

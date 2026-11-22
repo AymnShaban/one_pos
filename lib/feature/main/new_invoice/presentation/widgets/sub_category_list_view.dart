@@ -8,18 +8,14 @@ class SubCategoryListView extends StatelessWidget {
     final isAr = context.locale.languageCode == 'ar';
 
     return BlocBuilder<CategoryBloc, CategoryState>(
+      buildWhen: (prev, curr) =>
+          prev.subCategories != curr.subCategories ||
+          prev.selectedSubIndex != curr.selectedSubIndex,
       builder: (context, state) {
-        // Loading
         if (state.subCategories.status == Status.loading) {
           return SizedBox(
             height: 36.h,
-            child: const Center(
-              child: SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
+            child: const AppLoadingView(size: 16),
           );
         }
 
@@ -46,7 +42,6 @@ class SubCategoryListView extends StatelessWidget {
                       categoryId: sub.categoryId,
                     ),
                   );
-                  // Load products for this sub-category
                   context.read<ProductBloc>().add(
                     LoadFirstPage(params: {
                       'categoryId': sub.categoryId,

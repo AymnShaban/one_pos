@@ -42,8 +42,7 @@ extension PaymentInputSectionExt on _BasketPosSummaryState {
             if (_selectedPayWay == null) {
               showCustomSnackBar(
                 context,
-                'new_invoice.enter_payment_method_and_amount'.tr(),
-              );
+                'new_invoice.enter_payment_method_and_amount'.tr(), type: AppSnackBarType.warning);
               return;
             }
             // Use the amount the user typed; only fall back to the remaining

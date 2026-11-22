@@ -74,7 +74,10 @@ class _CollectionMobileLayoutState extends State<CollectionMobileLayout> {
       codePw: state.selectedCodePw,
       currencyId: state.selectedCurrencyId,
       currencyRate: state.selectedCurrencyRate,
-      voucherValue: _localValue2Ctrl.text,
+      // POS-020: send the normalized positive amount.
+      voucherValue:
+          parseVoucherAmount(_localValue2Ctrl.text)?.toString() ??
+          _localValue2Ctrl.text,
       checkNumber: _checkNumberCtrl.text.isEmpty ? '0' : _checkNumberCtrl.text,
       checkDueDate: _checkDueDate,
       notes: _noteCtrl.text,
@@ -122,59 +125,69 @@ class _CollectionMobileLayoutState extends State<CollectionMobileLayout> {
                             color: Colors.white,
                             // Branches now live in the shared [BranchBloc] —
                             // provided by the parent screen's initState.
-                            child: BlocConsumer<BranchBloc, BaseState<BranchModel>>(
-                              listenWhen: (p, c) =>
-                                  p.status != Status.success &&
-                                  c.status == Status.success,
-                              listener: (context, bs) {
-                                // Mirror the auto-selected branch into the
-                                // collection bloc so submit + bond-types
-                                // resolve against it.
-                                final id = context
-                                    .read<BranchBloc>()
-                                    .selectedId;
-                                if (id != 0) {
-                                  context
-                                      .read<InvoiceCollectionBloc>()
-                                      .add(CollectionBranchChanged(id));
-                                }
-                              },
-                              builder: (context, bs) {
-                                if (bs.status == Status.loading) {
-                                  return _loadingField();
-                                }
-                                final branchBloc =
-                                    context.read<BranchBloc>();
-                                return _buildDropdown<BranchModel>(
-                                  value: branchBloc.selectedBranch,
-                                  hint:
-                                      'invoice_collection.select_branch'.tr(),
-                                  items: bs.items
-                                      .map<DropdownMenuItem<BranchModel>>(
-                                        (b) => DropdownMenuItem<BranchModel>(
-                                          value: b,
-                                          child: Text(
-                                            isAr
-                                                ? b.branchArName
-                                                : b.branchEnName,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                      )
-                                      .toList(),
-                                  onChanged: (v) {
-                                    if (v != null) {
-                                      branchBloc
-                                          .add(SelectBranchById(v.branchId));
-                                      context
-                                          .read<InvoiceCollectionBloc>()
-                                          .add(CollectionBranchChanged(
-                                              v.branchId));
+                            child:
+                                BlocConsumer<
+                                  BranchBloc,
+                                  BaseState<BranchModel>
+                                >(
+                                  listenWhen: (p, c) =>
+                                      p.status != Status.success &&
+                                      c.status == Status.success,
+                                  listener: (context, bs) {
+                                    // Mirror the auto-selected branch into the
+                                    // collection bloc so submit + bond-types
+                                    // resolve against it.
+                                    final id = context
+                                        .read<BranchBloc>()
+                                        .selectedId;
+                                    if (id != 0) {
+                                      context.read<InvoiceCollectionBloc>().add(
+                                        CollectionBranchChanged(id),
+                                      );
                                     }
                                   },
-                                );
-                              },
-                            ),
+                                  builder: (context, bs) {
+                                    if (bs.status == Status.loading) {
+                                      return _loadingField();
+                                    }
+                                    final branchBloc = context
+                                        .read<BranchBloc>();
+                                    return _buildDropdown<BranchModel>(
+                                      value: branchBloc.selectedBranch,
+                                      hint: 'invoice_collection.select_branch'
+                                          .tr(),
+                                      items: bs.items
+                                          .map<DropdownMenuItem<BranchModel>>(
+                                            (b) =>
+                                                DropdownMenuItem<BranchModel>(
+                                                  value: b,
+                                                  child: Text(
+                                                    isAr
+                                                        ? b.branchArName
+                                                        : b.branchEnName,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                          )
+                                          .toList(),
+                                      onChanged: (v) {
+                                        if (v != null) {
+                                          branchBloc.add(
+                                            SelectBranchById(v.branchId),
+                                          );
+                                          context
+                                              .read<InvoiceCollectionBloc>()
+                                              .add(
+                                                CollectionBranchChanged(
+                                                  v.branchId,
+                                                ),
+                                              );
+                                        }
+                                      },
+                                    );
+                                  },
+                                ),
                           ),
                         ),
                         SizedBox(width: 12.w),
@@ -545,9 +558,13 @@ class _CollectionMobileLayoutState extends State<CollectionMobileLayout> {
                       child: _textField(
                         controller: _localValue2Ctrl,
                         keyboardType: TextInputType.number,
+                        // POS-020: a voucher amount must be a positive number
+                        // (not just non-empty: "abc", "0", "-5" were sent).
                         validator: (v) => (v == null || v.isEmpty)
                             ? 'common.required'.tr()
-                            : null,
+                            : (parseVoucherAmount(v) == null
+                                  ? 'please_enter_valid_amount'.tr()
+                                  : null),
                       ),
                     ),
                     SizedBox(height: 8.h),
@@ -860,7 +877,6 @@ class _DateButton extends StatelessWidget {
           context: context,
           initialDate: DateTime.now(),
         );
-
 
         if (picked != null) {
           // yyyy/MM/dd — see `_today()` in CollectionMobileLayout.

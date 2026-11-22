@@ -26,17 +26,17 @@ class PaymentButtonSection extends StatelessWidget {
                 final user = getIt<IUserCache>().getUserModel();
 
                 if (setupState.selectedPattern == null) {
-                  showCustomSnackBar(context, 'Please select an invoice pattern');
+                  showCustomSnackBar(context, 'Please select an invoice pattern', type: AppSnackBarType.warning);
                   return;
                 }
 
                 if (setupState.selectedCurrency == null) {
-                  showCustomSnackBar(context, 'Please select a currency');
+                  showCustomSnackBar(context, 'Please select a currency', type: AppSnackBarType.warning);
                   return;
                 }
 
                 if (user == null) {
-                  showCustomSnackBar(context, 'User not authenticated');
+                  showCustomSnackBar(context, 'User not authenticated', type: AppSnackBarType.error);
                   return;
                 }
 

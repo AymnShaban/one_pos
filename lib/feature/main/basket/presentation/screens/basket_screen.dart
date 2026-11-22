@@ -16,23 +16,8 @@ class _BasketScreenState extends State<BasketScreen> {
     });
   }
 
-  /// Extracts `(invoiceID, invoiceNo)` from the create-invoice response,
-  /// which arrives as a JSON string like
-  /// `{"message":"...","invoiceID":15,"invoiceNo":793}`. Returns null if the
-  /// payload can't be parsed or the ids are missing.
-  (int, int)? _parseCreatedInvoice(String? successData) {
-    if (successData == null || successData.isEmpty) return null;
-    try {
-      final decoded = jsonDecode(successData);
-      if (decoded is! Map) return null;
-      final id = (decoded['invoiceID'] ?? decoded['InvoiceID']) as num?;
-      final no = (decoded['invoiceNo'] ?? decoded['InvoiceNo']) as num?;
-      if (id == null || no == null) return null;
-      return (id.toInt(), no.toInt());
-    } catch (_) {
-      return null;
-    }
-  }
+  (int, int)? _parseCreatedInvoice(String? successData) =>
+      NewInvoiceDataSourceImpl.parseCreatedInvoice(successData);
 
   void _checkAuthentication() {
     final customerModel = getIt<IUserCache>().getUserModel();
@@ -41,7 +26,7 @@ class _BasketScreenState extends State<BasketScreen> {
       context.read<BasketBloc>().add(const FetchBasketItems());
     } else {
       if (mounted) {
-        showCustomSnackBar(context, 'please_log_in_to_manage_cart'.tr());
+        showCustomSnackBar(context, 'please_log_in_to_manage_cart'.tr(), type: AppSnackBarType.warning);
         Navigator.pushReplacement(context, LoginScreen.route());
       }
     }
@@ -75,57 +60,44 @@ class _BasketScreenState extends State<BasketScreen> {
           return SingleChildScrollView(
             child: Column(
               children: [
-
                 SizedBox(height: 12.h),
-
-                // const PlaceDetailsWidget(),
-
                 ProductListWrapper(
                   child: BlocBuilder<BasketBloc, BaseState<ItemModel>>(
                     buildWhen: (previous, current) =>
-                    current.status != previous.status ||
+                        current.status != previous.status ||
                         current.items != previous.items,
                     builder: (context, state) {
                       if (state.status == Status.loading) {
-                        return const Center(child: CircularProgressIndicator());
-                      } else {
-                        // Filter out items with 0 quantity
-                        final items = state.items;
-                        if (items.isEmpty) {
-                          return Center(
-                            child: Text(
-                              'cart_is_empty'.tr(),
-                              style: AppTextTheme.bodyMedium,
-                            ),
-                          );
-                        }
-                        return Column(
-                          children: [
-                            const BasketTableHeader(),
-                            ListView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              padding: EdgeInsets.zero,
-                              itemCount: items.length,
-                              itemBuilder: (context, index) {
-                                loggerInfo(
-                                    "basket items : ${items[index].barCode}");
-
-                                return ProductBasketItem(
-                                  item: items[index],
-                                  bloc: context.read<BasketBloc>(),
-                                );
-                              },
-                            ),
-                          ],
+                        return const AppLoadingView();
+                      }
+                      final items = state.items;
+                      if (items.isEmpty) {
+                        return AppEmptyView(
+                          title: 'cart_is_empty'.tr(),
+                          icon: Icons.shopping_cart_outlined,
                         );
                       }
+                      final bloc = context.read<BasketBloc>();
+                      return Column(
+                        children: [
+                          const BasketTableHeader(),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.zero,
+                            itemCount: items.length,
+                            itemBuilder: (context, index) => ProductBasketItem(
+                              item: items[index],
+                              bloc: bloc,
+                            ),
+                          ),
+                        ],
+                      );
                     },
                   ),
                 ),
                 SizedBox(height: 10.h),
 
-                // Conditionally show OrderMinimumWidget only when total < 2000
                 const BasketPosSummary(),
                 SizedBox(height: 10.h),
                 BlocListener<NewInvoiceBloc, NewInvoiceState>(
@@ -135,17 +107,9 @@ class _BasketScreenState extends State<BasketScreen> {
                     if (state.submitStatus == Status.success) {
                       showCustomSnackBar(
                         context,
-                        'invoice_created_successfully'.tr(),
-                      );
-                      // Empty the basket after a successful sale — the shared
-                      // BasketBloc singleton is also what SalesTab renders, so
-                      // clearing it leaves SalesTab showing an empty basket.
+                        'invoice_created_successfully'.tr(), type: AppSnackBarType.success);
                       context.read<BasketBloc>().add(const ClearBasket());
-                      // Pull the created invoice ids out of the create
-                      // response ({message, invoiceID, invoiceNo}).
                       final ids = _parseCreatedInvoice(state.successData);
-                      // Pop back to the SalesTab shell (first route), then open
-                      // the read-only details screen for the new invoice.
                       Navigator.popUntil(context, (r) => r.isFirst);
                       if (ids != null) {
                         Navigator.push(
@@ -161,8 +125,7 @@ class _BasketScreenState extends State<BasketScreen> {
                     } else if (state.submitStatus == Status.failure) {
                       showCustomSnackBar(
                         context,
-                        state.errorMessage ?? 'error'.tr(),
-                      );
+                        (state.errorMessage ?? 'error').tr(), type: AppSnackBarType.error);
                     }
                   },
                   child: const SizedBox.shrink(),

@@ -4,9 +4,9 @@ part of '../../live_sales_report_imports.dart';
 /// `state.items` (= list of `SalesMovementsReportPage`).
 class LiveSalesReportBloc
     extends Bloc<LiveSalesReportEvent, BaseState<SalesMovementsReportPage>> {
-  final LiveSalesReportDataSource _dataSource;
+  final MainReportsDataSource _dataSource;
 
-  LiveSalesReportBloc({required LiveSalesReportDataSource dataSource})
+  LiveSalesReportBloc({required MainReportsDataSource dataSource})
       : _dataSource = dataSource,
         super(const BaseState<SalesMovementsReportPage>()) {
     on<LoadLiveSalesReport>(_onLoad);
@@ -31,7 +31,7 @@ class LiveSalesReportBloc
       cultureName: event.cultureName,
     );
 
-    final result = await _dataSource.getReport(request);
+    final result = await _dataSource.getLiveSalesReport(request);
     result.fold(
       (failure) => emit(state.copyWith(
         status: Status.failure,

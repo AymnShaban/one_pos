@@ -1,9 +1,5 @@
 part of '../../invoice_collection_imports.dart';
 
-/// Top-level route — self-provides both [InvoiceCollectionBloc] and the
-/// shared [BranchBloc]. The view layer ([_InvoiceCollectionView]) drives
-/// the loads from its own `initState`, so navigating away from the screen
-/// and back replays both fetches cleanly.
 class InvoiceCollectionScreen extends StatelessWidget {
   final Map<String, dynamic>? editCollection;
 
@@ -38,8 +34,6 @@ class _InvoiceCollectionViewState extends State<_InvoiceCollectionView> {
   @override
   void initState() {
     super.initState();
-    // Lazy-load each endpoint from this screen's initState — the user
-    // never pays the cost unless this tab is actually opened.
     context.read<BranchBloc>().add(const LoadBranches());
     context.read<InvoiceCollectionBloc>().add(const LoadCollectionSetupData());
 
@@ -102,15 +96,13 @@ class _InvoiceCollectionViewState extends State<_InvoiceCollectionView> {
           if (state.submitStatus == Status.success) {
             showCustomSnackBar(
               context,
-              'invoice_collection.saved_successfully'.tr(),
-            );
+              'invoice_collection.saved_successfully'.tr(), type: AppSnackBarType.success);
             Navigator.pop(context, state.voucherResponse);
           }
           if (state.submitStatus == Status.failure) {
             showCustomSnackBar(
               context,
-              state.errorMessage ?? 'common.error'.tr(),
-            );
+              state.errorMessage ?? 'common.error'.tr(), type: AppSnackBarType.error);
           }
         },
         child: SafeArea(

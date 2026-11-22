@@ -4,9 +4,6 @@
 
 import '../../../../invoice_profit_imports.dart';
 
-
-import '../../../../invoice_profit_imports.dart';
-
 class UsersState extends Equatable {
   final Status status;
   final List<UserModel> users;

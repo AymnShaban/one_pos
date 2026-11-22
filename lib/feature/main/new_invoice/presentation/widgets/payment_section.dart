@@ -32,11 +32,9 @@ class PaymentSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        // ── Input row ──────────────────────────────────────────────────────
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            // Payment way dropdown
             Flexible(
               flex: 3,
               child: _LabeledField(
@@ -87,7 +85,6 @@ class PaymentSection extends StatelessWidget {
             ),
             SizedBox(width: 8.w),
 
-            // Paid amount
             Flexible(
               flex: 2,
               child: _LabeledField(
@@ -104,7 +101,6 @@ class PaymentSection extends StatelessWidget {
             ),
             SizedBox(width: 8.w),
 
-            // Receipt number
             Flexible(
               flex: 2,
               child: _LabeledField(
@@ -117,7 +113,6 @@ class PaymentSection extends StatelessWidget {
             ),
             SizedBox(width: 8.w),
 
-            // Add button
             Padding(
               padding: EdgeInsets.only(bottom: 2.h),
               child: ElevatedButton.icon(
@@ -143,9 +138,7 @@ class PaymentSection extends StatelessWidget {
         ),
         SizedBox(height: 14.h),
 
-        // ── Receipts table ─────────────────────────────────────────────────
         if (receipts.isNotEmpty) ...[
-          // Header
           Container(
             padding:
             EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
@@ -164,7 +157,6 @@ class PaymentSection extends StatelessWidget {
             ),
           ),
 
-          // Rows
           Container(
             decoration: BoxDecoration(
               color: AppColors.whiteColor,
@@ -189,7 +181,6 @@ class PaymentSection extends StatelessWidget {
                           horizontal: 12.w, vertical: 10.h),
                       child: Row(
                         children: [
-                          // Pay way name
                           Expanded(
                             child: Text(
                               isAr ? r.payWayName : r.payWayEnName,
@@ -199,7 +190,6 @@ class PaymentSection extends StatelessWidget {
                             ),
                           ),
 
-                          // Amount
                           Expanded(
                             child: Text(
                               r.payingValue.toStringAsFixed(2),
@@ -209,7 +199,6 @@ class PaymentSection extends StatelessWidget {
                             ),
                           ),
 
-                          // Receipt number
                           Expanded(
                             child: Text(
                               r.receiptNumber,
@@ -219,7 +208,6 @@ class PaymentSection extends StatelessWidget {
                             ),
                           ),
 
-                          // Delete
                           GestureDetector(
                             onTap: () => onRemoveReceipt(i),
                             child: Icon(
@@ -246,7 +234,6 @@ class PaymentSection extends StatelessWidget {
   }
 }
 
-// ── Table Header ──────────────────────────────────────────────────────────────
 class _TableHeader extends StatelessWidget {
   final String text;
 
@@ -266,7 +253,6 @@ class _TableHeader extends StatelessWidget {
     );
   }
 }
-// ── Input Field ───────────────────────────────────────────────────────────────
 class _InputField extends StatelessWidget {
   final TextEditingController controller;
   final TextInputType keyboardType;

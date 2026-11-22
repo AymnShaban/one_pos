@@ -28,5 +28,7 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>نحتاج إلى الميكروفون لتسجيل رسالة صوتية للمساعد الذكي وتحويلها إلى نص.</string>
 </dict>
 </plist>

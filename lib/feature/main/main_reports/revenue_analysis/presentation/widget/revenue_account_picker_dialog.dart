@@ -24,7 +24,6 @@ class _RevenueAccountPickerDialogState
     final bloc = context.read<RevenueAccountsBloc>();
 
     return AlertDialog(
-      backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       titlePadding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 8.h),
       contentPadding: EdgeInsets.zero,

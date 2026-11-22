@@ -2,25 +2,27 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:one_pos/feature/main/home/models/daily_operation_model.dart';
 
 import '../../../../../core/helper/helper.dart';
+import '../../../../../core/widgets/state_views/state_views.dart';
 import '../../manager/today_bills_bloc/daily_operation_bloc.dart';
 
 class DailyOperationList extends StatelessWidget {
   const DailyOperationList({super.key});
 
+  static const int _maxVisibleBills = 5;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(left: 16.w,right: 16.w, top: 12.h),
+      padding: EdgeInsets.only(left: 16.w, right: 16.w, top: 12.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Row(
             children: [
               Container(
                 width: 8.w,
                 height: 8.w,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: AppColors.brand,
                   shape: BoxShape.circle,
                 ),
@@ -34,38 +36,20 @@ class DailyOperationList extends StatelessWidget {
                   color: AppColors.textDark,
                 ),
               ),
-
             ],
           ),
-
-
-
-          // List
           BlocBuilder<DailyOperationsBloc, BaseState<List<DailyOperationModel>>>(
             builder: (context, state) {
-              switch (state.status) {
-                case Status.loading:
-                  return _buildLoadingState();
-
-                case Status.success:
-                  if (state.data == null || state.data!.isEmpty) {
-                    return const SizedBox.shrink();
-                  }
-                  return _buildBillsList(state.data!);
-
-                case Status.failure:
-                  return const SizedBox.shrink();
-
-                case Status.initial:
-                  return const SizedBox.shrink();
-
-                case Status.isLoadingMore:
-
-                  throw UnimplementedError();
-                case Status.custom:
-
-                  throw UnimplementedError();
+              if (state.status == Status.loading) {
+                return const _DailyOperationsLoading();
               }
+              final bills = state.data;
+              if (state.status != Status.success ||
+                  bills == null ||
+                  bills.isEmpty) {
+                return const SizedBox.shrink();
+              }
+              return _buildBillsList(bills);
             },
           ),
         ],
@@ -73,7 +57,26 @@ class DailyOperationList extends StatelessWidget {
     );
   }
 
-  Widget _buildLoadingState() {
+  Widget _buildBillsList(List<DailyOperationModel> bills) {
+    final visibleCount =
+        bills.length > _maxVisibleBills ? _maxVisibleBills : bills.length;
+
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: visibleCount,
+      padding: EdgeInsets.symmetric(vertical: 8.h),
+      separatorBuilder: (_, __) => SizedBox(height: 2.h),
+      itemBuilder: (context, index) => DailyOperationCard(bill: bills[index]),
+    );
+  }
+}
+
+class _DailyOperationsLoading extends StatelessWidget {
+  const _DailyOperationsLoading();
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       height: 80.h,
       decoration: BoxDecoration(
@@ -81,37 +84,7 @@ class DailyOperationList extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: AppColors.line),
       ),
-      child: const Center(
-        child: SizedBox(
-          width: 24,
-          height: 24,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: AppColors.mainAppColor,
-          ),
-        ),
-      ),
-    );
-  }
-
-
-  Widget _buildBillsList(List<DailyOperationModel> bills) {
-
-    final displayBills = bills.length > 5 ? bills.sublist(0, 5) : bills;
-
-    return ListView.separated(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      
-      itemCount: displayBills.length,
-      padding: EdgeInsets.symmetric( vertical: 8.h),
-      separatorBuilder: (_, __) {
-
-        return SizedBox(height: 2.h);
-      },
-      itemBuilder: (context, index) {
-        return DailyOperationCard(bill: displayBills[index]);
-      },
+      child: const AppLoadingView(size: 24, color: AppColors.mainAppColor),
     );
   }
 }
@@ -129,12 +102,12 @@ class DailyOperationCard extends StatelessWidget {
         color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: AppColors.mainAppColor.withOpacity(0.3),
+          color: AppColors.mainAppColor.withValues(alpha: 0.3),
           width: 1.5.w,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.mainAppColor.withOpacity(0.08),
+            color: AppColors.mainAppColor.withValues(alpha: 0.08),
             blurRadius: 8.r,
             offset: Offset(0, 2.h),
           ),
@@ -148,7 +121,7 @@ class DailyOperationCard extends StatelessWidget {
             height: 38.w,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.mainAppColor.withOpacity(0.12),
+              color: AppColors.mainAppColor.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
             child: Text(
@@ -162,7 +135,6 @@ class DailyOperationCard extends StatelessWidget {
           ),
 
           SizedBox(width: 12.w),
-
 
           Expanded(
             child: Column(
@@ -214,7 +186,7 @@ class DailyOperationCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
             decoration: BoxDecoration(
-              color: AppColors.greenBg.withOpacity(0.5),
+              color: AppColors.greenBg.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(6.r),
             ),
             child: Text(
@@ -230,7 +202,6 @@ class DailyOperationCard extends StatelessWidget {
       ),
     );
   }
-
 
   String _formatDate(String date) {
     try {

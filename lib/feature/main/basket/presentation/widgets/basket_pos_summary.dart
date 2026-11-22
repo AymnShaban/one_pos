@@ -52,12 +52,15 @@ class _BasketPosSummaryState extends State<BasketPosSummary> {
       builder: (context, state) {
         if (state.items.isEmpty) return const SizedBox.shrink();
 
-        final totalAmount = state.items.fold<double>(
-          0,
-          (sum, item) => sum + item.totalSplitPrice,
-        );
+        final totalAmount = BasketCheckout.subtotal(state.items);
 
-        final discountAmount = (totalAmount * _discountPercent) / 100;
+        // Phase-03 (D-03): bound the adjustment so the net can never go
+        // negative. A discount is clamped to [0,100]% (can't exceed the total);
+        // an addition is only clamped to >= 0. This also stays correct if the
+        // user typed a percent in one mode then toggled to the other.
+        final discountAmount = _isDiscountAddition
+            ? FinancialRules.additionAmount(totalAmount, _discountPercent)
+            : FinancialRules.percentAmount(totalAmount, _discountPercent);
         final netAmount = _isDiscountAddition
             ? totalAmount + discountAmount
             : totalAmount - discountAmount;

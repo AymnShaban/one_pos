@@ -12,9 +12,10 @@ export 'package:equatable/equatable.dart';
 
 
 
-export 'data/datasource/branches_datasource.dart';
 export 'data/models/branch_model.dart';
 
 export 'presentation/manager/bloc/branches_bloc.dart';
 export 'presentation/manager/bloc/branches_event.dart';
 export 'presentation/manager/bloc/branches_state.dart';
+export '../data/reports_lookup_data_source.dart';
+export '../data/reports_data_source.dart';

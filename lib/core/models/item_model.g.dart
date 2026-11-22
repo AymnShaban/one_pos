@@ -53,13 +53,14 @@ class ItemModelAdapter extends TypeAdapter<ItemModel> {
       brandID: fields[36] as String?,
       customerQuantity: fields[37] as double?,
       salesQuantity: fields[38] as num,
+      lineDiscountPercent: (fields[39] as num?)?.toDouble(),
     );
   }
 
   @override
   void write(BinaryWriter writer, ItemModel obj) {
     writer
-      ..writeByte(36)
+      ..writeByte(37)
       ..writeByte(0)
       ..write(obj.productCode)
       ..writeByte(1)
@@ -131,7 +132,9 @@ class ItemModelAdapter extends TypeAdapter<ItemModel> {
       ..writeByte(37)
       ..write(obj.customerQuantity)
       ..writeByte(38)
-      ..write(obj.salesQuantity);
+      ..write(obj.salesQuantity)
+      ..writeByte(39)
+      ..write(obj.lineDiscountPercent);
   }
 
   @override

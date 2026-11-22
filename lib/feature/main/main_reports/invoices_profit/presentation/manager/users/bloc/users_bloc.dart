@@ -1,11 +1,8 @@
 
 import '../../../../invoice_profit_imports.dart';
 
-
-import '../../../../invoice_profit_imports.dart';
-
 class UsersBloc extends Bloc<UsersEvent, UsersState> {
-  final UsersDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   UsersBloc({required this.dataSource}) : super(const UsersState()) {
     on<LoadUsers>(_onLoadUsers);

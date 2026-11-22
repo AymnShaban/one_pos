@@ -8,10 +8,7 @@ class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 
   Future<void> _makePhoneCall(String phoneNumber) async {
-    final Uri launchUri = Uri(
-      scheme: 'tel',
-      path: phoneNumber,
-    );
+    final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
 
     if (await canLaunchUrl(launchUri)) {
       await launchUrl(launchUri);
@@ -21,7 +18,6 @@ class HelpScreen extends StatelessWidget {
   }
 
   Future<void> _openWhatsApp(BuildContext context, String phoneNumber) async {
-    // Remove leading zero and add country code (Egypt +20)
     final whatsappNumber = phoneNumber.startsWith('0')
         ? '2${phoneNumber.substring(1)}'
         : phoneNumber;
@@ -29,10 +25,7 @@ class HelpScreen extends StatelessWidget {
     final Uri whatsappUri = Uri.parse('https://wa.me/$whatsappNumber');
 
     if (await canLaunchUrl(whatsappUri)) {
-      await launchUrl(
-        whatsappUri,
-        mode: LaunchMode.externalApplication,
-      );
+      await launchUrl(whatsappUri, mode: LaunchMode.externalApplication);
     } else {
       throw 'could_not_launch_whatsapp'.tr();
     }
@@ -48,17 +41,17 @@ class HelpScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
+              const Icon(
                 Icons.support_agent,
                 size: 100,
                 color: AppColors.mainAppColor,
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
               Text(
                 'support_contact_number'.tr(),
-                style: AppTextTheme.headlineMedium
+                style: AppTextTheme.headlineMedium,
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Text(
                 '01159099087',
                 style: AppTextTheme.headlineMedium.copyWith(
@@ -66,11 +59,9 @@ class HelpScreen extends StatelessWidget {
                   fontSize: 20,
                 ),
                 textAlign: TextAlign.center,
-
               ),
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
-              // Call Button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
@@ -80,7 +71,7 @@ class HelpScreen extends StatelessWidget {
                     } catch (e) {
                       if (context.mounted) {
                         context.showTopSnackBar(
-                          child:Text( 'call_failed'.tr()),
+                          child: Text('call_failed'.tr()),
                           backgroundColor: AppColors.red,
                         );
                       }
@@ -89,9 +80,7 @@ class HelpScreen extends StatelessWidget {
                   icon: const Icon(Icons.phone, size: 24),
                   label: Text(
                     'call_now'.tr(),
-                    style: AppTextTheme.body1.copyWith(
-                      color: AppColors.black,
-                    ),
+                    style: AppTextTheme.body1.copyWith(color: AppColors.black),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.secondaryColor,
@@ -108,9 +97,8 @@ class HelpScreen extends StatelessWidget {
                 ),
               ),
 
-            SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-              // WhatsApp Button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
@@ -120,8 +108,8 @@ class HelpScreen extends StatelessWidget {
                     } catch (e) {
                       if (context.mounted) {
                         context.showTopSnackBar(
-                          child: Text('unable_to_open_whatsapp'.tr(),),
-                          backgroundColor: AppColors.secondaryColor
+                          child: Text('unable_to_open_whatsapp'.tr()),
+                          backgroundColor: AppColors.secondaryColor,
                         );
                       }
                     }
@@ -129,12 +117,10 @@ class HelpScreen extends StatelessWidget {
                   icon: const Icon(Icons.chat, size: 24),
                   label: Text(
                     'contact_via_whatsapp'.tr(),
-                    style: AppTextTheme.body1.copyWith(
-                      color: AppColors.black,
-                    ),
+                    style: AppTextTheme.body1.copyWith(color: AppColors.black),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF25D366), // WhatsApp green
+                    backgroundColor: const Color(0xFF25D366),
                     foregroundColor: AppColors.white,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 32,

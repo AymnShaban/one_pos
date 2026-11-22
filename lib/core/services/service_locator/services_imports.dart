@@ -1,5 +1,15 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
+import 'package:easy_localization/easy_localization.dart';
+import '../../session/session_manager.dart';
+import '../../widgets/custom_language.dart';
+import '../../widgets/feedback/app_snack_bar.dart';
+import '../../../feature/auth/presentation/screens/login_screen.dart';
+import '../../../feature/main/main_reports/shared/data/reports_data_source.dart';
+import '../../../feature/main/main_reports/shared/data/reports_lookup_data_source.dart';
+import 'main_reports/shared_reports_service_locator.dart';
 import 'package:one_pos/feature/main/home/manager/today_bills_bloc/daily_operation_bloc.dart';
 
 import '../../../feature/auth/bloc/activation_bloc/activation_bloc.dart';
@@ -18,6 +28,21 @@ import '../../../feature/main/invoice_setup/invoice_setup_imports.dart';
 import '../../../feature/main/main_reports/live_sales_report/live_sales_report_imports.dart';
 import '../../../feature/main/invoices/invoices_imports.dart';
 import '../../../feature/main/new_invoice/new_invoice_imports.dart';
+import '../../../feature/main/receipt_designer/data/receipt_template_store.dart';
+import '../../../feature/main/receipt_designer/manager/receipt_designer_cubit.dart';
+// AI assistant (read-only tools over existing datasources).
+import '../../../feature/ai_assistant/data/assistant_media_source.dart';
+import '../../../feature/ai_assistant/data/assistant_session_factory.dart';
+import '../../../feature/ai_assistant/data/tools/catalog_tools.dart';
+import '../../../feature/ai_assistant/data/tools/local_currency_resolver.dart';
+import '../../../feature/ai_assistant/data/tools/report_tools.dart';
+import '../../../feature/main/customer_account_statement/customer_account_imports.dart'
+    show
+        CustomerSupplierDataSource,
+        CustomerStatementDataSource,
+        CustomerAccountReportSourceDataSource;
+import '../../../feature/ai_assistant/data/tools/sales_tools.dart';
+import '../../../feature/ai_assistant/domain/assistant_tool.dart';
 import '../../../feature/main/reports/reports_imports.dart';
 import '../../../feature/main/sales/sales_imports.dart';
 import '../../../feature/main/settings/settings_imports.dart';
@@ -28,6 +53,7 @@ import '../../helper/sync_manager.dart';
 import '../../http/api_consumer.dart';
 import '../../local/hive_service_impl.dart';
 import '../../models/item_model.dart';
+import '../../permissions/permissions.dart';
 import 'customer_statement_service_locator/customer_account_statement_service_locator.dart';
 import 'entries_service_locator/entries_service_locator.dart';
 import 'main_reports/branch_profit_service_locator.dart';
@@ -38,7 +64,6 @@ import 'main_reports/item_profit_report_locator.dart.dart';
 import 'invoice_profit_service_locator/receipts_and_payments_movement_report_servies.dart';
 import 'main_reports/item_movement_service_locator.dart';
 import 'main_reports/revenue_analysis_service_locator.dart';
-
 
 part 'auth_service_locator/auth_service_locator.dart';
 part 'barren_service_locator/barren_service_locator.dart';
@@ -54,3 +79,5 @@ part 'new_invoice_service_locator/new_invoice_service_locator.dart';
 part 'invoice_setup_service_locator/invoice_setup_service_locator.dart';
 part 'invoice_collection_services_locator/invoice_collection_services_locator.dart';
 part 'live_sales_report_service_locator/live_sales_report_service_locator.dart';
+part 'receipt_designer_service_locator/receipt_designer_service_locator.dart';
+part 'ai_assistant_service_locator/ai_assistant_service_locator.dart';

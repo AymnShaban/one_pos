@@ -81,8 +81,14 @@ class CartItemModel extends Equatable {
     return map;
   }
 
-  double get lineTotal =>
-      (quantity * price * (1 - discountPercent / 100)).toDouble();
+  /// Phase-03 (D-03): same formula as before, routed through [FinancialRules]
+  /// so a negative qty/price or an out-of-range discount can never yield a
+  /// negative line total.
+  double get lineTotal => FinancialRules.lineNet(
+        quantity: quantity,
+        price: price,
+        discountPercent: discountPercent,
+      );
 
   @override
   List<Object?> get props => [

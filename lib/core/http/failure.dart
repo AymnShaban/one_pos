@@ -43,6 +43,18 @@ class UnauthorizedFailure extends Failure {
   UnauthorizedFailure({required String message}) : super(message);
 }
 
+/// HTTP 403 — the session is valid but the user lacks permission. Never
+/// treated as an expired session.
+class ForbiddenFailure extends Failure {
+  ForbiddenFailure({required String message}) : super(message);
+}
+
+/// HTTP 502/503/504 — a transient gateway/server-availability error that may
+/// succeed on retry.
+class ServiceUnavailableFailure extends Failure {
+  ServiceUnavailableFailure({required String message}) : super(message);
+}
+
 class NetworkFailure extends Failure {
   NetworkFailure({required String message}) : super(message);
 }

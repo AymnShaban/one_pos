@@ -43,11 +43,22 @@ class BranchBloc extends Bloc<BranchEvent, BaseState<BranchModel>> {
       (all) {
         // Filter out deactivated rows — they shouldn't appear in dropdowns.
         final active = all.where((b) => !b.deactivated).toList();
+
+        // Phase-01 RBAC: defense-in-depth branch isolation. The server already
+        // scopes this list to the user, but the client must not surface a
+        // branch id outside the user's allow-list either. If filtering would
+        // empty the dropdown (scope/data mismatch), keep the server list.
+        final perms = appPermissionsOrNull;
+        final scoped = perms == null
+            ? active
+            : active.where((b) => perms.isBranchAllowed(b.branchId)).toList();
+        final visible = scoped.isNotEmpty ? scoped : active;
+
         final autoSelectedId =
-            active.isNotEmpty ? active.first.branchId : 0;
+            visible.isNotEmpty ? visible.first.branchId : 0;
         emit(state.copyWith(
           status: Status.success,
-          items: active,
+          items: visible,
           metadata: {'selectedId': autoSelectedId},
         ));
       },
@@ -58,6 +69,12 @@ class BranchBloc extends Bloc<BranchEvent, BaseState<BranchModel>> {
     SelectBranchById event,
     Emitter<BaseState<BranchModel>> emit,
   ) {
+    // Phase-01 RBAC: ignore attempts to select a branch outside the user's
+    // scope (e.g. a stale/forged id). Full-access and unscoped users pass.
+    final perms = appPermissionsOrNull;
+    if (perms != null && !perms.isBranchAllowed(event.branchId)) {
+      return;
+    }
     emit(state.copyWith(metadata: {'selectedId': event.branchId}));
   }
 }

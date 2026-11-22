@@ -13,13 +13,14 @@ class _ReportsTabState extends State<ReportsTab> {
     super.initState();
     context.read<ReportsBloc>().add(const FetchReport());
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xffF0F2F8),
       body: BlocBuilder<ReportsBloc, BaseState<ReportSummaryModel>>(
         builder: (context, state) {
-          final bloc   = context.read<ReportsBloc>();
+          final bloc = context.read<ReportsBloc>();
           final report = state.items.isNotEmpty
               ? state.items.first
               : const ReportSummaryModel();
@@ -27,65 +28,41 @@ class _ReportsTabState extends State<ReportsTab> {
           return CustomScrollView(
             slivers: [
               HomeAppBar(isOnline: context.read<HomeBloc>().isOnline),
-
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
                   child: Column(
                     children: [
-                    //  StockTakingButton(), // Temporary prominent entry point to the stock-taking screen while it's in development. To be replaced with a more subtle link once the feature is complete.
-                      // Report type selector
                       ReportTypeSelector(selected: bloc.selectedType),
                       SizedBox(height: 14.h),
-
-                      // Period filter
-                    PeriodFilterBar(selected: bloc.selectedPeriod),
+                      PeriodFilterBar(selected: bloc.selectedPeriod),
                       SizedBox(height: 14.h),
-
-                      // Loading
                       if (state.status == Status.loading)
-                        const Padding(
+                        const AppLoadingView(
                           padding: EdgeInsets.symmetric(vertical: 40),
-                          child: Center(child: CircularProgressIndicator()),
                         )
-
-                      // Error
                       else if (state.status == Status.failure)
-                        Padding(
+                        AppErrorView(
+                          message: state.errorMessage ?? 'common.error'.tr(),
                           padding: EdgeInsets.symmetric(vertical: 40.h),
-                          child: Center(
-                            child: Text(
-                              state.errorMessage ?? 'common.error'.tr(),
-                              style: TextStyle(
-                                color: Colors.red,
-                                fontSize: 14.sp,
-                              ),
-                            ),
-                          ),
                         )
-
-                      // Data
                       else ...[
-                          ReportMainStats(report: report),
-                          SizedBox(height: 12.h),
-                          ReportSecondaryStats(report: report),
+                        ReportMainStats(report: report),
+                        SizedBox(height: 12.h),
+                        ReportSecondaryStats(report: report),
+                        SizedBox(height: 14.h),
+                        if (report.topProducts.isNotEmpty)
+                          TopProductsList(products: report.topProducts),
+                        SizedBox(height: 14.h),
+                        if (bloc.selectedType == ReportType.itemsReport) ...[
+                          const StockTakingButton(),
                           SizedBox(height: 14.h),
-                          if (report.topProducts.isNotEmpty)
-                            TopProductsList(products: report.topProducts),
-                          SizedBox(height: 14.h),
-                          // Entry point into the Barren stock-taking screen,
-                          // only visible on the items report.
-                          if (bloc.selectedType == ReportType.itemsReport) ...[
-                            StockTakingButton(),
-                            SizedBox(height: 14.h),
-                          ],
                         ],
+                      ],
                     ],
                   ),
                 ),
               ),
-
-              // Export PDF button
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Align(
@@ -96,11 +73,11 @@ class _ReportsTabState extends State<ReportsTab> {
                       width: double.infinity,
                       height: 52.h,
                       child: ElevatedButton.icon(
-                        onPressed: () => context
-                            .read<ReportsBloc>()
-                            .add(const ExportReportPdf()),
-                        icon: const Icon(Icons.download_rounded,
-                            color: Colors.white),
+                        onPressed: () => bloc.add(const ExportReportPdf()),
+                        icon: const Icon(
+                          Icons.download_rounded,
+                          color: Colors.white,
+                        ),
                         label: Text(
                           'reports.export_pdf'.tr(),
                           style: TextStyle(
@@ -128,6 +105,3 @@ class _ReportsTabState extends State<ReportsTab> {
     );
   }
 }
-
-
-

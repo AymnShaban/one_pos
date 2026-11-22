@@ -2,6 +2,11 @@ part of '../../../basket_imports.dart';
 
 extension TotalsSectionExt on _BasketPosSummaryState {
   Widget _buildTotalsSection(double total, double net, double discountAmount) {
+    // POS-009: users who may not see prices get the totals masked and the
+    // invoice discount/addition inputs hidden (the server must enforce too).
+    if (!(appPermissionsOrNull?.canSeePrices ?? true)) {
+      return const PriceGuard(child: SizedBox());
+    }
     return Row(
       children: [
         Expanded(
@@ -37,9 +42,14 @@ extension TotalsSectionExt on _BasketPosSummaryState {
                   SizedBox(width: 4.w),
                   Expanded(
                     child: _smallInput((val) {
-                      updateState(
-                        () => _discountPercent = double.tryParse(val) ?? 0,
-                      );
+                      // Phase-03 (D-03): bound the entered percent — discount
+                      // to [0,100], addition to >= 0.
+                      final parsed = double.tryParse(val) ?? 0;
+                      updateState(() {
+                        _discountPercent = _isDiscountAddition
+                            ? FinancialRules.nonNegative(parsed)
+                            : FinancialRules.clampDiscountPercent(parsed);
+                      });
                     }, _discountPercent.toStringAsFixed(0)),
                   ),
                   Text('=', style: AppTextTheme.captionBold),
@@ -49,10 +59,13 @@ extension TotalsSectionExt on _BasketPosSummaryState {
                       val,
                     ) {
                       final amount = double.tryParse(val) ?? 0;
+                      // Phase-03 (D-03): derive the percent from the typed
+                      // amount, then bound it the same way as the % field.
+                      final pct = total > 0 ? (amount / total) * 100 : 0;
                       updateState(() {
-                        _discountPercent = total > 0
-                            ? (amount / total) * 100
-                            : 0;
+                        _discountPercent = _isDiscountAddition
+                            ? FinancialRules.nonNegative(pct)
+                            : FinancialRules.clampDiscountPercent(pct);
                       });
                     }),
                   ),

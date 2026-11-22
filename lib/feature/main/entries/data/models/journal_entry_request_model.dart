@@ -1,4 +1,3 @@
-import  '../../entries_imports.dart';
 class SaveJournalEntryRequestModel {
   final int voucherType;
   final DateTime creationDateTime;

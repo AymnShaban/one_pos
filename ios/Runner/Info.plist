@@ -54,6 +54,9 @@
 		<key>NSCameraUsageDescription</key>
         <string>نحتاج إلى استخدام الكاميرا لمسح الباركود والتقاط الصور.</string>
 
+        <key>NSMicrophoneUsageDescription</key>
+        <string>نحتاج إلى الميكروفون لتسجيل رسالة صوتية للمساعد الذكي وتحويلها إلى نص.</string>
+
         <key>NSPhotoLibraryUsageDescription</key>
         <string>نحتاج إلى الوصول إلى الصور لاختيار الصور من الجهاز.</string>
 

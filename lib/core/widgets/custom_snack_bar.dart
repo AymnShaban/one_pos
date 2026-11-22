@@ -1,28 +1,16 @@
-import '../../core/theme/app_text_theme.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/constant/app_colors.dart';
-import 'custom_language.dart';
 
-void showCustomSnackBar(BuildContext context, String text ) {
-  if (context.mounted) {
-    NavigationService.scaffoldMessengerKey.currentState?.showSnackBar(
+import 'feedback/app_snack_bar.dart';
 
-      SnackBar(
-        content: Center(
-          child: Text(
-            text,
-            style: AppTextTheme.captionBold.copyWith(color: Colors.white),
-          ),
-        ),
-        backgroundColor: AppColors.mainAppColor,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
-        margin: const EdgeInsets.all(16),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        showCloseIcon: true,
-      ),
-    );
-  }
+export 'feedback/app_snack_bar.dart' show AppSnackBarType;
+
+/// Legacy entry point kept for its 45+ call sites; now styled by
+/// [AppSnackBar] (AppColors, floating, RTL-aware, clears the previous one).
+void showCustomSnackBar(
+  BuildContext context,
+  String text, {
+  AppSnackBarType type = AppSnackBarType.info,
+}) {
+  if (!context.mounted) return;
+  AppSnackBar.show(context, text, type: type);
 }

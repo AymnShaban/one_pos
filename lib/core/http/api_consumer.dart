@@ -1,13 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
-import '../../feature/auth/presentation/screens/login_screen.dart';
-import '../../main.dart';
-import '../extension/context_extension.dart';
-import '../local/hive_service_impl.dart';
-import '../services/service_locator/services_imports.dart';
-import '../widgets/custom_language.dart';
 import 'either.dart';
 import 'failure.dart';
 
@@ -89,15 +82,16 @@ abstract final class ApiConsumer {
 
   void addInterceptor(Interceptor interceptor);
 
-  void removeAllInterceptors();
-
-  void updateHeader(Map<String, dynamic> headers);
-
   Future<Either<Failure, dynamic>> retryApiCall(
     Future<Either<Failure, dynamic>> Function() apiCall, {
     int retryCount = 0,
   });
 }
+
+/// Called by [BaseApiConsumer] when an authenticated request gets HTTP 401.
+/// Receives the `Authorization` header the failing request carried so the
+/// session layer can ignore 401s for stale tokens.
+typedef UnauthorizedHandler = void Function({String? requestAuthHeader});
 
 /// Plain JSON over Bearer JWT. The token itself is injected by the Dio
 /// interceptor registered in the service locator — this consumer no longer
@@ -107,11 +101,29 @@ final class BaseApiConsumer implements ApiConsumer {
   final int maxRetries;
   final Duration retryDelay;
 
+  /// Session-expiry hook for HTTP 401 (see [UnauthorizedHandler]).
+  final UnauthorizedHandler? onUnauthorized;
+
+  /// Endpoints that are public (e.g. login). A 401 from these is a normal
+  /// "wrong credentials" answer, never an expired session.
+  final Set<String> publicEndpoints;
+
   BaseApiConsumer({
     required Dio dio,
     this.maxRetries = 2,
-    this.retryDelay = const Duration(seconds: 5),
+    this.retryDelay = const Duration(seconds: 2),
+    this.onUnauthorized,
+    this.publicEndpoints = const {},
   }) : _dio = dio;
+
+  /// Only transient failures are worth retrying: connection errors, timeouts
+  /// and 502/503/504. Never 4xx, never a cancelled request, never a parsing
+  /// or business error (API-001).
+  static bool isRetryable(Failure failure) =>
+      failure is NetworkFailure ||
+      failure is RequestTimeOutFailure ||
+      failure is SendTimeOutFailure ||
+      failure is ServiceUnavailableFailure;
 
   @override
   Future<Either<Failure, dynamic>> retryApiCall(
@@ -120,7 +132,7 @@ final class BaseApiConsumer implements ApiConsumer {
   }) async {
     final result = await apiCall();
     return result.fold((failure) async {
-      if (retryCount < maxRetries) {
+      if (retryCount < maxRetries && isRetryable(failure)) {
         log("API failed, retrying attempt #${retryCount + 1}");
         await Future.delayed(retryDelay);
         return retryApiCall(apiCall, retryCount: retryCount + 1);
@@ -218,15 +230,15 @@ final class BaseApiConsumer implements ApiConsumer {
 
   @override
   Future<Either<Failure, dynamic>> post(
-      String url, {
-        Map<String, dynamic>? data,
-        FormData? formData,
-        Map<String, dynamic>? queryParameters,
-        Map<String, dynamic>? headers,
-        CancelToken? cancelToken,
-        ProgressCallback? onSendProgress,
-        ProgressCallback? onReceiveProgress,
-      }) async {
+    String url, {
+    Map<String, dynamic>? data,
+    FormData? formData,
+    Map<String, dynamic>? queryParameters,
+    Map<String, dynamic>? headers,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
     try {
       final response = await _dio.post(
         url,
@@ -362,52 +374,8 @@ final class BaseApiConsumer implements ApiConsumer {
   }
 
   @override
-  void removeAllInterceptors() {
-    _dio.options.headers.clear();
-  }
-
-  @override
-  void updateHeader(Map<String, dynamic> headers) {
-    _dio.options.headers.addAll(headers);
-  }
-
-  @override
   void addInterceptor(Interceptor interceptor) {
     _dio.interceptors.add(interceptor);
-  }
-
-  /// Reentrancy guard — when many requests fan out in parallel they can
-  /// all hit 401 at once (e.g. token expired). We only want to wipe the
-  /// session + push login once per "auth lost" event.
-  static bool _redirectingToLogin = false;
-
-  /// Drop the cached JWT + user and jump back to login, replacing the
-  /// whole stack. Invoked from the 401 branch of [_handleDioError].
-  void _redirectToLogin() {
-    if (_redirectingToLogin) return;
-    _redirectingToLogin = true;
-
-    // Clear local auth state so the next launch goes through login.
-    try {
-      final hive = getIt<HiveServiceImpl>();
-      hive.clearJwtToken();
-      hive.clearUserModel();
-    } catch (_) {
-      // GetIt may not be ready in edge cases (e.g. during boot) — ignore.
-    }
-
-    // Defer the navigation to the next frame so we don't try to push
-    // during the Dio error callback's stack.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final nav = NavigationService.navigatorKey.currentState;
-
-      nav?.pushAndRemoveUntil(
-        LoginScreen.route(),
-            (route) => false,
-      );
-
-      _redirectingToLogin = false;
-    });
   }
 
   /// Server may return the body as a JSON string (Dio already JSON-decoded)
@@ -424,110 +392,129 @@ final class BaseApiConsumer implements ApiConsumer {
     return raw;
   }
 
+  /// Best-effort decode of an error body. Returns a Map only when the body is
+  /// (or decodes to) a JSON object; empty, plain-text, list or malformed
+  /// bodies yield null. Status handling never depends on this.
+  static Map<String, dynamic>? _decodeErrorBody(dynamic data) {
+    try {
+      final decoded = data is String
+          ? (data.trim().isEmpty ? null : jsonDecode(data))
+          : data;
+      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+    } catch (_) {}
+    return null;
+  }
+
+  static String? _serverMessage(Map<String, dynamic>? body) {
+    if (body == null) return null;
+    for (final key in const ['message', 'title', 'Message']) {
+      final v = body[key];
+      if (v is String && v.trim().isNotEmpty) return v;
+    }
+    return null;
+  }
+
+  bool _isPublicEndpoint(RequestOptions request) {
+    final path = request.path;
+    return publicEndpoints.any((p) => path == p || path.endsWith(p));
+  }
+
+  // UI feedback is the presentation layer's job: this method only maps a
+  // DioException to a typed Failure (API-014). The previous snackbars here
+  // targeted `main.dart`'s top-level `scaffoldMessengerKey`, which is not the
+  // key attached to MaterialApp, so they were never displayed anyway.
   Failure _handleDioError(DioException error) {
     switch (error.type) {
       case DioExceptionType.cancel:
-        scaffoldMessengerKey.currentContext?.showErrorMessage(
-          'تم الغاء الطلب ',
-        );
         return ServerFailure(message: 'تم إلغاء الطلب ');
       case DioExceptionType.connectionTimeout:
-        scaffoldMessengerKey.currentContext?.showErrorMessage(
-          'انتهت مهلة الاتصال ',
-        );
-        return ServerFailure(message: 'انتهت مهلة الاتصال ');
+        return RequestTimeOutFailure(message: 'انتهت مهلة الاتصال ');
       case DioExceptionType.receiveTimeout:
-        scaffoldMessengerKey.currentContext?.showErrorMessage(
-          'انتهت مهلة الاتصال ',
+        return RequestTimeOutFailure(
+          message: 'انتهت مهلة الاستقبال في الاتصال ',
         );
-        return ServerFailure(message: 'انتهت مهلة الاستقبال في الاتصال ');
       case DioExceptionType.sendTimeout:
-        scaffoldMessengerKey.currentContext?.showErrorMessage(
-          'انتهت مهلة الاتصال ',
-        );
-        return ServerFailure(message: 'انتهت مهلة الإرسال في الاتصال ');
+        return SendTimeOutFailure(message: 'انتهت مهلة الإرسال في الاتصال ');
       case DioExceptionType.badResponse:
-        if (error.response?.data != null) {
-          try {
-            final data = error.response!.data;
-            final Map<String, dynamic> decoded = data is String
-                ? jsonDecode(data)
-                : data;
-            if (error.response?.statusCode == 503) {
-              return ServerFailure(message: 'network failure ${error.message}');
-            }
-            if (error.response?.statusCode == 401) {
-              scaffoldMessengerKey.currentContext?.showErrorMessage(
-                'عاود التسجيل من فضلك',
-              );
-              _redirectToLogin();
-              return UnauthorizedFailure(
-                message: error.message ?? 'غير مصرح لك',
-              );
-            }
-            if (error.response?.statusCode == 413) {
-              scaffoldMessengerKey.currentContext?.showErrorMessage(
-                'File size is too large',
-              );
-              return ServerFailure(message: 'File size is too large');
-            }
-            if (error.response?.statusCode == 404) {
-              scaffoldMessengerKey.currentContext?.showErrorMessage('404');
-              return ServerFailure(message: '404');
-            }
-            if (error.response?.statusCode == 407) {
-              log('APP IS OPENED IN ANOTHER DEVICE');
-              return SyncAppFailure(message: 'تم فتح التطبيق في جهاز آخر');
-            }
-            if (error.response?.statusCode == 402) {
-              return PaymentFailure(message: error.message ?? "");
-            }
-            if (error.response?.statusCode == 409) {
-              log('VERIFYERROR');
-              return VerifyOTPFailure(message: 'خطأ في التحقق من الكود');
-            }
-            if (decoded.containsKey('message')) {
-              String message = decoded['message'];
-              if (decoded.containsKey('result') && decoded['result'] is Map) {
-                final errors = decoded['result'] as Map<String, dynamic>;
-                List<String> messages = [];
-                errors.forEach((key, value) {
-                  if (value is List) {
-                    messages.addAll(value.map((e) => '$key: $e'));
-                  } else if (value is String) {
-                    messages.add('$key: $value');
-                  }
-                });
-                if (messages.isNotEmpty) {
-                  scaffoldMessengerKey.currentContext?.showErrorMessage(
-                    messages.first,
-                  );
-                }
-                return ValidationFailure(
-                  message: messages.first,
-                  errors: messages,
-                );
-              }
-              return ServerFailure(message: message);
-            }
-          } catch (e) {
-            return ServerFailure(
-              message:
-                  'Received invalid status code: ${error.response?.statusCode}',
-            );
-          }
-        }
-        return ServerFailure(
-          message:
-              'Received invalid status code: ${error.response?.statusCode}',
-        );
+        return _handleBadResponse(error);
       case DioExceptionType.badCertificate:
         return ServerFailure(message: 'تعذر الاتصال ');
       case DioExceptionType.connectionError:
-        scaffoldMessengerKey.currentContext?.showErrorMessage('تعذر الاتصال ');
         return NetworkFailure(message: 'تعذر الاتصال ');
       case DioExceptionType.unknown:
         return UnknownFailure(message: 'Unexpected error: ${error.message}');
     }
+  }
+
+  /// Status code first, body second (SEC-006 / API-013): a 401 is detected
+  /// from the status alone, whatever the body is (empty, JSON, text, null).
+  Failure _handleBadResponse(DioException error) {
+    final status = error.response?.statusCode;
+    final body = _decodeErrorBody(error.response?.data);
+    final serverMessage = _serverMessage(body);
+
+    switch (status) {
+      case 401:
+        if (!_isPublicEndpoint(error.requestOptions)) {
+          onUnauthorized?.call(
+            requestAuthHeader: error.requestOptions.headers['Authorization']
+                ?.toString(),
+          );
+        }
+        return UnauthorizedFailure(message: serverMessage ?? 'غير مصرح لك');
+      case 403:
+        // Forbidden = insufficient permission, NOT an expired session.
+        return ForbiddenFailure(
+          message: serverMessage ?? 'ليس لديك صلاحية لتنفيذ هذا الإجراء',
+        );
+      case 502:
+      case 503:
+      case 504:
+        return ServiceUnavailableFailure(
+          message: serverMessage ?? 'الخدمة غير متاحة حالياً',
+        );
+      case 413:
+        return ServerFailure(message: 'File size is too large');
+      case 404:
+        return ServerFailure(message: serverMessage ?? '404');
+      case 407:
+        log('APP IS OPENED IN ANOTHER DEVICE');
+        return SyncAppFailure(message: 'تم فتح التطبيق في جهاز آخر');
+      case 402:
+        return PaymentFailure(message: serverMessage ?? error.message ?? '');
+      case 409:
+        log('VERIFYERROR');
+        return VerifyOTPFailure(message: 'خطأ في التحقق من الكود');
+    }
+
+    if (body != null && body['result'] is Map) {
+      final errors = Map<String, dynamic>.from(body['result'] as Map);
+      final messages = <String>[];
+      errors.forEach((key, value) {
+        if (value is List) {
+          messages.addAll(value.map((e) => '$key: $e'));
+        } else if (value is String) {
+          messages.add('$key: $value');
+        }
+      });
+      if (messages.isNotEmpty) {
+        return ValidationFailure(message: messages.first, errors: messages);
+      }
+    }
+    if (body != null && body['errors'] is Map) {
+      final messages = <String>[];
+      (body['errors'] as Map).forEach((key, value) {
+        if (value is List) {
+          messages.addAll(value.map((e) => '$key: $e'));
+        } else if (value != null) {
+          messages.add('$key: $value');
+        }
+      });
+      if (messages.isNotEmpty) {
+        return ValidationFailure(message: messages.first, errors: messages);
+      }
+    }
+    if (serverMessage != null) return ServerFailure(message: serverMessage);
+    return ServerFailure(message: 'Received invalid status code: $status');
   }
 }

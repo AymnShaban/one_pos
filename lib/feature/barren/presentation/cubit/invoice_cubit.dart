@@ -173,12 +173,12 @@ class InvoiceCubit extends Cubit<InvoiceState> {
         emit( InvoiceError(  message: 'stock_taking.export_cancelled'.tr(),));
       }
     } catch (e) {
-      InvoiceError(
+      // POS-014: the error state was built but never emitted.
+      emit(InvoiceError(
         message: 'stock_taking.export_failed'.tr(
           args: [e.toString()],
         ),
-
-    );
+      ));
     }
 
     await Future.delayed(const Duration(milliseconds: 500));

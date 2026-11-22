@@ -1,6 +1,6 @@
 import '../../../shared_imports.dart';
 class ReportSourceBloc extends Bloc<ReportSourceEvent, ReportSourceState> {
-  final ReportSourceDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   ReportSourceBloc({required this.dataSource}) : super(const ReportSourceState()) {
     on<LoadReportSources>(_onLoadReportSources);

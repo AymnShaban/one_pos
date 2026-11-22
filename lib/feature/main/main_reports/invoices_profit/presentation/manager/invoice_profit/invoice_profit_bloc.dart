@@ -1,12 +1,11 @@
 
 
 
-import '../../../data/datasource/bill_revenue_report_datasource.dart';
 import '../../../invoice_profit_imports.dart';
 
 class InvoiceProfitBloc
     extends Bloc<InvoiceProfitEvent, BaseState<InvoiceProfitResponseModel>> {
-  final InvoiceProfitDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   InvoiceProfitBloc({
     required this.dataSource,
@@ -27,7 +26,7 @@ class InvoiceProfitBloc
       ),
     );
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getInvoiceProfitReport(event.request);
 
     result.fold(
           (failure) => emit(

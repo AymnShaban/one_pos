@@ -1,7 +1,5 @@
 part of '../new_invoice_imports.dart';
 
-
-
 abstract interface class ProductSearchDataSource {
   Future<Either<Failure, List<ItemModel>>> getProductsByCategory({
     required int categoryId,
@@ -34,10 +32,7 @@ class ProductSearchDataSourceImpl implements ProductSearchDataSource {
     return _genericDataSource.fetchData<ItemModel>(
       endpoint: EndPoints.getProductsByCategory,
       paginationParams: params,
-      queryParameters: {
-        'categoryId': categoryId,
-        'ACID':       customerId,
-      },
+      queryParameters: {'categoryId': categoryId, 'ACID': customerId},
       fromJson: ItemModel.fromJson,
     );
   }
@@ -62,18 +57,19 @@ class ProductSearchDataSourceImpl implements ProductSearchDataSource {
   }
 
   @override
-  Future<Either<Failure, List<ItemModel>>> searchByBarcode(String barcode) async {
+  Future<Either<Failure, List<ItemModel>>> searchByBarcode(
+    String barcode,
+  ) async {
     // New endpoint puts the barcode on the path and returns ONE product
     // object (not a list). We still hand a `List<ItemModel>` back to
     // callers so their existing `items.first`/`items.isEmpty` code keeps
     // working unchanged.
     final result = await _genericDataSource.fetchResult<ItemModel>(
-      endpoint: '${EndPoints.productByBarcode}$barcode',
+      // API-001: the scanned value is untrusted; encode it as one path
+      // segment so '/', '?' or '#' can't reach another endpoint.
+      endpoint: '${EndPoints.productByBarcode}${Uri.encodeComponent(barcode)}',
       fromJson: ItemModel.fromJson,
     );
-    return result.fold(
-      (failure) => Left(failure),
-      (item) => Right([item]),
-    );
+    return result.fold((failure) => Left(failure), (item) => Right([item]));
   }
 }

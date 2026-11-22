@@ -1,6 +1,6 @@
 import '../../../receipts_and_payments_movement_report_import.dart';
 class DeliveredToBloc extends Bloc<DeliveredToEvent, DeliveredToState> {
-  final DeliveredToDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   DeliveredToBloc({required this.dataSource}) : super(const DeliveredToState()) {
     on<LoadDeliveredTo>(_onLoadDeliveredTo);

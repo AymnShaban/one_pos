@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_text_theme.dart';
-
-
-
+import '../constant/app_colors.dart';
+import '../widgets/feedback/feedback.dart';
 
 extension ContextExtensions on BuildContext {
   double get screenHeight => MediaQuery.of(this).size.height;
@@ -22,101 +20,47 @@ extension ContextExtensions on BuildContext {
   bool get isArabic => Localizations.localeOf(this).languageCode == 'ar';
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 
-
   TextDirection get textDirection =>
       isArabic ? TextDirection.rtl : TextDirection.ltr;
-  TextDirection get oppositeTextDirection  =>
+  TextDirection get oppositeTextDirection =>
       !isArabic ? TextDirection.rtl : TextDirection.ltr;
 
   FocusScopeNode get foucsScopeNode => FocusScope.of(this);
 
-
+  /// Error SnackBar (AppColors red on redBg). Routed through [AppSnackBar].
   void showErrorMessage(String message) {
-    ScaffoldMessenger.of(this).clearSnackBars();
-    ScaffoldMessenger.of(this).showSnackBar(
-      SnackBar(
-        showCloseIcon: false,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
-        content: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Text(
-                message,
-                style: AppTextTheme.headlineMedium.copyWith(color: Colors.red),
-                textAlign: TextAlign.center,
-              ),
-            ),
-            const SizedBox(width: 10),
-            const Icon(
-              Icons.error,
-              color: Colors.red,
-            ),
-          ],
-        ),
-        backgroundColor: Colors.white,
-        behavior: SnackBarBehavior.floating,
-        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        margin: const EdgeInsets.only(bottom: 25, right: 20, left: 20),
-      ),
-    );
+    AppSnackBar.show(this, message, type: AppSnackBarType.error);
   }
 
+  /// Success SnackBar, shown after the current frame (as before). [color] and
+  /// [icon] are kept for source compatibility; styling now comes from
+  /// [AppSnackBar] (the old version rendered white text on a white bar).
   void showSuccessMessage(
-      String message, {
-        Color color = Colors.green,
-        IconData icon = Icons.check_circle,
-      }) {
+    String message, {
+    Color color = AppColors.green,
+    IconData icon = Icons.check_circle,
+  }) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ScaffoldMessenger.of(this).showSnackBar(
-        SnackBar(
-          showCloseIcon: false,
-          duration: const Duration(seconds: 2),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          content: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Text(
-                  message,
-
-                  style: AppTextTheme.headlineMedium.copyWith(color: Colors.white),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Icon(icon, color: color),
-            ],
-          ),
-          backgroundColor: Colors.white,
-          behavior: SnackBarBehavior.floating,
-          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-          margin: const EdgeInsets.only(bottom: 25, right: 20, left: 20),
-        ),
+      if (!mounted) return;
+      AppSnackBar.show(
+        this,
+        message,
+        type: AppSnackBarType.success,
+        duration: const Duration(seconds: 2),
       );
     });
   }
 
+  /// Success dialog (previously white text on a white dialog).
   void showSuccessDialog(String text) {
-    showDialog(
-      context: this,
-      builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(5),
-        ),
-        content: Text(
-          text,
-          style: AppTextTheme.headlineMedium.copyWith(color: Colors.white),
-          textAlign: TextAlign.center,
-        ),
-        contentPadding: const EdgeInsets.all(20).copyWith(bottom: 40),
-      ),
+    AppDialog.info(
+      this,
+      message: text,
+      icon: Icons.check_circle_rounded,
+      iconColor: AppColors.green,
     );
   }
+
   void showTopSnackBar({
     required Widget child,
     required Color backgroundColor,
@@ -154,35 +98,18 @@ extension ContextExtensions on BuildContext {
       overlayEntry.remove();
     });
   }
+
+  /// Loading dialog, now the shared [AppDialog.loading].
   void showLoadingDialog({
     String? message,
     bool canPop = false,
     bool barrierDismissible = false,
   }) {
-    showDialog(
-      context: this,
+    AppDialog.loading(
+      this,
+      message: message,
+      canPop: canPop,
       barrierDismissible: barrierDismissible,
-      builder: (_) => PopScope(
-        canPop: canPop,
-        child: AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const CircularProgressIndicator.adaptive(),
-              const SizedBox(height: 10,),
-              Text(
-                message ?? " Loading...",
-                style: theme.textTheme.titleLarge!,
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-          contentPadding: const EdgeInsets.all(20).copyWith(bottom: 40),
-        ),
-      ),
     );
   }
 }

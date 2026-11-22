@@ -45,9 +45,14 @@ class GenericDataSource {
             .toList();
         return Right(items);
       } catch (e, stackTrace) {
+        // API-002: a row that can't be parsed is an error, not "no data".
+        // Returning Right([]) here made lists look empty and let LookupCache
+        // keep that empty result for its whole TTL.
         log(stackTrace.toString());
         log(e.toString());
-        return const Right([]);
+        return Left(
+          ParsingFailure(message: 'Could not parse response from $endpoint'),
+        );
       }
     });
   }
@@ -415,10 +420,13 @@ class GenericDataSource {
         } else if (T == int) {
           return Right(((right is Map ? right['id'] : null) ?? 0) as T);
         } else if (T == String) {
-          log('right: $right');
-          return Right(
-            ((right is Map ? right['redirect_url'] : null) ?? "") as T,
-          );
+          // POS-021 / API-012: hand back the raw body (as postData does) so
+          // the caller can read the server's answer. Previously this returned
+          // only 'redirect_url' (always "" here), which made every collection
+          // edit fail to parse after the server had saved it.
+          if (right == null) return Right("" as T);
+          if (right is String) return Right(right as T);
+          return Right(jsonEncode(right) as T);
         } else {
           return Right(null as T);
         }

@@ -1,4 +1,3 @@
-import  '../../entries_imports.dart';
 class PostEntryResponseModel {
   final bool success;
   final String message;

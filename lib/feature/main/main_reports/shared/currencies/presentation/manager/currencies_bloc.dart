@@ -1,7 +1,7 @@
 
 import '../../../shared_imports.dart';
 class CurrenciesBloc extends Bloc<CurrenciesEvent, CurrenciesState> {
-  final CurrenciesDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   CurrenciesBloc({required this.dataSource}) : super(const CurrenciesState()) {
     on<LoadCurrencies>(_onLoadCurrencies);

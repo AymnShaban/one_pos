@@ -76,11 +76,18 @@ class _PullToRefreshState extends State<PullToRefresh> {
       return;
     }
     setState(() => _isRefreshing = true);
-    await widget.onRefresh!();
-    setState(() {
-      _isRefreshing = false;
-      _dragOffset = 0.0;
-    });
+    // UI-015: never stay stuck in "refreshing" if onRefresh throws, and never
+    // call setState after dispose.
+    try {
+      await widget.onRefresh!();
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isRefreshing = false;
+          _dragOffset = 0.0;
+        });
+      }
+    }
   }
 
   Future<void> _handleLoadMore() async {
@@ -89,14 +96,17 @@ class _PullToRefreshState extends State<PullToRefresh> {
     }
     setState(() => _isLoadingMore = true);
     final DateTime start = DateTime.now();
-    await widget.onLoadMore!();
-    final int elapsedMs = DateTime.now().difference(start).inMilliseconds;
-    final int minMs = widget.minLoadMoreIndicatorDuration.inMilliseconds;
-    if (elapsedMs < minMs) {
-      await Future.delayed(Duration(milliseconds: minMs - elapsedMs));
-    }
-    if (mounted) {
-      setState(() => _isLoadingMore = false);
+    try {
+      await widget.onLoadMore!();
+      final int elapsedMs = DateTime.now().difference(start).inMilliseconds;
+      final int minMs = widget.minLoadMoreIndicatorDuration.inMilliseconds;
+      if (elapsedMs < minMs) {
+        await Future.delayed(Duration(milliseconds: minMs - elapsedMs));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoadingMore = false);
+      }
     }
   }
 

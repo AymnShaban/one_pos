@@ -100,20 +100,26 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     final items = List<CartItemModel>.from(state.items);
     final idx = items.indexWhere((i) => i.productId == event.productId);
     if (idx == -1) return;
-    items[idx] = items[idx].copyWith(quantity: event.quantity);
+    // Phase-03 (D-03): a quantity can't be negative.
+    items[idx] = items[idx]
+        .copyWith(quantity: FinancialRules.nonNegative(event.quantity));
     emit(state.copyWith(items: items));
   }
 
   void _onUpdatePrice(UpdateItemPrice event, Emitter<CartState> emit) {
     final items = List<CartItemModel>.from(state.items);
-    items[event.index] = items[event.index].copyWith(price: event.newPrice);
+    // Phase-03 (D-03): a unit price can't be negative.
+    items[event.index] = items[event.index]
+        .copyWith(price: FinancialRules.nonNegative(event.newPrice));
     emit(state.copyWith(items: items));
   }
 
   void _onUpdateDiscount(UpdateItemDiscount event, Emitter<CartState> emit) {
     final items = List<CartItemModel>.from(state.items);
-    items[event.index] =
-        items[event.index].copyWith(discountPercent: event.discount);
+    // Phase-03 (D-03): clamp line discount to [0, 100] so a line total can
+    // never go negative (and a negative "discount" can't become a surcharge).
+    items[event.index] = items[event.index].copyWith(
+        discountPercent: FinancialRules.clampDiscountPercent(event.discount));
     emit(state.copyWith(items: items));
   }
 
@@ -136,6 +142,11 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   void _onAddReceipt(AddPayReceipt event, Emitter<CartState> emit) {
+    // Phase-03 (D-03): reject invalid (negative / NaN / Infinity) payments so
+    // they can't distort the paid total or remaining balance.
+    if (!FinancialRules.isValidPaymentAmount(event.receipt.payingValue)) {
+      return;
+    }
     emit(state.copyWith(receipts: [...state.receipts, event.receipt]));
   }
 
@@ -149,9 +160,11 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       UpdateDiscountPercent event,
       Emitter<CartState> emit,
       ) {
-    final amount = state.subtotal * (event.percent / 100);
+    // Phase-03 (D-03): clamp to [0, 100] so the invoice total can't go negative.
+    final percent = FinancialRules.clampDiscountPercent(event.percent);
+    final amount = FinancialRules.percentAmount(state.subtotal, percent);
     emit(state.copyWith(
-      discountPercent: event.percent,
+      discountPercent: percent,
       discountAmount:  amount,
       additionPercent: 0,
       additionAmount:  0,
@@ -162,9 +175,12 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       UpdateAdditionPercent event,
       Emitter<CartState> emit,
       ) {
-    final amount = state.subtotal * (event.percent / 100);
+    // Phase-03 (D-03): an addition can't be negative (no upper cap — additions
+    // only increase the total).
+    final percent = FinancialRules.nonNegative(event.percent);
+    final amount = FinancialRules.additionAmount(state.subtotal, percent);
     emit(state.copyWith(
-      additionPercent: event.percent,
+      additionPercent: percent,
       additionAmount:  amount,
       discountPercent: 0,
       discountAmount:  0,

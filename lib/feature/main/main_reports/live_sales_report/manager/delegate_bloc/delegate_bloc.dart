@@ -1,9 +1,9 @@
 part of '../../live_sales_report_imports.dart';
 
 class DelegateBloc extends Bloc<DelegateEvent, BaseState<DelegateModel>> {
-  final DelegateDataSource _dataSource;
+  final ReportsLookupDataSource _dataSource;
 
-  DelegateBloc({required DelegateDataSource dataSource})
+  DelegateBloc({required ReportsLookupDataSource dataSource})
       : _dataSource = dataSource,
         super(const BaseState<DelegateModel>()) {
     on<LoadDelegates>(_onLoad);

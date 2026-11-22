@@ -1,7 +1,7 @@
 import '../../../revenue_analysis_import.dart';
 
 class RevenueAccountsBloc extends Bloc<RevenueAccountsEvent, RevenueAccountsState> {
-  final RevenueAccountsDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   RevenueAccountsBloc({required this.dataSource})
       : super(const RevenueAccountsState()) {

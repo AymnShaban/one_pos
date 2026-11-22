@@ -1,21 +1,6 @@
 part of '../../invoice_collection_imports.dart';
 
-/// "البحث عن فاتورة" — the invoice picker the collection form opens via
-/// the فاتورة button. Picking a row pops back with the chosen
-/// [CollectionInvoiceRowModel].
-///
-/// Search routing mirrors the old cubit's `onChanged`:
-///   empty   → load-all-for-customer (the customer pre-selected on the
-///             collection form, or `-1` if none)
-///   digits  → search by invoice number
-///   text    → search by customer name
-///
-/// The caller is expected to provide an [InvoiceSearchBloc] above this
-/// widget and dispatch the initial `LoadAllInvoicesForCustomer` event so
-/// the list isn't empty on first render.
 class InvoicePickerScreen extends StatefulWidget {
-  /// The customer id the form had selected when this screen was opened —
-  /// used to refresh the "all" query when the search box is cleared.
   final int initialCustomerId;
 
   const InvoicePickerScreen({super.key, this.initialCustomerId = -1});
@@ -68,7 +53,6 @@ class _InvoicePickerScreenState extends State<InvoicePickerScreen> {
       ),
       body: Column(
         children: [
-          // ── Search bar ───────────────────────────────────────────
           Padding(
             padding: EdgeInsets.all(12.w),
             child: TextField(
@@ -102,7 +86,6 @@ class _InvoicePickerScreenState extends State<InvoicePickerScreen> {
             ),
           ),
 
-          // ── Header row ───────────────────────────────────────────
           Container(
             margin: EdgeInsets.symmetric(horizontal: 12.w),
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
@@ -136,35 +119,24 @@ class _InvoicePickerScreenState extends State<InvoicePickerScreen> {
             ),
           ),
 
-          // ── Rows / states ────────────────────────────────────────
           Expanded(
             child:
                 BlocBuilder<InvoiceSearchBloc,
                     BaseState<CollectionInvoiceRowModel>>(
               builder: (context, state) {
                 if (state.status == Status.loading) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const AppLoadingView();
                 }
                 if (state.status == Status.failure) {
-                  return Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(24.w),
-                      child: Text(
-                        state.errorMessage ?? 'common.error'.tr(),
-                        textAlign: TextAlign.center,
-                        style: AppTextTheme.caption
-                            .copyWith(color: AppColors.red),
-                      ),
-                    ),
+                  return AppErrorView(
+                    message: state.errorMessage ?? 'common.error'.tr(),
+                    padding: EdgeInsets.all(24.w),
                   );
                 }
                 if (state.items.isEmpty) {
-                  return Center(
-                    child: Text(
-                      'no_products'.tr(),
-                      style: AppTextTheme.caption
-                          .copyWith(color: AppColors.grey),
-                    ),
+                  return AppEmptyView(
+                    title: 'no_products'.tr(),
+                    icon: Icons.receipt_long_outlined,
                   );
                 }
                 return Container(

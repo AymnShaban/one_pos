@@ -1,4 +1,73 @@
 {
+  "could_not_launch_whatsapp": "تعذر فتح واتساب",
+  "support_contact_number": "رقم الدعم",
+  "call_failed": "تعذر إجراء المكالمة",
+  "call_now": "اتصل الآن",
+  "unable_to_open_whatsapp": "تعذر فتح واتساب",
+  "contact_via_whatsapp": "تواصل عبر واتساب",
+  "limit": "الحد",
+  "after_limit_price": "السعر بعد الحد",
+  "please_log_in_to_add_to_cart": "يرجى تسجيل الدخول للإضافة إلى السلة",
+  "please_log_in_to_manage_cart": "يرجى تسجيل الدخول لإدارة السلة",
+  "address": "العنوان",
+  "error_loading_areas": "تعذر تحميل المناطق",
+  "no_areas_available": "لا توجد مناطق متاحة",
+  "select_area": "اختر المنطقة",
+  "delivery_details": "تفاصيل التوصيل",
+  "delivery_fee": "رسوم التوصيل",
+  "invoice_cleared": "تم مسح الفاتورة",
+  "save": "حفظ",
+  "camera_permission_denied": "تم رفض صلاحية الكاميرا",
+  "scanning": "جارٍ المسح…",
+  "scan_or_type_barcode": "امسح الباركود أو اكتبه",
+  "confirm_clear": "تأكيد المسح",
+  "export_success": "تم التصدير بنجاح",
+  "error_loading_accounts": "تعذر تحميل الحسابات",
+  "error_loading_customers": "تعذر تحميل العملاء",
+  "error_loading_report_sources": "تعذر تحميل مصادر التقرير",
+  "please_select_person_account": "يرجى اختيار حساب الشخص",
+  "please_select_main_account": "يرجى اختيار الحساب الرئيسي",
+  "please_select_pattern": "يرجى اختيار النمط",
+  "error_loading_patterns": "تعذر تحميل الأنماط",
+  "error_loading_main_accounts": "تعذر تحميل الحسابات الرئيسية",
+  "error_loading_person_accounts": "تعذر تحميل حسابات الأشخاص",
+  "error_loading_branches": "تعذر تحميل الفروع",
+  "error_loading_currencies": "تعذر تحميل العملات",
+  "item_name": "اسم الصنف",
+  "please_select_branches": "يرجى اختيار الفروع",
+  "error_loading_report": "تعذر تحميل التقرير",
+  "loading_branches": "جارٍ تحميل الفروع…",
+  "serials": "الأرقام التسلسلية",
+  "explanation": "البيان",
+  "error_loading_products": "تعذر تحميل الأصناف",
+  "error_loading_groups": "تعذر تحميل المجموعات",
+  "error_loading_stores": "تعذر تحميل المخازن",
+  "error_loading_cost_centers": "تعذر تحميل مراكز التكلفة",
+  "month_names": {
+    "1": "يناير",
+    "2": "فبراير",
+    "3": "مارس",
+    "4": "أبريل",
+    "5": "مايو",
+    "6": "يونيو",
+    "7": "يوليو",
+    "8": "أغسطس",
+    "9": "سبتمبر",
+    "10": "أكتوبر",
+    "11": "نوفمبر",
+    "12": "ديسمبر"
+  },
+  "invoice_result_unknown": "لم يؤكد الخادم رقم الفاتورة. قد تكون الفاتورة قد حُفظت؛ راجع قائمة الفواتير قبل إعادة المحاولة.",
+  "checkout": {
+    "select_branch": "يرجى اختيار الفرع قبل إتمام البيع",
+    "customer_required_for_credit": "الفاتورة غير مدفوعة بالكامل، يرجى اختيار حساب العميل",
+    "prices_hidden": "ليس لديك صلاحية لعرض أو تعديل الأسعار"
+  },
+  "session_expired": "انتهت صلاحية الجلسة، من فضلك سجل الدخول مرة أخرى.",
+  "employee_affairs": {
+    "title": "شؤون الموظفين",
+    "empty_message": "لا يوجد محتوى متاح حالياً"
+  },
   "home": {
     "title": "The One POS",
     "subtitle": "نقطة البيع الواحد",
@@ -62,6 +131,8 @@
     "top_selling_subtitle": "أفضل المنتجات مبيعاً",
     "live_sales": "المبيعات الحية",
     "live_sales_subtitle": "متابعة الفواتير لحظة بلحظة",
+    "account_statement": "كشف الحساب",
+    "account_statement_subtitle": "حركات وأرصدة حساب العميل",
     "branches_analysis": "تحليل الفروع",
     "branches_subtitle": "أداء الفروع والمبيعات",
     "stock_transfers": "تحويلات المخزون",
@@ -133,6 +204,7 @@
   "clear_invoice": "مسح",
   "export_excel": "تصدير إلى Excel",
   "stock_taking": {
+    "fractional_not_supported": "لا يمكن حفظ كميات كسرية حالياً. يرجى إدخال كميات صحيحة.",
     "title": "جرد المخزون",
     "select_store": "اختر المخزن",
     "loading_stores": "جاري تحميل المخازن...",
@@ -140,7 +212,6 @@
     "retry": "إعادة المحاولة",
     "no_stores": "لا توجد مخازن",
     "store_without_name": "مخزن بدون اسم",
-
     "select_store_first": "من فضلك اختر المخزن أولاً",
     "save_success": "تم حفظ الجرد بنجاح",
     "save_error": "حدث خطأ أثناء حفظ الجرد",
@@ -152,11 +223,11 @@
     "export_failed": "فشل تصدير الملف: {}",
     "clear_confirmation": "هل أنت متأكد من مسح الأصناف؟",
     "invoice_cleared": "تم مسح الأصناف بنجاح",
-
     "yes": "نعم",
     "no": "لا"
   },
   "auth": {
+    "activation_server_error": "تعذر الاتصال بخادم التفعيل. يرجى المحاولة لاحقاً.",
     "welcome_back": "مرحباً بعودتك",
     "shop_easily_and_enjoy_special_offers": "سجّل دخولك للمتابعة",
     "username": "اسم المستخدم",
@@ -171,8 +242,20 @@
     "no_configuration_found": "لم يتم العثور على إعدادات لهذا الكود",
     "device_deactivated": "تم إلغاء تفعيل الجهاز",
     "exit_confirmation": "هل تريد الخروج من التطبيق؟",
-    "invalid_username_or_password": "اسم المستخدم أو كلمة المرور غير صحيحة"
-
+    "invalid_username_or_password": "اسم المستخدم أو كلمة المرور غير صحيحة",
+    "or_activate_using": "أو فعّل باستخدام",
+    "scan_barcode": "مسح الباركود",
+    "scan_barcode_subtitle": "استخدم الكاميرا",
+    "nfc_activation": "التفعيل عبر NFC",
+    "nfc_activation_subtitle": "قرّب البطاقة",
+    "nfc_instruction": "قرّب بطاقة التفعيل من ظهر الجهاز",
+    "nfc_reading": "جارٍ القراءة… ثبّت البطاقة",
+    "nfc_unavailable": "خاصية NFC غير متاحة. تأكد من أن جهازك يدعم NFC وأنها مفعّلة.",
+    "nfc_read_error": "تعذّرت قراءة البطاقة. حاول مرة أخرى.",
+    "invalid_activation_code": "كود تفعيل غير صالح",
+    "code_captured": "تم التقاط الكود — راجعه ثم أكّد",
+    "need_help": "هل تحتاج إلى مساعدة؟",
+    "need_help_subtitle": "للحصول على نسخة من البرنامج أو التواصل مع الدعم الفني، يمكنك الوصول إلى المساعدة والدعم من هنا."
   },
   "sales": {
     "title": "المبيعات",
@@ -242,8 +325,22 @@
     "items_balance_report_description": "يعرض الكميات الحالية وإحصائيات المخزون وأفضل الأصناف أداءً."
   },
   "settings": {
+    "faq": "الأسئلة الشائعة",
+    "faq_subtitle": "إجابات للأسئلة المتكررة",
+    "deactivation_failed": "تعذر إلغاء تفعيل الجهاز، حاول مرة أخرى",
     "title": "الإعدادات",
     "subtitle": "إدارة إعدادات التطبيق",
+    "preferences": "التفضيلات",
+    "language": "اللغة",
+    "language_subtitle": "لغة عرض التطبيق",
+    "username": "اسم المستخدم",
+    "role": "الصلاحية",
+    "application": "التطبيق",
+    "support": "الدعم والتواصل",
+    "support_subtitle": "احصل على المساعدة من فريقنا",
+    "session": "الجلسة",
+    "version_unavailable": "غير متوفر",
+    "load_error": "فشل تحميل الإعدادات",
     "account": "الحساب",
     "system": "النظام",
     "information": "معلومات",
@@ -274,9 +371,79 @@
     "reset": "إعادة التهيئة",
     "reset_activation": "إعادة تفعيل الجهاز",
     "reset_activation_subtitle": "إلغاء التفعيل الحالي وإدخال كود تفعيل جديد",
-    "reset_success": "تم إلغاء التفعيل بنجاح"
+    "reset_success": "تم إلغاء التفعيل بنجاح",
+    "printing": "الطباعة",
+    "receipt_designer": "إعدادات الطباعة",
+    "receipt_designer_subtitle": "تخصيص الإيصال المطبوع"
+  },
+  "support": {
+    "title": "الدعم والتواصل",
+    "subtitle": "اختر الطريقة الأنسب للتواصل مع فريق ذا ون سيستم.",
+    "free_support": "الدعم الفني الأول مجاني لمدة عام كامل من تاريخ التركيب.",
+    "whatsapp_section": "راسلنا على واتساب",
+    "whatsapp": "واتساب",
+    "whatsapp_greeting": "السلام عليكم، أحتاج مساعدة في برنامج ذا ون سيستم.",
+    "call_section": "اتصل بنا",
+    "copy_hint": "اضغط مطولاً للنسخ",
+    "email_section": "راسلنا بالبريد",
+    "faq_entry_title": "الأسئلة الشائعة",
+    "faq_entry_subtitle": "إجابات سريعة عن اللغة والتشغيل والتكامل والأمان.",
+    "company_blurb": "ذا ون سيستم — خبرة منذ 2004 في تطوير البرامج المتخصصة لإدارة الأعمال في الكويت ومصر والعراق.",
+    "load_error": "تعذّر تحميل بيانات التواصل.",
+    "launch_failed": "تعذّر فتح التطبيق. حاول مرة أخرى أو انسخ الرقم.",
+    "copied": "تم نسخ {}",
+    "kuwait": "الكويت",
+    "egypt": "مصر",
+    "sales": "المبيعات",
+    "general_inquiries": "الاستفسارات العامة"
+  },
+  "faq": {
+    "title": "أسئلة شائعة",
+    "subtitle": "ابحث عن إجابتك أو اختر قسماً من الأقسام.",
+    "search_hint": "ابحث في الأسئلة",
+    "all": "الكل",
+    "empty_category": "لا توجد أسئلة في هذا القسم.",
+    "empty_results": "لا توجد نتائج لـ «{}».",
+    "empty_hint": "جرّب كلمة أخرى أو تواصل معنا مباشرة عبر واتساب.",
+    "cta_title": "جاهز لتطوير عملك؟",
+    "cta_subtitle": "اطلب عرض السعر عبر واتساب وسيرد عليك فريقنا.",
+    "quote": "عرض سعر – {}",
+    "category": {
+      "language": "اللغة",
+      "operation": "التشغيل",
+      "integration": "التكامل",
+      "support": "الدعم",
+      "security": "الأمان"
+    },
+    "items": {
+      "bilingual": {
+        "q": "هل البرنامج يدعم العربي والإنجليزي؟",
+        "a": "نعم، كل أنظمتنا ثنائية اللغة بالكامل (عربي + إنجليزي) مع دعم RTL في كل الواجهات والتقارير."
+      },
+      "offline": {
+        "q": "هل أحتاج اتصال إنترنت دائماً؟",
+        "a": "النظام يعمل أونلاين وأوفلاين. يمكنك تشغيله على شبكة محلية، أو من السحابة للوصول من أي مكان."
+      },
+      "whatsapp": {
+        "q": "هل يدعم البرنامج تكامل واتساب؟",
+        "a": "نعم، نوفر تكاملاً احترافياً مع منصة Meta لإرسال الفواتير والإشعارات والعروض عبر WhatsApp."
+      },
+      "support_cost": {
+        "q": "ما هي تكلفة الدعم الفني؟",
+        "a": "الدعم الفني الأول مجاني لمدة عام كامل من تاريخ التركيب. تجديد عقد الدعم متاح بأسعار تنافسية."
+      },
+      "training": {
+        "q": "هل تقدمون التدريب على البرنامج؟",
+        "a": "نعم، نقدم تدريباً شاملاً لفريق العمل عند التثبيت، بالإضافة إلى فيديوهات تعليمية وكتيب استخدام."
+      },
+      "security": {
+        "q": "هل البيانات آمنة؟",
+        "a": "نستخدم أحدث تقنيات التشفير ونسخ احتياطي دوري وتلقائي لحماية بيانات شركتك."
+      }
+    }
   },
   "common": {
+    "required": "هذا الحقل مطلوب",
     "error": "حدث خطأ ما",
     "cancel": "إلغاء",
     "confirm": "تأكيد",
@@ -305,11 +472,9 @@
     "order_saved_successfully": "تم حفظ فاتورة المشتريات بنجاح"
   },
   "printing": {
+    "timeout": "لم تستجب الطابعة في الوقت المحدد. تأكد من تشغيلها وقربها.",
     "title": "طباعة الإيصال",
     "paper_size": "حجم الورق",
-    "size_55": "55 مم",
-    "size_72": "72 مم",
-    "size_80": "80 مم",
     "select_printer": "اختر الطابعة",
     "no_printers": "لا توجد طابعات مقترنة. اقترن طابعة من إعدادات البلوتوث أولاً.",
     "no_bluetooth": "البلوتوث غير متاح",
@@ -324,8 +489,134 @@
     "connect_failed": "تعذر الاتصال بالطابعة",
     "write_failed": "تعذر إرسال البيانات إلى الطابعة",
     "thank_you": "شكراً لزيارتكم",
-
-    "built_in_print": "طباعة على الطابعة المدمجة"
+    "built_in_print": "طباعة على الطابعة المدمجة",
+    "layout_load_failed": "تعذرت قراءة تصميم الفاتورة المحفوظ، وسيتم استخدام التصميم الافتراضي",
+    "paper_from_designer": "{paper} — من مصمم الفاتورة",
+    "thermal_needs_roll": "هذا التصميم يستخدم ورق A4. للطباعة على طابعة حرارية اختر 58 أو 72 أو 80 مم في مصمم الفاتورة.",
+    "preview": "معاينة الطباعة",
+    "generating_pdf": "جارٍ تجهيز ملف الفاتورة PDF…",
+    "share_pdf": "مشاركة PDF",
+    "save_pdf": "حفظ PDF",
+    "pdf_saved": "تم حفظ ملف الفاتورة PDF",
+    "save_cancelled": "تم إلغاء الحفظ",
+    "save_failed": "تعذّر حفظ ملف PDF",
+    "share_failed": "تعذّر فتح المشاركة"
+  },
+  "receipt_designer": {
+    "saving": "جارٍ الحفظ…",
+    "saved": "محفوظ",
+    "save_failed": "فشل الحفظ",
+    "branding_protected": "محمي — يُطبع دائماً في آخر الفاتورة",
+    "paper_mm": "{n} مم",
+    "title": "إعدادات الطباعة",
+    "company_info": "معلومات الشركة",
+    "company_hint": "تُحفظ على هذا الجهاز فقط، ولكل شركة على حدة. الحقول الفارغة لا تُطبع.",
+    "save_draft": "حفظ المسودة",
+    "draft_saved": "تم حفظ المسودة",
+    "activate": "تطبيق على الطباعة",
+    "activate_title": "تطبيق التصميم؟",
+    "activate_msg": "سيتم استخدام هذا التصميم في جميع الفواتير المطبوعة.",
+    "activated": "تم تطبيق التصميم على الطباعة",
+    "reset": "استعادة الافتراضي",
+    "reset_title": "استعادة التصميم الافتراضي؟",
+    "reset_msg": "سيتم الاحتفاظ بمعلومات الشركة. يعود التخطيط فقط إلى الوضع الافتراضي.",
+    "discard_title": "تجاهل التغييرات؟",
+    "discard_msg": "لديك تغييرات غير محفوظة. المغادرة بدون حفظ؟",
+    "elements": "عناصر الفاتورة",
+    "add_element": "إضافة عنصر",
+    "remove": "إزالة",
+    "branding_locked": "علامة «Powered by TheOne» دائمة وتُطبع دائمًا.",
+    "sample_preview": "معاينة حية (بيانات تجريبية)",
+    "alignment": "المحاذاة",
+    "font_size": "حجم الخط",
+    "bold": "عريض",
+    "custom_text": "النص",
+    "logo_height": "ارتفاع الشعار",
+    "spacing": "التباعد",
+    "upload_logo": "رفع الشعار",
+    "simplified_tax_invoice": "فاتورة ضريبية مبسطة",
+    "sales_invoice": "فاتورة مبيعات",
+    "sales_return": "مرتجع مبيعات",
+    "sales": "مبيعات",
+    "default_invoice": {
+      "invoice_number": "رقم الفاتوره",
+      "order_date": "تاريخ الطلبيه",
+      "customer": "العميل",
+      "phone": "الهاتف",
+      "delivery_address": "عنوان التوصيل",
+      "subtotal": "المجموع الفرعي",
+      "discount": "الخصم",
+      "addition": "الإضافة",
+      "total": "السعر النهائى",
+      "paid": "المدفوع",
+      "remaining": "المتبقي",
+      "payment_method": "طريقة الدفع",
+      "status": "الحالة",
+      "thank_you": "شكراً لتسوقك",
+      "thank_you_named": "شكراً لتسوقك من {name}"
+    },
+    "element": {
+      "customerPhone": "هاتف العميل",
+      "deliveryAddress": "عنوان التوصيل",
+      "orderStatus": "حالة الطلب",
+      "companyLogo": "شعار الشركة",
+      "companyName": "اسم الشركة",
+      "companyTagline": "الوصف",
+      "companyAddress": "العنوان",
+      "companyPhone": "الهاتف",
+      "companyEmail": "البريد الإلكتروني",
+      "taxNumber": "الرقم الضريبي",
+      "commercialReg": "السجل التجاري",
+      "invoiceTitle": "عنوان الفاتورة",
+      "invoiceNumber": "رقم الفاتورة",
+      "invoiceDateTime": "التاريخ والوقت",
+      "invoiceType": "نوع الفاتورة",
+      "branch": "الفرع",
+      "cashier": "الكاشير",
+      "customer": "العميل",
+      "paymentMethod": "طريقة الدفع",
+      "productsTable": "جدول المنتجات",
+      "subtotal": "المجموع الفرعي",
+      "discount": "الخصم",
+      "addition": "الإضافة",
+      "total": "الإجمالي",
+      "paid": "المدفوع",
+      "remaining": "المتبقي",
+      "customText": "نص مخصص",
+      "divider": "فاصل",
+      "spacer": "مسافة",
+      "thankYou": "عبارة شكر"
+    },
+    "col": {
+      "item": "الصنف",
+      "qty": "الكمية",
+      "price": "السعر",
+      "total": "الإجمالي"
+    },
+    "tab_preview": "معاينة مباشرة",
+    "unsaved": "غير محفوظ",
+    "visible": "ظاهر في الإيصال",
+    "align_start": "البداية",
+    "align_center": "الوسط",
+    "align_end": "النهاية",
+    "columns": "الأعمدة",
+    "width": "العرض",
+    "empty_column": "فارغ — أفلت عنصراً هنا",
+    "empty_layout": "لا توجد صفوف بعد. أضف عنصراً للبدء.",
+    "duplicate": "تكرار",
+    "new_row_above": "صف جديد بالأعلى",
+    "new_row_below": "صف جديد بالأسفل",
+    "move_prev_col": "العمود السابق",
+    "move_next_col": "العمود التالي",
+    "edit_props": "تعديل الخصائص",
+    "hide": "إخفاء",
+    "show": "إظهار",
+    "element_spacing": "المسافة بين العناصر",
+    "spacing_compact": "مضغوط",
+    "spacing_normal": "عادي",
+    "spacing_relaxed": "واسع",
+    "saved_for_printing": "تم الحفظ — سيُستخدم هذا التصميم في الطباعة",
+    "paper_a4": "A4"
   },
   "invoice_details": {
     "title": "تفاصيل الفاتورة",
@@ -360,6 +651,8 @@
     "currency_default": "د.ك"
   },
   "new_invoice": {
+    "price_quote_title": "عرض سعر",
+    "price_quote_pattern": "نمط عرض السعر",
     "title": "فاتورة مبيعات جديدة",
     "seller": "البائع",
     "currency": "العملة",
@@ -632,49 +925,33 @@
   "receipts_payments_movement_report": "تقرير حركة سندات القبض والصرف",
   "advanced_filters": "الفلاتر المتقدمة",
   "report_results": "نتائج التقرير",
-
   "received_from": "مستلم من",
   "delivered_to": "مسلم إلى",
-
-
   "select_received_from": "اختر مستلم من",
   "select_delivered_to": "اختر مسلم إلى",
   "select_report_source": "اختر مصدر التقرير",
-
   "receipts": "سندات القبض",
   "payments": "سندات الصرف",
-
   "movement_type": "نوع الحركة",
   "voucher_type": "نوع السند",
-
-
-
   "preview": "معاينة",
   "print": "طباعة",
-
-
   "all": "الكل",
   "vouchers_movement": "حركة السندات",
   "exchange_rate": "سعر الصرف",
   "select_currency": "اختر العملة",
   "amount": "المبلغ",
-
-
   "show_zero_movements": "إظهار الحركات الصفرية",
-
   "voucher_number": "رقم السند",
-
   "description": "البيان",
   "sources_options_fields": "مصادر وخيارات التقرير",
   "all_sources": "كل المصادر",
   "receipt_vouchers": "سندات القبض",
   "payment_vouchers": "سندات الصرف",
-
   "show_net_voucher": "إظهار صافي السند",
   "show_posted": "إظهار السندات المرحلة",
   "show_unposted": "إظهار السندات غير المرحلة",
   "rep_by_client": "المندوب حسب العميل",
-
   "order_by": "ترتيب حسب",
   "by_date": "حسب التاريخ",
   "by_voucher_number": "حسب رقم السند",
@@ -687,7 +964,6 @@
   "note": "البيان",
   "no_data_found": "لا توجد بيانات",
   "from": "من",
-
   "total_summary": "الملخص الإجمالي",
   "select_user": "اختر المستخدم",
   "select_pay_way": "اختر طريقة الدفع",
@@ -695,7 +971,6 @@
   "bill_type": "نوع الفاتورة",
   "extra": "إضافي",
   "cost_profit_percentage": "نسبة التكلفة / الربح",
-
   "receipt": "قبض",
   "customer_name": "اسم العميل",
   "posted": "مرحل",
@@ -712,7 +987,6 @@
   "daily_operations": "العمليات اليومية",
   "client_statement": "كشف حساب العميل",
   "select_client_and_period": "اختر العميل والفترة",
-
   "choose_client": "اختر عميل",
   "view_statement": "عرض الكشف",
   "please_select_client": "يرجى اختيار عميل",
@@ -721,16 +995,12 @@
   "search_clients": "بحث عن عميل...",
   "no_clients_found": "لم يتم العثور على عملاء",
   "period_range": "الفترة الزمنية",
-
   "total_debit": "إجمالي المدين",
   "total_credit": "إجمالي الدائن",
   "net_balance": "صافي الرصيد",
-
   "doc_no": "رقم المستند",
-
   "debit": "مدين",
   "credit": "دائن",
-
   "opening_balance": "رصيد افتتاحي",
   "closing_balance": "رصيد ختامي",
   "error_loading_statement": "خطأ في تحميل كشف الحساب",
@@ -806,7 +1076,6 @@
   "search_stores": "البحث عن المخازن",
   "search_cost_centers": "البحث عن مراكز التكلفة",
   "search_currencies": "البحث عن العملات",
-
   "code": "الكود",
   "total_in": "إجمالي الوارد",
   "total_out": "إجمالي المنصرف",
@@ -821,9 +1090,7 @@
   "date_bill": "التاريخ / الفاتورة",
   "in": "وارد",
   "out": "منصرف",
-
   "please_select_product": "من فضلك اختر الصنف",
-
   "item_movement_balance_report": "تقرير حركة وأرصدة الأصناف",
   "select_filters_for_report": "حدد الفلاتر لعرض تقرير حركة وأرصدة الأصناف",
   "incoming": "الوارد",
@@ -841,127 +1108,89 @@
   "output_at_cost": "المنصرف بالتكلفة",
   "last_period": "الفترة السابقة",
   "total_items": "إجمالي الأصناف",
-
   "movements": "الحركات",
-
   "more_transactions": "المزيد من المعاملات",
-
-
   "entries": "السندات",
   "manage_entries": "إدارة السندات",
   "select_entry_type_below": "اختر نوع السند من الأسفل",
-
   "cash_receipt": "سند قبض نقدي",
   "cash_receipt_description": "إضافة سند قبض نقدي",
   "check_receipt": "سند قبض شيك",
   "check_receipt_description": "إضافة سند قبض شيك",
-
   "cash_payment": "سند صرف نقدي",
   "cash_payment_description": "إضافة سند صرف نقدي",
   "check_payment": "سند صرف شيك",
   "check_payment_description": "إضافة سند صرف شيك",
-
   "journal_entries": "القيود اليومية",
   "journal_entries_description": "إنشاء قيد يومية جديد",
   "journal_patterns": "أنماط اليوميات",
   "journal_patterns_description": "عرض أنماط اليوميات",
-
   "vouchers_report": "تقرير السندات",
   "vouchers_report_description": "عرض تقرير السندات",
   "journal_report": "تقرير اليوميات",
   "journal_report_description": "عرض تقرير اليوميات",
-
   "add_new": "إضافة جديد",
   "add_cash_receipt": "إضافة سند قبض نقدي",
   "add_check_receipt": "إضافة سند قبض شيك",
   "add_cash_payment": "إضافة سند صرف نقدي",
   "add_check_payment": "إضافة سند صرف شيك",
   "add_journal_entry": "إضافة قيد يومية",
-
   "journal_entry": "قيد يومية",
   "create_journal_entry": "إنشاء قيد يومية",
-
   "voucher_details": "تفاصيل السند",
-
   "voucher_info": "معلومات السند",
   "voucher_accounts": "حسابات السند",
   "create_voucher": "إنشاء سند",
   "save_voucher": "حفظ السند",
   "voucher_created_success": "تم إنشاء السند بنجاح",
   "error_creating_voucher": "حدث خطأ أثناء إنشاء السند",
-
-
   "difference": "الفرق",
-
   "select_date": "اختر التاريخ",
-
   "check_due_date": "تاريخ استحقاق الشيك",
-
   "pending": "معلق",
   "save_journal": "حفظ القيد",
   "journal_entry_saved": "تم حفظ القيد بنجاح",
   "error_saving_journal": "حدث خطأ أثناء حفظ القيد",
   "journal_not_balanced": "القيد غير متوازن - المدين لا يساوي الدائن",
   "add_row": "إضافة صف",
-
   "error_loading": "حدث خطأ أثناء التحميل",
   "error_loading_vouchers": "حدث خطأ أثناء تحميل السندات",
   "error_loading_voucher": "حدث خطأ أثناء تحميل تفاصيل السند",
   "no_results": "لا توجد نتائج",
   "required_field": "هذا الحقل مطلوب",
-
   "reports_section": "التقارير",
   "entries_reports": "تقارير السندات",
-
   "nav_entries": "السندات",
-
-
   "cash_receipt_voucher": "سند قبض نقدي",
   "check_receipt_voucher": "سند قبض شيك",
   "cash_payment_voucher": "سند صرف نقدي",
   "check_payment_voucher": "سند صرف شيك",
-
   "enter_voucher_details": "أدخل تفاصيل السند",
-
-
   "voucher_value": "قيمة السند",
-
   "counter_account": "الحساب المقابل",
   "account_value": "قيمة الحساب",
   "manual_entry": "إدخال يدوي",
   "auto_from_account": "تلقائي من الحساب",
   "enter_amount": "أدخل المبلغ",
-
   "enter_received_from": "أدخل جهة الاستلام",
-
   "optional_notes": "اختياري",
-
   "enter_check_number": "أدخل رقم الشيك",
-
   "select_due_date": "اختر تاريخ الاستحقاق",
   "discount_value": "قيمة الخصم",
   "operation": "العملية",
-
   "account_name": "اسم الحساب",
-
   "no_data_available_in_table": "لا توجد بيانات في الجدول",
-
   "clear": "مسح",
-
   "please_select_voucher_type": "يرجى اختيار نوع السند",
   "please_enter_valid_amount": "يرجى إدخال قيمة صحيحة",
-
   "please_select_currency": "يرجى اختيار العملة",
   "voucher_created_successfully": "تم إنشاء السند بنجاح",
-
   "no_voucher_types_available": "لا توجد أنواع سندات متاحة",
   "no_currencies_available": "لا توجد عملات متاحة",
-
   "please_fill_required_fields": "يرجى تعبئة الحقول المطلوبة",
   "entry_number": "رقم السند",
   "message": "الرسالة",
   "ok": "حسناً",
-
   "payment_method": "طريقة الدفع",
   "select_payment_method": "اختر طريقة الدفع",
   "no_account_selected": "لم يتم اختيار حساب",
@@ -969,7 +1198,6 @@
   "search_voucher_type": "البحث عن نوع السند",
   "search_account": "البحث عن حساب",
   "search_currency": "البحث عن عملة",
-
   "select_pattern": "اختر النمط",
   "search_pattern": "البحث عن نمط",
   "search_branch": "البحث عن فرع",
@@ -1021,5 +1249,281 @@
   "person_account": "حساب الشخص",
   "select_person_account": "اختر حساب الشخص",
   "search_person_account": "ابحث عن حساب الشخص",
-  "search_main_account": "ابحث عن الحساب الرئيسي"
+  "search_main_account": "ابحث عن الحساب الرئيسي",
+  "confirm_delete": "تأكيد الحذف",
+  "are_you_sure_you_want_to_delete_this_item": "هل أنت متأكد أنك تريد حذف هذا العنصر؟",
+  "delete": "حذف",
+  "no_patterns_available": "لا توجد أنماط متاحة",
+  "no_branches_available": "لا توجد فروع متاحة",
+  "no_person_accounts_available": "لا توجد حسابات أشخاص متاحة",
+  "no_main_accounts_available": "لا توجد حسابات رئيسية متاحة",
+  "ai_assistant": {
+    "title": "المساعد الذكي",
+    "open": "اسأل المساعد",
+    "welcome": "مرحباً! أستطيع الاطلاع على مبيعاتك وفواتيرك وأصنافك ومخزونك وعملائك. اسألني سؤالاً.",
+    "input_hint": "اسأل عن المبيعات أو المخزون أو الفواتير…",
+    "disclaimer": "الإجابات مأخوذة من بيانات تطبيقك فقط وقد تخطئ — راجع الأرقام المهمة.",
+    "clear_chat": "مسح المحادثة",
+    "clear_chat_title": "مسح المحادثة؟",
+    "clear_chat_msg": "سيتم حذف رسائل هذه المحادثة.",
+    "clear": "مسح",
+    "cancel": "إلغاء",
+    "thinking": "جارٍ التفكير…",
+    "checking_data": "جارٍ التحقق من بياناتك…",
+    "retry": "إعادة المحاولة",
+    "cancelled": "تم الإيقاف.",
+    "not_available": "المساعد غير متاح على هذا الجهاز.",
+    "error_offline": "لا يوجد اتصال بالإنترنت. تحقق من الاتصال وحاول مرة أخرى.",
+    "error_quota": "المساعد مشغول (تم بلوغ حد الاستخدام). حاول لاحقاً.",
+    "error_not_authorized": "المساعد غير مُفعّل لهذا التطبيق بعد (Firebase AI / App Check). تواصل مع المسؤول.",
+    "error_unavailable": "خدمة المساعد غير متاحة مؤقتاً. حاول مرة أخرى.",
+    "error_blocked": "لا يمكن الإجابة على هذا الطلب. أعد صياغته من فضلك.",
+    "error_too_many_steps": "هذا السؤال يحتاج خطوات كثيرة. اسأل بشكل أكثر تحديداً.",
+    "error_invalid_input": "من فضلك اكتب سؤالاً أقصر.",
+    "error_rate_limited": "انتظر قليلاً قبل الإرسال مرة أخرى.",
+    "error_unknown": "حدث خطأ ما. حاول مرة أخرى.",
+    "suggestion_today_sales": "مبيعات اليوم",
+    "suggestion_sales_overview": "ملخص المبيعات",
+    "suggestion_low_stock": "النواقص",
+    "suggestion_top_selling": "الأكثر مبيعاً",
+    "suggestion_month_profit": "أرباح هذا الشهر",
+    "suggestion_find_product": "البحث عن صنف",
+    "stop": "إيقاف",
+    "send": "إرسال",
+    "copy": "نسخ",
+    "edit": "تعديل الرسالة",
+    "close": "إغلاق",
+    "error_app_check": "تعذّر التحقق من هذا الجهاز (Firebase App Check)، لذلك لا يمكن للمساعد الاتصال. تواصل مع المسؤول.",
+    "error_model_unavailable": "نموذج الذكاء الاصطناعي غير متاح لهذا التطبيق حالياً. تواصل مع المسؤول.",
+    "subtitle_ready": "جاهز للإجابة من بيانات متجرك",
+    "today": "اليوم",
+    "tool_failed": "تعذّر جلب البيانات",
+    "tool_done_generic": "تم الاستعلام",
+    "show_more": "عرض {n} أخرى",
+    "showing_of": "عرض {n} من {total}",
+    "suggestion_today_invoices": "فواتير اليوم",
+    "suggestion_sales_period": "مبيعات هذا الأسبوع",
+    "suggestion_cash": "الخزينة اليوم",
+    "card_empty": "لا توجد نتائج.",
+    "card_empty_period": "لا توجد نتائج لهذه الفترة.",
+    "card_empty_search": "لا توجد نتائج مطابقة للبحث.",
+    "card_empty_today": "لا توجد فواتير اليوم بعد.",
+    "card_empty_low_stock": "لا توجد أصناف قاربت على النفاد.",
+    "card_sales_overview": "ملخص المبيعات",
+    "card_today_invoices": "فواتير اليوم: {count} · {total}",
+    "card_invoice": "فاتورة مبيعات",
+    "card_return_invoice": "مرتجع مبيعات",
+    "card_invoice_items": "الأصناف ({count})",
+    "card_branch_profit": "أرباح الفروع",
+    "card_products": "الأصناف",
+    "card_low_stock": "{count} أصناف قاربت على النفاد",
+    "card_top_selling": "الأكثر مبيعاً بالكمية",
+    "card_top_selling_revenue": "الأكثر مبيعاً بالقيمة",
+    "card_customers": "العملاء",
+    "card_sales_report": "المبيعات",
+    "card_expenses": "المصروفات {from} – {to}",
+    "card_revenues": "الإيرادات {from} – {to}",
+    "card_cash": "المقبوضات والمدفوعات",
+    "card_invoices_profit": "أرباح الفواتير",
+    "card_items_profit": "الأصناف الأكثر ربحاً",
+    "card_item_movement": "حركة صنف",
+    "card_latest_movements": "آخر الحركات",
+    "card_stock_balance": "رصيد المخزون {from} – {to}",
+    "card_statement": "كشف حساب",
+    "card_statement_lines": "الحركات",
+    "qr_today": "اليوم",
+    "qr_yesterday": "أمس",
+    "qr_this_week": "هذا الأسبوع",
+    "qr_this_month": "هذا الشهر",
+    "qr_custom": "فترة مخصصة…",
+    "qr_custom_value": "من {from} إلى {to}",
+    "qr_cancel": "إلغاء",
+    "input_hint_image": "اسأل عن الصورة أو أرسلها كما هي…",
+    "voice_record": "تسجيل رسالة صوتية",
+    "voice_recording": "جارٍ التسجيل…",
+    "voice_stop": "إيقاف وتحويل إلى نص",
+    "voice_cancel": "إلغاء التسجيل",
+    "voice_transcribing": "جارٍ تحويل الصوت إلى نص…",
+    "voice_permission_denied": "يلزم إذن الميكروفون لتسجيل رسالة صوتية.",
+    "voice_empty": "لم يتم التعرف على كلام. حاول مرة أخرى.",
+    "voice_failed": "تعذر تحويل التسجيل إلى نص. حاول مرة أخرى أو اكتب رسالتك.",
+    "attach_image": "إرفاق صورة",
+    "attach_title": "إضافة صورة",
+    "attach_gallery": "اختيار من المعرض",
+    "attach_camera": "التقاط صورة",
+    "image_remove": "إزالة الصورة",
+    "image_preview": "صورة مرفقة",
+    "image_limit": "يمكنك إرفاق {n} صور كحد أقصى في الرسالة.",
+    "image_too_large": "الصورة كبيرة جداً. اختر صورة أصغر.",
+    "image_unsupported": "نوع الملف غير مدعوم. استخدم صور JPEG أو PNG أو WebP أو HEIC.",
+    "image_failed": "تعذر تحميل الصورة. حاول مرة أخرى.",
+    "camera_permission_denied": "يلزم إذن الكاميرا لالتقاط صورة.",
+    "photos_permission_denied": "يلزم إذن الوصول إلى الصور لاختيار صورة.",
+    "option": {
+      "sort_by": {
+        "quantity": "حسب الكمية",
+        "revenue": "حسب الإيراد"
+      },
+      "direction": {
+        "owed_to_us": "المستحق لنا",
+        "owed_by_us": "المستحق علينا"
+      },
+      "kind": {
+        "branches": "الفروع",
+        "stores": "المخازن",
+        "payment_methods": "طرق الدفع",
+        "currencies": "العملات",
+        "categories": "التصنيفات"
+      }
+    },
+    "card_customer_invoices": "فواتير العميل ({count})",
+    "card_balances": "أعلى الأرصدة المستحقة لنا",
+    "card_balances_payable": "أعلى الأرصدة المستحقة علينا",
+    "card_setup_branches": "الفروع ({count})",
+    "card_setup_stores": "المخازن ({count})",
+    "card_setup_payment_methods": "طرق الدفع ({count})",
+    "card_setup_currencies": "العملات ({count})",
+    "card_setup_categories": "التصنيفات ({count})",
+    "col_item": "الصنف",
+    "col_qty": "الكمية",
+    "col_price": "السعر",
+    "col_total": "الإجمالي",
+    "col_account": "الحساب",
+    "col_document": "المستند",
+    "col_date": "التاريخ",
+    "col_debit": "مدين",
+    "col_credit": "دائن",
+    "col_balance": "الرصيد",
+    "col_in": "وارد",
+    "col_out": "منصرف",
+    "col_closing": "الرصيد",
+    "row_remaining": "متبقي {n}",
+    "row_stock": "المخزون: {n}",
+    "row_stock_short": "{n} بالمخزون",
+    "row_sold": "المباع: {n}",
+    "row_sold_value": "المباع {n} · {value}",
+    "row_qty": "الكمية: {n}",
+    "row_remaining_amount": "المتبقي: {value}",
+    "field": {
+      "date": "التاريخ",
+      "customer": "العميل",
+      "branch": "الفرع",
+      "cashier": "الكاشير",
+      "payment_methods": "طريقة الدفع",
+      "subtotal_text": "المجموع",
+      "discount_text": "الخصم",
+      "addition_text": "الإضافة",
+      "total_text": "الإجمالي",
+      "paid_text": "المدفوع",
+      "net_sales_text": "صافي المبيعات",
+      "sales_total_text": "إجمالي المبيعات",
+      "sales_returns_text": "المرتجعات",
+      "cash_on_hand_text": "النقدية بالصندوق",
+      "cash_and_banks_text": "النقدية والبنوك",
+      "customers_balance_text": "أرصدة العملاء",
+      "suppliers_balance_text": "أرصدة الموردين",
+      "net_profit_text": "صافي الربح",
+      "total_sales_text": "المبيعات",
+      "total_cost_text": "التكلفة",
+      "gross_profit_text": "مجمل الربح",
+      "expenses_text": "المصروفات",
+      "sales_text": "المبيعات",
+      "quantity": "الكمية",
+      "profit_text": "الربح",
+      "cost_text": "التكلفة",
+      "grand_total_text": "الإجمالي",
+      "net_text": "الصافي",
+      "receipts_text": "المقبوضات",
+      "payments_text": "المدفوعات",
+      "voucher_count": "عدد السندات",
+      "invoice_count": "عدد الفواتير",
+      "quantity_in": "الوارد",
+      "quantity_out": "المنصرف",
+      "closing_balance": "الرصيد الحالي",
+      "closing_balance_text": "الرصيد الختامي",
+      "period": "الفترة"
+    },
+    "tool": {
+      "get_sales_overview": {
+        "running": "أتحقق من المبيعات…",
+        "done": "تم الاستعلام عن المبيعات"
+      },
+      "get_today_invoices": {
+        "running": "أتحقق من فواتير اليوم…",
+        "done": "تم الاستعلام عن الفواتير"
+      },
+      "get_invoice_details": {
+        "running": "أبحث عن الفاتورة…",
+        "done": "تم الاستعلام عن الفاتورة"
+      },
+      "search_products": {
+        "running": "أبحث في الأصناف…",
+        "done": "تم الاستعلام عن الأصناف"
+      },
+      "get_low_stock_items": {
+        "running": "أتحقق من بيانات المخزون…",
+        "done": "تم الاستعلام عن المخزون"
+      },
+      "get_top_selling_items": {
+        "running": "أتحقق من الأكثر مبيعاً…",
+        "done": "تم الاستعلام عن الأكثر مبيعاً"
+      },
+      "search_customers": {
+        "running": "أبحث في العملاء…",
+        "done": "تم الاستعلام عن العملاء"
+      },
+      "get_branch_profit": {
+        "running": "أحسب أرباح الفروع…",
+        "done": "تم الاستعلام عن الأرباح"
+      },
+      "get_sales_report": {
+        "running": "أتحقق من مبيعات الفترة…",
+        "done": "تم الاستعلام عن المبيعات"
+      },
+      "get_expenses_summary": {
+        "running": "أتحقق من المصروفات…",
+        "done": "تم الاستعلام عن المصروفات"
+      },
+      "get_revenues_summary": {
+        "running": "أتحقق من الإيرادات…",
+        "done": "تم الاستعلام عن الإيرادات"
+      },
+      "get_cash_movements": {
+        "running": "أتحقق من المقبوضات والمدفوعات…",
+        "done": "تم الاستعلام عن الخزينة"
+      },
+      "get_invoices_profit": {
+        "running": "أحسب أرباح الفواتير…",
+        "done": "تم الاستعلام عن الأرباح"
+      },
+      "get_items_profit": {
+        "running": "أحسب أرباح الأصناف…",
+        "done": "تم الاستعلام عن الأرباح"
+      },
+      "get_item_movement": {
+        "running": "أتحقق من حركة الصنف…",
+        "done": "تم الاستعلام عن حركة الصنف"
+      },
+      "get_stock_balance": {
+        "running": "أتحقق من رصيد المخزون…",
+        "done": "تم الاستعلام عن المخزون"
+      },
+      "get_customer_statement": {
+        "running": "أجهّز كشف الحساب…",
+        "done": "تم الاستعلام عن كشف الحساب"
+      },
+      "get_customer_invoices": {
+        "running": "أتحقق من فواتير العميل…",
+        "done": "تم الاستعلام عن الفواتير"
+      },
+      "get_customer_balances": {
+        "running": "أتحقق من الأرصدة…",
+        "done": "تم الاستعلام عن الأرصدة"
+      },
+      "get_store_setup": {
+        "running": "أتحقق من إعدادات المتجر…",
+        "done": "تم الاستعلام عن الإعدادات"
+      }
+    }
+  }
 }

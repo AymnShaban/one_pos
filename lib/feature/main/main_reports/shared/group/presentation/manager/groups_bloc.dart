@@ -1,6 +1,6 @@
 import '../../../shared_imports.dart';
 class GroupsBloc extends Bloc<GroupsEvent, BaseState<List<GroupModel>>> {
-  final GroupsDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   GroupsBloc({required this.dataSource})
       : super(const BaseState<List<GroupModel>>()) {

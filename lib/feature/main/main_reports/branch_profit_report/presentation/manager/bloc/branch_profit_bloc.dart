@@ -2,7 +2,7 @@ import '../../../branch_profit_import.dart';
 
 class BranchProfitBloc
     extends Bloc<BranchProfitEvent, BaseState<BranchProfitResponseModel>> {
-  final BranchProfitDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   BranchProfitBloc({required this.dataSource})
       : super(const BaseState<BranchProfitResponseModel>()) {
@@ -20,7 +20,7 @@ class BranchProfitBloc
       data: null,
     ));
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getBranchProfitReport(event.request);
 
     result.fold(
           (failure) => emit(

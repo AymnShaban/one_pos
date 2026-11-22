@@ -1,7 +1,6 @@
-import '../../../../data/datasource/bill_sources_datasource.dart';
 import '../../../../invoice_profit_imports.dart';
 class BillSourcesBloc extends Bloc<BillSourcesEvent, BillSourcesState> {
-  final BillSourcesDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   BillSourcesBloc({required this.dataSource}) : super(const BillSourcesState()) {
     on<LoadBillSources>(_onLoadBillSources);

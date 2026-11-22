@@ -1,7 +1,7 @@
 import '../../../expense_analysis_imports.dart';
 
 class ExpenseReportBloc extends Bloc<ExpenseReportEvent, ExpenseReportState> {
-  final ExpenseReportDataSource dataSource;
+  final MainReportsDataSource dataSource;
 
   ExpenseReportBloc({required this.dataSource})
       : super(const ExpenseReportState()) {
@@ -19,7 +19,7 @@ class ExpenseReportBloc extends Bloc<ExpenseReportEvent, ExpenseReportState> {
       clearReport: true,
     ));
 
-    final result = await dataSource.getReport(event.request);
+    final result = await dataSource.getExpenseReport(event.request);
 
     result.fold(
           (failure) => emit(

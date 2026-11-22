@@ -106,6 +106,8 @@ class NewInvoiceBloc extends Bloc<NewInvoiceEvent, NewInvoiceState> {
     SubmitInvoice event,
     Emitter<NewInvoiceState> emit,
   ) async {
+    // Never send a second invoice while one is in flight (double tap).
+    if (state.submitStatus == Status.loading) return;
     emit(state.copyWith(submitStatus: Status.loading));
     final result = await _dataSource.createInvoice(event.request);
     result.fold(

@@ -1,8 +1,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Required by mobile_scanner for camera-based barcode scanning
-         in the Barren stock-taking screen. -->
+         in the Barren stock-taking screen and activation-code scanning. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- AI assistant voice notes (record). Requested only when the user
+         taps the microphone in the assistant chat. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- NFC activation-card reading (nfc_manager). Marked not-required so the
+         app still installs on devices without NFC; availability is checked at
+         runtime before starting a session. -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
 
     <!-- Bluetooth thermal receipt printing (print_bluetooth_thermal).
          Classic/SPP: legacy BLUETOOTH/BLUETOOTH_ADMIN cap at API 30; on

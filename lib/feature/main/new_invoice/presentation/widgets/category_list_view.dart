@@ -8,18 +8,14 @@ class CategoryListView extends StatelessWidget {
     final isAr = context.locale.languageCode == 'ar';
 
     return BlocBuilder<CategoryBloc, CategoryState>(
+      buildWhen: (prev, curr) =>
+          prev.mainCategories != curr.mainCategories ||
+          prev.selectedMainIndex != curr.selectedMainIndex,
       builder: (context, state) {
-        // Loading
         if (state.mainCategories.status == Status.loading) {
           return SizedBox(
             height: 44.h,
-            child: const Center(
-              child: SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
+            child: const AppLoadingView(size: 20),
           );
         }
 
@@ -50,7 +46,6 @@ class CategoryListView extends StatelessWidget {
                       branchId:   branchId,
                     ),
                   );
-                  // Load products for this category
                   context.read<ProductBloc>().add(
                     LoadFirstPage(params: {
                       'categoryId': cat.categoryId,

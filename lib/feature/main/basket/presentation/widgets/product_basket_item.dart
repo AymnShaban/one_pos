@@ -240,17 +240,24 @@ class _ProductBasketItemState extends State<ProductBasketItem> {
               child: Row(
                 children: [
                   _cell(name, flex: 3, align: TextAlign.start, bold: true),
-                  _editableCell(
+                  // POS-009: users who may not see prices can't see or edit
+                  // the discount/price cells either (server must enforce too).
+                  _priceGuarded(
                     flex: 2,
-                    value: _fmt(_currentDiscountPercent),
-                    onChanged: _onDiscountChanged,
+                    child: _editableCell(
+                      flex: 2,
+                      value: _fmt(_currentDiscountPercent),
+                      onChanged: _onDiscountChanged,
+                    ),
                   ),
                   _editableCell(
                     flex: 1,
                     value: _fmt(item.salesQuantity),
                     onChanged: _onQtyChanged,
                   ),
-                  _editableCell(
+                  _priceGuarded(
+                    flex: 2,
+                    child: _editableCell(
                     flex: 2,
                     // priceAfterDiscount can mean two different things:
                     //   • pad >  price → "second unit price" (higher than
@@ -264,7 +271,11 @@ class _ProductBasketItemState extends State<ProductBasketItem> {
                     value: _effectivePrice.toStringAsFixed(2),
                     onChanged: _onPriceChanged,
                   ),
-                  _cell(item.totalSplitPrice.toStringAsFixed(3), flex: 2),
+                  ),
+                  _priceGuarded(
+                    flex: 2,
+                    child: _cell(item.totalSplitPrice.toStringAsFixed(3), flex: 2),
+                  ),
                   _cell(item.stockQuantity.toStringAsFixed(0), flex: 2),
                   _cell('-', flex: 2),
                 ],
@@ -276,9 +287,22 @@ class _ProductBasketItemState extends State<ProductBasketItem> {
     );
   }
 
-  /// Current line discount derived from price vs price-after-discount.
+  /// Whether the current user may see (and therefore edit) prices.
+  bool get _canSeePrices => appPermissionsOrNull?.canSeePrices ?? true;
+
+  /// Replaces a price-related cell with a masked, non-editable cell when the
+  /// user may not see prices (POS-009).
+  Widget _priceGuarded({required int flex, required Widget child}) {
+    if (_canSeePrices) return child;
+    return Expanded(flex: flex, child: const PriceGuard(child: SizedBox()));
+  }
+
+  /// Current line discount: the cashier's manual discount when set,
+  /// otherwise the one implied by the server offer price.
   /// A price-after-discount of 0 (or >= price) means "no discount".
   double get _currentDiscountPercent {
+    final manual = widget.item.lineDiscountPercent;
+    if (manual != null) return manual;
     final price = widget.item.price;
     final pad = widget.item.priceAfterDiscount;
     return (price > 0 && pad > 0 && pad < price) ? (1 - pad / price) * 100 : 0;
@@ -315,18 +339,29 @@ class _ProductBasketItemState extends State<ProductBasketItem> {
   }
 
   void _onDiscountChanged(String value) {
+    if (!_canSeePrices) return;
     final d = double.tryParse(value.trim());
     if (d == null || d < 0 || d > 100) return;
+    // POS-010: the manual discount is stored explicitly (lineDiscountPercent)
+    // and replaces the server offer price for the whole line, as typing a
+    // discount did before. 0% clears it. A 100% discount totals 0.
     final price = widget.item.price;
-    // Bake the discount into priceAfterDiscount; clearing it (0%) restores the
-    // full price. totalSplitPrice / toCartItem both read priceAfterDiscount.
-    final pad = d <= 0 ? price : price * (1 - d / 100);
-    _dispatchEdit(widget.item.copyWith(priceAfterDiscount: pad));
+    _dispatchEdit(widget.item.copyWith(
+      priceAfterDiscount: price,
+      lineDiscountPercent: d,
+      clearLineDiscount: d <= 0,
+    ));
   }
 
   void _onPriceChanged(String value) {
+    if (!_canSeePrices) return;
     final p = double.tryParse(value.trim());
     if (p == null || p <= 0) return;
+    // A manual line discount is independent of the price: keep it.
+    if (widget.item.lineDiscountPercent != null) {
+      _dispatchEdit(widget.item.copyWith(price: p, priceAfterDiscount: p));
+      return;
+    }
     // In second-unit mode the cell shows priceAfterDiscount, so the user's
     // edit lands there — keep the base price untouched. If the new value
     // drops to/below the base, fall through to the normal branch below so

@@ -149,6 +149,12 @@ class ItemModel extends Equatable {
   @HiveField(38)
   final num salesQuantity;
 
+  /// Manual line discount entered by the cashier, in percent (0–100).
+  /// Kept separate from the server offer ([priceAfterDiscount]) so a 100%
+  /// discount really totals zero (POS-010). Null = no manual discount.
+  @HiveField(39)
+  final double? lineDiscountPercent;
+
   /// Sellable units derived from `product_UnitsandPrices`. Non-persisted —
   /// the chosen unit's values are baked into the legacy price/unit/barcode
   /// fields before the basket dispatch, so this list doesn't need to
@@ -193,6 +199,7 @@ class ItemModel extends Equatable {
     this.customerQuantity,
     this.salesQuantity = 0,
     this.units = const [],
+    this.lineDiscountPercent,
   });
 
   const ItemModel.empty()
@@ -232,7 +239,8 @@ class ItemModel extends Equatable {
         customerQuantity = 0.0,
         salesQuantity = 0,
         brandID = null,
-        units = const [];
+        units = const [],
+        lineDiscountPercent = null;
 
 
   factory ItemModel.fromJson(Map<String, dynamic> json) {
@@ -347,6 +355,8 @@ class ItemModel extends Equatable {
     double? customerQuantity,
     num? salesQuantity,
     List<ProductUnit>? units,
+    double? lineDiscountPercent,
+    bool clearLineDiscount = false,
   }) {
     return ItemModel(
       productCode: productCode ?? this.productCode,
@@ -386,6 +396,9 @@ class ItemModel extends Equatable {
       customerQuantity: customerQuantity ?? this.customerQuantity,
       salesQuantity: salesQuantity ?? this.salesQuantity,
       units: units ?? this.units,
+      lineDiscountPercent: clearLineDiscount
+          ? null
+          : (lineDiscountPercent ?? this.lineDiscountPercent),
     );
   }
 
@@ -521,11 +534,27 @@ SalesQuantity: $salesQuantity
     customerQuantity,
     salesQuantity,
     units,
+    lineDiscountPercent,
   ];
 
-  double get totalSplitPrice {
-    final hasDiscount = priceAfterDiscount > 0 && priceAfterDiscount < price;
-    if (hasDiscount && (customerQuantity ?? 0) > 0) {
+  /// True when the server offer price applies only to the first
+  /// [customerQuantity] units (the rest is charged at [price]).
+  bool get _hasLimitedOffer =>
+      priceAfterDiscount > 0 &&
+      priceAfterDiscount < price &&
+      (customerQuantity ?? 0) > 0;
+
+  /// The unit price used when there is no limited offer: the offer/second-unit
+  /// price when set, otherwise the base price.
+  double get _flatUnitPrice => priceAfterDiscount > 0 ? priceAfterDiscount : price;
+
+  /// Manual line discount clamped to [0, 100].
+  double get effectiveLineDiscountPercent =>
+      (lineDiscountPercent ?? 0).clamp(0, 100).toDouble();
+
+  /// Line total before the manual discount (offer rules applied).
+  double get offerSubtotal {
+    if (_hasLimitedOffer) {
       final discountLimit = customerQuantity ?? 0;
       final discountQty = salesQuantity > discountLimit
           ? discountLimit
@@ -533,19 +562,48 @@ SalesQuantity: $salesQuantity
       final normalQty = salesQuantity - discountQty;
       return (discountQty * priceAfterDiscount) + (normalQty * price);
     }
-    return (priceAfterDiscount > 0 ? priceAfterDiscount : price) * salesQuantity;
+    return _flatUnitPrice * salesQuantity;
   }
 
-  CartItemModel toCartItem({int rowNumber = 1}) {
-    return CartItemModel(
-      productId: productId,
-      productArName: productArName,
-      productEnName: productEnName,
-      defaultUnitName: defaultUnitArName ?? '',
-      price: priceAfterDiscount > 0 ? priceAfterDiscount : price,
-      stockQuantity: stockQuantity,
-      quantity: salesQuantity,
-      rowNumber: rowNumber,
-    );
+  /// Line total charged to the customer: offer rules, then the manual line
+  /// discount. A 100% line discount gives 0 (POS-010).
+  double get totalSplitPrice =>
+      offerSubtotal * (1 - effectiveLineDiscountPercent / 100);
+
+  /// Invoice rows for this basket line (POS-001).
+  ///
+  /// With a quantity-limited offer the line is sent as two rows — the offer
+  /// quantity at the offer price and the remainder at the base price — so the
+  /// sum of the rows equals [totalSplitPrice] (the header total). Every row
+  /// carries the manual line discount in the existing discountPercent field.
+  List<CartItemModel> toCartItems({int startRowNumber = 1}) {
+    CartItemModel row(num qty, double unitPrice, int rowNumber) => CartItemModel(
+          productId: productId,
+          productArName: productArName,
+          productEnName: productEnName,
+          defaultUnitName: defaultUnitArName ?? '',
+          price: unitPrice,
+          stockQuantity: stockQuantity,
+          quantity: qty,
+          discountPercent: effectiveLineDiscountPercent,
+          rowNumber: rowNumber,
+        );
+
+    if (_hasLimitedOffer) {
+      final limit = customerQuantity ?? 0;
+      if (salesQuantity > limit) {
+        return [
+          row(limit, priceAfterDiscount, startRowNumber),
+          row(salesQuantity - limit, price, startRowNumber + 1),
+        ];
+      }
+      return [row(salesQuantity, priceAfterDiscount, startRowNumber)];
+    }
+    return [row(salesQuantity, _flatUnitPrice, startRowNumber)];
   }
+
+  /// Single-row mapping kept for the legacy (unused) CreateInvoiceFromSales
+  /// path. Prefer [toCartItems], which reconciles with the header total.
+  CartItemModel toCartItem({int rowNumber = 1}) =>
+      toCartItems(startRowNumber: rowNumber).first;
 }

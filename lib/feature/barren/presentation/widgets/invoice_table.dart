@@ -4,11 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../domain/entities/invoice_product.dart';
 import 'invoice_item_row.dart';
 
-/// Scrollable list of scanned products. Each row is a two-line card (see
-/// [InvoiceItemRow]) so the column headers don't make sense here — every
-/// cell self-labels.
 class InvoiceTable extends StatelessWidget {
   final List<InvoiceProduct> products;
+  final bool newestFirst;
   final Function(String id) onDeleteProduct;
   final Function(String id, double realQuantity) onRealQuantityChanged;
 
@@ -17,6 +15,7 @@ class InvoiceTable extends StatelessWidget {
     required this.products,
     required this.onDeleteProduct,
     required this.onRealQuantityChanged,
+    this.newestFirst = false,
   });
 
   @override
@@ -39,8 +38,10 @@ class InvoiceTable extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 8.h),
               itemCount: products.length,
               itemBuilder: (context, index) {
-                final product = products[index];
+                final product = products[
+                    newestFirst ? products.length - 1 - index : index];
                 return InvoiceItemRow(
+                  key: ValueKey(product.id),
                   product: product,
                   onDelete: () => onDeleteProduct(product.id),
                   onRealQuantityChanged: (newQty) =>

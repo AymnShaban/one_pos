@@ -7,14 +7,12 @@ class ProductGridView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ProductBloc, BaseState<ItemModel>>(
       builder: (context, state) {
-        // ── Loading ──
         if (state.status == Status.loading) {
           return const Expanded(
             child: Center(child: CircularProgressIndicator()),
           );
         }
 
-        // ── Failure ──
         if (state.status == Status.failure) {
           return Expanded(
             child: Center(
@@ -51,7 +49,6 @@ class ProductGridView extends StatelessWidget {
           );
         }
 
-        // ── Empty ──
         if (state.items.isEmpty && state.status == Status.success) {
           return Expanded(
             child: Center(
@@ -71,7 +68,6 @@ class ProductGridView extends StatelessWidget {
           );
         }
 
-        // ── Data ──
         return Expanded(
           child: ProductListWrapper(
             child: PullToRefresh(
@@ -84,19 +80,28 @@ class ProductGridView extends StatelessWidget {
                 context.read<ProductBloc>().add(LoadNextPage());
               },
               builder: (scrollController) {
+                // Use the available width (device class) so tablets show more
+                // columns instead of stretching two oversized mobile cards.
+                final crossAxisCount = AppResponsive.responsive<int>(
+                  context: context,
+                  mobile: 2,
+                  tablet: 3,
+                  desktop: 4,
+                );
+                final childAspectRatio =
+                    AppResponsive.isMobile(context) ? 0.65 : 0.72;
                 return GridView.builder(
                   controller: scrollController,
                   padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 100.h),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount:   2,
+                    crossAxisCount:   crossAxisCount,
                     crossAxisSpacing: 10.w,
                     mainAxisSpacing:  10.h,
-                    childAspectRatio: 0.65,
+                    childAspectRatio: childAspectRatio,
                   ),
                   itemCount: state.items.length +
                       (state.status == Status.isLoadingMore ? 2 : 0),
                   itemBuilder: (context, index) {
-                    // Load more placeholder cells
                     if (index >= state.items.length) {
                       return Container(
                         decoration: BoxDecoration(

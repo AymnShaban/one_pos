@@ -66,4 +66,3 @@ export 'presentation/bloc/journal_entry/journal_entry_event.dart';
 
 export 'presentation/screens/vouchers_screen.dart';
 
-export 'presentation/screens/create_voucher_screen.dart';

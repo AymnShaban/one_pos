@@ -85,39 +85,24 @@ class _ProductSearchViewState extends State<_ProductSearchView> {
         builder: (context, state) {
           if (_controller.text.trim().isEmpty &&
               state.status == Status.initial) {
-            return Center(
-              child: Text(
-                'new_invoice.search_product'.tr(),
-                style: TextStyle(
-                  color: const Color(0xff8A8F99),
-                  fontSize: 14.sp,
-                ),
-              ),
+            return AppEmptyView(
+              title: 'new_invoice.search_product'.tr(),
+              icon: Icons.search,
             );
           }
 
           if (state.status == Status.loading) {
-            return const Center(child: CircularProgressIndicator());
+            return const AppLoadingView();
           }
 
           if (state.status == Status.failure) {
-            return Center(
-              child: Text(
-                state.errorMessage ?? 'error'.tr(),
-                style: TextStyle(color: Colors.red, fontSize: 14.sp),
-              ),
-            );
+            return AppErrorView(message: state.errorMessage ?? 'error'.tr());
           }
 
           if (state.items.isEmpty) {
-            return Center(
-              child: Text(
-                'no_products'.tr(),
-                style: TextStyle(
-                  color: const Color(0xff8A8F99),
-                  fontSize: 14.sp,
-                ),
-              ),
+            return AppEmptyView(
+              title: 'no_products'.tr(),
+              icon: Icons.search_off_rounded,
             );
           }
 

@@ -30,13 +30,17 @@ class PrinterState extends Equatable {
     String? errorMessage,
     bool? isBuiltInPrinter,
     bool? isBuiltInConnected,
+    // PRN-005: `x ?? this.x` can't clear a nullable field; these flags can.
+    bool clearConnectedMac = false,
+    bool clearError = false,
   }) {
     return PrinterState(
       devicesStatus: devicesStatus ?? this.devicesStatus,
       devices: devices ?? this.devices,
-      connectedMac: connectedMac ?? this.connectedMac,
+      connectedMac:
+          clearConnectedMac ? null : (connectedMac ?? this.connectedMac),
       printStatus: printStatus ?? this.printStatus,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       isBuiltInPrinter: isBuiltInPrinter ?? this.isBuiltInPrinter,
       isBuiltInConnected: isBuiltInConnected ?? this.isBuiltInConnected,
     );
@@ -72,7 +76,7 @@ class PrinterBloc extends Bloc<PrinterEvent, PrinterState> {
       LoadPairedDevices event,
       Emitter<PrinterState> emit,
       ) async {
-    emit(state.copyWith(devicesStatus: Status.loading, errorMessage: null));
+    emit(state.copyWith(devicesStatus: Status.loading, clearError: true));
     final result = await _dataSource.pairedDevices();
     result.fold(
           (f) => emit(state.copyWith(
@@ -86,7 +90,7 @@ class PrinterBloc extends Bloc<PrinterEvent, PrinterState> {
       ConnectPrinter event,
       Emitter<PrinterState> emit,
       ) async {
-    emit(state.copyWith(printStatus: Status.loading, errorMessage: null));
+    emit(state.copyWith(printStatus: Status.loading, clearError: true));
     final result = await _dataSource.connect(event.mac);
     result.fold(
           (f) => emit(state.copyWith(
@@ -95,7 +99,7 @@ class PrinterBloc extends Bloc<PrinterEvent, PrinterState> {
           connectedMac: event.mac,
           isBuiltInPrinter: false,
           isBuiltInConnected: false,
-          errorMessage: null,
+          clearError: true,
           printStatus: Status.success)),
     );
   }
@@ -105,7 +109,7 @@ class PrinterBloc extends Bloc<PrinterEvent, PrinterState> {
       ConnectBuiltInPrinter event,
       Emitter<PrinterState> emit,
       ) async {
-    emit(state.copyWith(printStatus: Status.loading, errorMessage: null));
+    emit(state.copyWith(printStatus: Status.loading, clearError: true));
     final result = await _dataSource.connectBuiltIn();
     result.fold(
           (f) => emit(state.copyWith(
@@ -114,7 +118,7 @@ class PrinterBloc extends Bloc<PrinterEvent, PrinterState> {
           connectedMac: PrinterDataSourceImpl.BUILT_IN_PRINTER_MAC,
           isBuiltInPrinter: true,
           isBuiltInConnected: true,
-          errorMessage: null,
+          clearError: true,
           printStatus: Status.success)),
     );
   }
@@ -124,25 +128,28 @@ class PrinterBloc extends Bloc<PrinterEvent, PrinterState> {
       CheckBuiltInPrinter event,
       Emitter<PrinterState> emit,
       ) async {
-    emit(state.copyWith(devicesStatus: Status.loading, errorMessage: null));
+    // PRN-005: this check runs together with LoadPairedDevices. It must not
+    // write devicesStatus, or its result could overwrite (hide) a real
+    // device-list failure. It only sets the built-in flags.
     final result = await _dataSource.isBuiltInPrinterAvailable();
-    result.fold(
-          (f) => emit(state.copyWith(
-          devicesStatus: Status.failure, errorMessage: f.message)),
-          (available) => emit(state.copyWith(
-        devicesStatus: Status.success,
-        isBuiltInPrinter: available,
-        isBuiltInConnected: available,
-        connectedMac: available ? PrinterDataSourceImpl.BUILT_IN_PRINTER_MAC : null,
-      )),
-    );
+    final available = result.fold((_) => false, (ok) => ok);
+    emit(state.copyWith(
+      isBuiltInPrinter: available,
+      isBuiltInConnected: available,
+      connectedMac: available ? PrinterDataSourceImpl.BUILT_IN_PRINTER_MAC : null,
+      clearConnectedMac:
+          !available && state.connectedMac == PrinterDataSourceImpl.BUILT_IN_PRINTER_MAC,
+    ));
   }
 
   Future<void> _onPrint(
       PrintReceipt event,
       Emitter<PrinterState> emit,
       ) async {
-    emit(state.copyWith(printStatus: Status.loading, errorMessage: null));
+    // PRN-012: one print job at a time — a second tap while printing must
+    // not send the receipt twice.
+    if (state.printStatus == Status.loading) return;
+    emit(state.copyWith(printStatus: Status.loading, clearError: true));
 
     // ✅ تحقق إذا كانت طابعة مدمجة
     final isBuiltIn = event.mac == PrinterDataSourceImpl.BUILT_IN_PRINTER_MAC;

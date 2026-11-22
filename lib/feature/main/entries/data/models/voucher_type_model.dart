@@ -1,4 +1,3 @@
-import  '../../entries_imports.dart';
 class VoucherTypeModel {
   final int? frmNum;
   final String? arName;

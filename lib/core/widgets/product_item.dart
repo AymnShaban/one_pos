@@ -132,7 +132,11 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
 
     if (customerModel == null) {
       if (mounted) {
-        showCustomSnackBar(context, 'please_log_in_to_add_to_cart'.tr());
+        showCustomSnackBar(
+          context,
+          'please_log_in_to_add_to_cart'.tr(),
+          type: AppSnackBarType.warning,
+        );
         Navigator.pushReplacement(context, LoginScreen.route());
       }
       return;
@@ -140,7 +144,13 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
 
     final stock = widget.product.stockQuantity.toInt();
     if (stock > 0 && _quantity >= stock) {
-      if (mounted) showCustomSnackBar(context, 'max_quantity_reached'.tr());
+      if (mounted) {
+        showCustomSnackBar(
+          context,
+          'max_quantity_reached'.tr(),
+          type: AppSnackBarType.warning,
+        );
+      }
       return;
     }
 
@@ -159,7 +169,11 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
 
     if (stockQuantity > 0 && _quantity >= stockQuantity) {
       if (mounted) {
-        showCustomSnackBar(context, 'max_quantity_reached'.tr());
+        showCustomSnackBar(
+          context,
+          'max_quantity_reached'.tr(),
+          type: AppSnackBarType.warning,
+        );
       }
       return;
     }
@@ -185,7 +199,11 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
 
     if (customerModel == null) {
       if (mounted) {
-        showCustomSnackBar(context, 'please_log_in_to_manage_cart'.tr());
+        showCustomSnackBar(
+          context,
+          'please_log_in_to_manage_cart'.tr(),
+          type: AppSnackBarType.warning,
+        );
         Navigator.pushReplacement(context, LoginScreen.route());
       }
       return;
@@ -197,9 +215,13 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
       setState(() {
         _quantity--;
         context.read<BasketBloc>().add(
+          // POS-003: basket lines are keyed by (productId, barcode of the
+          // selected unit) — not by the product code.
           DeleteBasketItem(
             widget.product.productId,
-            widget.product.productCode,
+            _basketItem.barCode,
+            unitValue: _basketItem.unitValue,
+            matchUnit: true,
           ),
         );
         context.read<BasketBloc>().add(const FetchBasketItems());
@@ -210,16 +232,16 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
   void _dispatchToBasket({required int customerId, required int quantity}) {
     final item = _basketItem;
     context.read<AddToBasketBloc>().add(
-          AddToBasket(
-            AddToBasketRequest(
-              customerID: customerId,
-              productID: item.productId,
-              productBarcode: item.barCode,
-              item: item,
-              quantity: quantity,
-            ),
-          ),
-        );
+      AddToBasket(
+        AddToBasketRequest(
+          customerID: customerId,
+          productID: item.productId,
+          productBarcode: item.barCode,
+          item: item,
+          quantity: quantity,
+        ),
+      ),
+    );
     context.read<BasketBloc>().add(const FetchBasketItems());
   }
 
@@ -239,13 +261,15 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
     // so empty-symbol payloads still show something readable. Reactively
     // tracks `InvoiceSetupBloc.selectedCurrency` so flipping the currency
     // dropdown updates the cards live.
-    final selectedCurrency =
-        context.watch<InvoiceSetupBloc>().state.selectedCurrency;
+    final selectedCurrency = context
+        .watch<InvoiceSetupBloc>()
+        .state
+        .selectedCurrency;
     final currencyLabel = (selectedCurrency?.currencySymbol.isNotEmpty == true)
         ? selectedCurrency!.currencySymbol
         : (isArabic
-            ? (selectedCurrency?.currencyArName ?? '')
-            : (selectedCurrency?.currencyEnName ?? ''));
+              ? (selectedCurrency?.currencyArName ?? '')
+              : (selectedCurrency?.currencyEnName ?? ''));
 
     return Container(
       width: itemWidth,
@@ -318,7 +342,7 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
                 ),
 
                 const SizedBox(height: 4),
-              _buildUnitSelector(isArabic),
+                _buildUnitSelector(isArabic),
 
                 const SizedBox(height: 6),
 
@@ -348,22 +372,21 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
 
     String unitLabel(ProductUnit u) {
       final name = isArabic ? u.unitArName : u.unitEnName;
-     // return '${_fmtUnitValue(u.unitValue)} $name'.trim();
-    return name;
+      // return '${_fmtUnitValue(u.unitValue)} $name'.trim();
+      return name;
     }
 
     if (units.length <= 1) {
       // Legacy behavior — keep the same one-line caption.
       final name = isArabic
           ? (widget.product.unitArName ??
-              widget.product.defaultUnitArName ??
-              '')
+                widget.product.defaultUnitArName ??
+                '')
           : (widget.product.unitEnName ??
-              widget.product.defaultUnitEnName ??
-              '');
+                widget.product.defaultUnitEnName ??
+                '');
       final unitString =
-
-      //    '${widget.product.unitValue ?? ""} $name'.trim();
+          //    '${widget.product.unitValue ?? ""} $name'.trim();
           name.trim();
 
       if (unitString.isEmpty) return const SizedBox.shrink();
@@ -393,8 +416,11 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
           value: selected,
           isDense: true,
           isExpanded: true,
-          icon: Icon(Icons.keyboard_arrow_down,
-              size: 16.sp, color: Colors.grey.shade700),
+          icon: Icon(
+            Icons.keyboard_arrow_down,
+            size: 16.sp,
+            color: Colors.grey.shade700,
+          ),
           style: TextStyle(
             color: Colors.grey.shade800,
             fontSize: 11.sp,
@@ -532,7 +558,6 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
     );
   }
 
-
   Widget _buildOutOfStockBanner() {
     return Positioned.fill(
       child: Container(
@@ -603,7 +628,11 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
     final customerModel = getIt<IUserCache>().getUserModel();
     if (customerModel == null) {
       if (mounted) {
-        showCustomSnackBar(context, 'please_log_in_to_add_to_cart'.tr());
+        showCustomSnackBar(
+          context,
+          'please_log_in_to_add_to_cart'.tr(),
+          type: AppSnackBarType.warning,
+        );
         Navigator.pushReplacement(context, LoginScreen.route());
       }
       return;
@@ -613,7 +642,13 @@ class _EnhancedProductItemState extends State<EnhancedProductItem> {
     var target = entered;
     if (stock > 0 && target > stock) {
       target = stock;
-      if (mounted) showCustomSnackBar(context, 'max_quantity_reached'.tr());
+      if (mounted) {
+        showCustomSnackBar(
+          context,
+          'max_quantity_reached'.tr(),
+          type: AppSnackBarType.warning,
+        );
+      }
     }
 
     if (target == _quantity) return;

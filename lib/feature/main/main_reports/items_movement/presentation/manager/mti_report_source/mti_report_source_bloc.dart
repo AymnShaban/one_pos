@@ -1,7 +1,7 @@
 import '../../../items_movement_import.dart';
 class MTIReportSourceBloc
     extends Bloc<MTIReportSourceEvent, MTIReportSourceState> {
-  final MTIReportSourceDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   MTIReportSourceBloc({
     required this.dataSource,
@@ -21,7 +21,7 @@ class MTIReportSourceBloc
       ),
     );
 
-    final result = await dataSource.getReportSources();
+    final result = await dataSource.getMtiReportSources();
 
     result.fold(
           (failure) {

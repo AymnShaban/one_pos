@@ -34,7 +34,7 @@ class _ProductListWrapperState extends State<ProductListWrapper> {
               if (state.status == Status.success &&
                   state.metadata['action'] == 'add') {
 
-                showCustomSnackBar(context, 'added_to_cart'.tr());
+                showCustomSnackBar(context, 'added_to_cart'.tr(), type: AppSnackBarType.success);
                 getIt<BasketBloc>().add(const FetchBasketItems());
               }
             },
@@ -43,7 +43,7 @@ class _ProductListWrapperState extends State<ProductListWrapper> {
             listener: (context, state) {
               if (state.status == Status.success &&
                   state.metadata['action'] == 'add') {
-                showCustomSnackBar(context, 'added_to_cart'.tr());
+                showCustomSnackBar(context, 'added_to_cart'.tr(), type: AppSnackBarType.success);
                 getIt<BasketBloc>().add(const FetchBasketItems());
               }
             },

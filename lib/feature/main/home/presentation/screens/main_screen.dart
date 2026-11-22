@@ -1,27 +1,10 @@
 part of '../../home_imports.dart';
 
-/// Top-level screen. Hosts the 6-tab bottom navigation (per the redesign):
-///
-///   0 — Home (the redesigned dashboard)
-///   1 — Live Sales (the existing sales catalogue / basket flow)
-///   2 — Accounts (placeholder)
-///   3 — Reports
-///   4 — More (placeholder)
-///   5 — Settings
-///
-/// Tabs share state via `IndexedStack`, so popping back into a tab restores
-/// it instead of rebuilding. Order is *logical* — Directionality.rtl
-/// renders Home rightmost on Arabic locales, which matches the design.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
   static final List<Widget> _screens = [
-    // 0 — Home
     const HomeTab(),
-
-    // 1 — Live Sales (catalogue + basket flow). SalesCategoryBloc is
-    // provided inside SalesTab so the load fires when that tab actually
-    // mounts (lazy-load pattern).
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => getIt<SalesBloc>()),
@@ -32,43 +15,19 @@ class MainScreen extends StatefulWidget {
       ],
       child: const SalesTab(),
     ),
-
-
     MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (_) => getIt<EntriesBloc>(),
-        ),
-        BlocProvider(
-          create: (_) => getIt<MainAccountsBloc>(),
-        ), BlocProvider(
-          create: (_) => getIt<FillAccountsBloc>(),
-        ),
-        BlocProvider(
-          create: (_) => getIt<VoucherCreationBloc>(),
-        ),
-        BlocProvider(
-          create: (_) => getIt<JournalEntryBloc>(),
-        ),
-        BlocProvider(
-          create: (_) => getIt<CurrenciesBloc>(),
-        ),
-        BlocProvider(
-          create: (_) => getIt<BranchesBloc>(), // ✅ أضف هذا
-        ),
+        BlocProvider(create: (_) => getIt<EntriesBloc>()),
+        BlocProvider(create: (_) => getIt<MainAccountsBloc>()),
+        BlocProvider(create: (_) => getIt<FillAccountsBloc>()),
+        BlocProvider(create: (_) => getIt<VoucherCreationBloc>()),
+        BlocProvider(create: (_) => getIt<JournalEntryBloc>()),
+        BlocProvider(create: (_) => getIt<CurrenciesBloc>()),
+        BlocProvider(create: (_) => getIt<BranchesBloc>()),
       ],
-      child:  VoucherCreationScreen(),
+      child: VoucherCreationScreen(),
     ),
-
-    // 2 — Accounts (not built yet)
-     ClientStatementScreen(),
-
-
-
-    // 4 — More (not built yet)
-
-
-    // 5 — Settings
+    const EmployeeAffairsScreen(),
     BlocProvider(
       create: (_) => getIt<SettingsBloc>(),
       child: const SettingsTab(),
@@ -80,18 +39,17 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  final Set<int> _visitedTabs = {};
+
   @override
   void initState() {
     super.initState();
-
     context.read<HomeBloc>().add(const InitHome());
     context.read<DailyOperationsBloc>().add(const LoadDailyOperations());
     final topSellingBloc = context.read<TopSellingBloc>();
     if (topSellingBloc.state.status != Status.success) {
       topSellingBloc.add(const LoadTopSellingItems());
     }
-
-
     final lowStockBloc = context.read<LowStockBloc>();
     if (lowStockBloc.state.status != Status.success) {
       lowStockBloc.add(const LoadLowStockItems());
@@ -102,28 +60,59 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return BlocBuilder<NavBloc, NavState>(
       builder: (context, state) {
+        _visitedTabs.add(state.currentIndex);
         return Scaffold(
           body: IndexedStack(
             index: state.currentIndex,
-            children: MainScreen._screens,
+            children: [
+              for (var i = 0; i < MainScreen._screens.length; i++)
+                _visitedTabs.contains(i)
+                    ? MainScreen._screens[i]
+                    : const SizedBox.shrink(),
+            ],
           ),
           bottomNavigationBar: _BottomNavBar(currentIndex: state.currentIndex),
+          // AI assistant: Home tab only (on POS it would cover the cart and
+          // checkout), and only when it can actually work for this user.
+          floatingActionButton: state.currentIndex == 0
+              ? AssistantEntryButton(
+                  available: AssistantAvailability.isAvailable(
+                    firebaseReady: FirebaseBootstrap.isFirebaseReady,
+                    isAuthenticated: getIt<PermissionService>().isAuthenticated,
+                  ),
+                  factory: () => getIt<AssistantSessionFactory>(),
+                  media: () => getIt<AssistantMediaSource>(),
+                )
+              : null,
         );
       },
     );
   }
 }
 
-/// 6-tab bottom navigation. The Live Sales item (index 1) gets a slightly
-/// raised circular treatment so it reads as the primary action — same
-/// pattern the design screenshot calls out.
+class _NavItemData {
+  const _NavItemData(this.icon, this.activeIcon, this.labelKey);
+
+  final IconData icon;
+  final IconData activeIcon;
+  final String labelKey;
+}
+
 class _BottomNavBar extends StatelessWidget {
   final int currentIndex;
 
   const _BottomNavBar({required this.currentIndex});
 
-  static const _accent = AppColors.mainAppColor;
-  static const _muted = AppColors.secondaryAppColor;
+  static const List<_NavItemData> _items = [
+    _NavItemData(Icons.home_outlined, Icons.home_rounded, 'nav_home'),
+    _NavItemData(Icons.sell_outlined, Icons.sell_rounded, 'home.pos'),
+    _NavItemData(
+        Icons.receipt_long_outlined, Icons.receipt_long, 'nav_entries'),
+    _NavItemData(
+        Icons.badge_outlined, Icons.badge_rounded, 'employee_affairs.title'),
+    _NavItemData(
+        Icons.settings_outlined, Icons.settings_rounded, 'nav_settings'),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -150,59 +139,35 @@ class _BottomNavBar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _item(
-                context,
-                0,
-                Icons.home_outlined,
-                Icons.home_rounded,
-                'nav_home'.tr(),
-              ),
-              _item(
-                context,
-                1,
-                Icons.sell_outlined,
-                Icons.sell_rounded,
-                'home.pos'.tr(),
-              ),
-
-              _item(
-                context,
-                2,
-                Icons.receipt_long_outlined,
-                Icons.receipt_long,
-                'nav_entries'.tr(),
-              ),
-              _item(
-                context,
-                3,
-                Icons.receipt_long_outlined,
-                Icons.receipt_long_rounded,
-                'nav_accounts'.tr(),
-              ),
-
-              _item(
-                context,
-                4,
-                Icons.settings_outlined,
-                Icons.settings_rounded,
-                'nav_settings'.tr(),
-              ),
+              for (var i = 0; i < _items.length; i++)
+                _BottomNavItem(
+                  index: i,
+                  data: _items[i],
+                  selected: currentIndex == i,
+                ),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _item(
-    BuildContext context,
-    int index,
-    IconData icon,
-    IconData activeIcon,
-    String label,
-  ) {
-    final selected = currentIndex == index;
-    final color = selected ? _accent : _muted;
+class _BottomNavItem extends StatelessWidget {
+  const _BottomNavItem({
+    required this.index,
+    required this.data,
+    required this.selected,
+  });
+
+  final int index;
+  final _NavItemData data;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final color =
+        selected ? AppColors.mainAppColor : AppColors.secondaryAppColor;
     return Expanded(
       child: InkWell(
         borderRadius: BorderRadius.circular(12.r),
@@ -212,10 +177,11 @@ class _BottomNavBar extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(selected ? activeIcon : icon, color: color, size: 22.sp),
+              Icon(selected ? data.activeIcon : data.icon,
+                  color: color, size: 22.sp),
               SizedBox(height: 4.h),
               Text(
-                label,
+                data.labelKey.tr(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -230,5 +196,4 @@ class _BottomNavBar extends StatelessWidget {
       ),
     );
   }
-
 }

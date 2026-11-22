@@ -1,4 +1,103 @@
 {
+  "could_not_launch_whatsapp": "Could not open WhatsApp",
+  "support_contact_number": "Support number",
+  "call_failed": "Could not place the call",
+  "call_now": "Call now",
+  "unable_to_open_whatsapp": "Unable to open WhatsApp",
+  "contact_via_whatsapp": "Contact via WhatsApp",
+  "limit": "Limit",
+  "after_limit_price": "Price after limit",
+  "please_log_in_to_add_to_cart": "Please log in to add to the cart",
+  "please_log_in_to_manage_cart": "Please log in to manage the cart",
+  "address": "Address",
+  "error_loading_areas": "Could not load areas",
+  "no_areas_available": "No areas available",
+  "select_area": "Select area",
+  "delivery_details": "Delivery details",
+  "delivery_fee": "Delivery fee",
+  "invoice_cleared": "Invoice cleared",
+  "save": "Save",
+  "camera_permission_denied": "Camera permission denied",
+  "scanning": "Scanning…",
+  "scan_or_type_barcode": "Scan or type a barcode",
+  "confirm_clear": "Confirm clear",
+  "export_success": "Exported successfully",
+  "error_loading_accounts": "Could not load accounts",
+  "error_loading_customers": "Could not load customers",
+  "error_loading_report_sources": "Could not load report sources",
+  "please_select_person_account": "Please select a person account",
+  "please_select_main_account": "Please select a main account",
+  "please_select_pattern": "Please select a pattern",
+  "error_loading_patterns": "Could not load patterns",
+  "error_loading_main_accounts": "Could not load main accounts",
+  "error_loading_person_accounts": "Could not load person accounts",
+  "error_loading_branches": "Could not load branches",
+  "error_loading_currencies": "Could not load currencies",
+  "item_name": "Item name",
+  "please_select_branches": "Please select branches",
+  "error_loading_report": "Could not load the report",
+  "loading_branches": "Loading branches…",
+  "serials": "Serial numbers",
+  "explanation": "Description",
+  "error_loading_products": "Could not load products",
+  "error_loading_groups": "Could not load groups",
+  "error_loading_stores": "Could not load stores",
+  "error_loading_cost_centers": "Could not load cost centers",
+  "month_names": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
+  "to": "To",
+  "parent_account": "Cost Center",
+  "invoice_detail": "Invoice Details",
+  "check_due_date": "Check Due Date",
+  "enter_voucher_details": "Enter voucher details",
+  "voucher_value": "Voucher Value",
+  "counter_account": "Counter Account",
+  "account_value": "Account Value",
+  "manual_entry": "Manual Entry",
+  "auto_from_account": "Auto from account",
+  "enter_amount": "Enter amount",
+  "enter_received_from": "Enter received from",
+  "optional_notes": "Optional",
+  "enter_check_number": "Enter check number",
+  "select_due_date": "Select due date",
+  "discount_value": "Discount Value",
+  "operation": "Operation",
+  "account_name": "Account Name",
+  "no_data_available_in_table": "No data available in table",
+  "clear": "Clear",
+  "please_select_voucher_type": "Please select a voucher type",
+  "please_enter_valid_amount": "Please enter a valid amount",
+  "please_select_currency": "Please select a currency",
+  "voucher_created_successfully": "Voucher created successfully",
+  "no_voucher_types_available": "No voucher types available",
+  "no_currencies_available": "No currencies available",
+  "please_fill_required_fields": "Please fill in the required fields",
+  "entry_number": "Voucher No.",
+  "message": "Message",
+  "ok": "OK",
+  "invoice_result_unknown": "The server did not confirm the invoice number. The invoice may have been saved; check the invoices list before retrying.",
+  "checkout": {
+    "select_branch": "Please select a branch before completing the sale",
+    "customer_required_for_credit": "The invoice is not fully paid. Please select a customer account",
+    "prices_hidden": "You do not have permission to view or edit prices"
+  },
+  "session_expired": "Your session has expired. Please log in again.",
+  "employee_affairs": {
+    "title": "Employee Affairs",
+    "empty_message": "No content available yet"
+  },
   "nav_home": "Home",
   "nav_sales": "Sales",
   "nav_invoices": "Invoices",
@@ -7,7 +106,6 @@
   "nav_live_sales": "Live Sales",
   "nav_accounts": "Account Statement",
   "nav_more": "More",
-
   "your_basket": "Your Basket",
   "view_basket": "View Basket",
   "added_to_cart": "Added to cart",
@@ -49,6 +147,7 @@
   "clear_invoice": "Clear",
   "export_excel": "Export to Excel",
   "stock_taking": {
+    "fractional_not_supported": "Fractional quantities cannot be saved yet. Please enter whole quantities.",
     "title": "Stock Taking",
     "select_store": "Select Store",
     "loading_stores": "Loading stores...",
@@ -65,14 +164,13 @@
     "save_error": "An error occurred while saving stock taking",
     "add_products_first": "Please add products first",
     "export_excel_first": "Please export the Excel file for the products before saving",
-
     "clear_confirmation": "Are you sure you want to clear the products?",
     "invoice_cleared": "Products cleared successfully",
-
     "yes": "Yes",
     "no": "No"
   },
   "auth": {
+    "activation_server_error": "Could not reach the activation server. Please try again later.",
     "welcome_back": "Welcome Back",
     "shop_easily_and_enjoy_special_offers": "Sign in to continue",
     "username": "Username",
@@ -87,9 +185,28 @@
     "no_configuration_found": "No configuration found for this code",
     "device_deactivated": "This device has been deactivated",
     "exit_confirmation": "Are you sure you want to exit?",
-    "invalid_username_or_password": "Invalid username or password"
+    "invalid_username_or_password": "Invalid username or password",
+    "or_activate_using": "Or activate using",
+    "scan_barcode": "Scan Barcode",
+    "scan_barcode_subtitle": "Use the camera",
+    "nfc_activation": "NFC Activation",
+    "nfc_activation_subtitle": "Tap your card",
+    "nfc_instruction": "Bring the activation card close to the back of your device",
+    "nfc_reading": "Reading… hold still",
+    "nfc_unavailable": "NFC is not available. Make sure your device supports NFC and it is enabled.",
+    "nfc_read_error": "Couldn't read the card. Please try again.",
+    "invalid_activation_code": "Invalid activation code",
+    "code_captured": "Code captured — review and confirm",
+    "need_help": "Need help?",
+    "need_help_subtitle": "To get a copy of the program or contact technical support, you can access Help & Support from here."
   },
   "home": {
+    "invoice_items_profit": "Invoice Items Profit",
+    "invoice_items_profit_subtitle": "Analyze invoice item profits",
+    "expenses_analysis": "Expense Analysis",
+    "expenses_analysis_subtitle": "Track expenses and costs",
+    "vouchers_movement": "Receipts & Payments Vouchers",
+    "vouchers_movement_subtitle": "Track receipts and payments",
     "title": "The One POS",
     "subtitle": "Point of Sale",
     "welcome": "Welcome",
@@ -98,7 +215,6 @@
     "synced": "Synced",
     "offline": "Offline",
     "today_sales": "Today's Sales",
-
     "invoices": "Invoices",
     "products": "Products",
     "active": "Active",
@@ -110,7 +226,7 @@
     "manage_invoices": "Manage Invoices",
     "reports": "Reports",
     "customers": "Customers",
-    "invoice_collection" : "Invoice Collection",
+    "invoice_collection": "Invoice Collection",
     "welcome_admin": "Welcome, System Administrator",
     "total_revenue": "Total Revenue",
     "total_expenses": "Total Expenses",
@@ -129,6 +245,8 @@
     "top_selling_subtitle": "Best selling products",
     "live_sales": "Live Sales",
     "live_sales_subtitle": "Track invoices in real time",
+    "account_statement": "Account Statement",
+    "account_statement_subtitle": "Customer account movements and balances",
     "branches_analysis": "Branch Analysis",
     "branches_subtitle": "Branch performance and sales",
     "stock_transfers": "Stock Transfers",
@@ -150,32 +268,25 @@
     "hawalli": "Hawalli",
     "farwaniya": "Farwaniya",
     "ahmadi": "Ahmadi",
-
-
     "branch_profit": "Branch Profit",
     "branch_profit_subtitle": "Compare profit across all branches",
     "items_inventory": "Items Inventory",
     "items_inventory_subtitle": "View and track item quantities and movements",
     "invoice_profit": "Invoice Profit",
     "invoice_profit_subtitle": "Analyze profit for every invoice",
-
     "invoice_category_profit": "Invoice Category Profit",
     "invoice_category_profit_subtitle": "Analyze profit by invoice category",
     "items_balance_report": "Item Stock Balance Report",
     "items_balance_report_subtitle": "View stock balances and quantities for all inventory items",
     "revenue_analysis": "Revenue Analysis",
     "revenue_analysis_subtitle": "Revenue by period and branch",
-
     "expense_analysis": "Expense Analysis",
     "expense_analysis_subtitle": "Track expenses and costs",
-
     "items_movement": "Items Movement",
     "items_movement_subtitle": "Sales, purchases and transfers",
-
     "receipts_payments": "Receipts & Payments",
     "receipts_payments_subtitle": "Track collections and payments"
   },
-
   "sales": {
     "title": "Sales",
     "search_product": "Search for a product...",
@@ -198,7 +309,6 @@
     "unit": "Unit",
     "only_active": "Only active"
   },
-
   "invoices": {
     "title": "Invoice Management",
     "subtitle": "View and manage all invoices",
@@ -218,7 +328,6 @@
     "delete_success": "Invoice deleted successfully",
     "delete_error": "Failed to delete invoice"
   },
-
   "reports": {
     "title": "Reports",
     "daily_sales": "Daily Sales",
@@ -245,10 +354,23 @@
     "items_balance_report_header": "Item Stock Balance Report",
     "items_balance_report_description": "View current stock quantities, inventory statistics, and top-performing items."
   },
-
   "settings": {
+    "faq": "FAQ",
+    "faq_subtitle": "Answers to common questions",
+    "deactivation_failed": "Could not deactivate the device. Please try again",
     "title": "Settings",
     "subtitle": "Manage application settings",
+    "preferences": "Preferences",
+    "language": "Language",
+    "language_subtitle": "App display language",
+    "username": "Username",
+    "role": "Role",
+    "application": "Application",
+    "support": "Support & Contact",
+    "support_subtitle": "Get help from our team",
+    "session": "Session",
+    "version_unavailable": "Unavailable",
+    "load_error": "Failed to load settings",
     "account": "Account",
     "system": "System",
     "information": "Information",
@@ -279,10 +401,79 @@
     "reset": "Reset",
     "reset_activation": "Reset Device Activation",
     "reset_activation_subtitle": "Remove the current activation and enter a new activation code",
-    "reset_success": "Activation reset successfully"
+    "reset_success": "Activation reset successfully",
+    "printing": "Printing",
+    "receipt_designer": "Print Settings",
+    "receipt_designer_subtitle": "Customize the printed receipt"
   },
-
+  "support": {
+    "title": "Support & Contact",
+    "subtitle": "Choose the most convenient way to reach the TheOne System team.",
+    "free_support": "The first year of technical support is free from the installation date.",
+    "whatsapp_section": "Message us on WhatsApp",
+    "whatsapp": "WhatsApp",
+    "whatsapp_greeting": "Hello, I need help with the TheOne System software.",
+    "call_section": "Call us",
+    "copy_hint": "Long-press to copy",
+    "email_section": "Email us",
+    "faq_entry_title": "Frequently Asked Questions",
+    "faq_entry_subtitle": "Quick answers about language, operation, integration and security.",
+    "company_blurb": "TheOne System — since 2004, building specialized business-management software across Kuwait, Egypt and Iraq.",
+    "load_error": "Couldn't load contact details.",
+    "launch_failed": "Couldn't open the app. Try again or copy the number.",
+    "copied": "Copied {}",
+    "kuwait": "Kuwait",
+    "egypt": "Egypt",
+    "sales": "Sales",
+    "general_inquiries": "General Inquiries"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Find your answer or pick a category.",
+    "search_hint": "Search questions",
+    "all": "All",
+    "empty_category": "No questions in this category.",
+    "empty_results": "No results for \"{}\".",
+    "empty_hint": "Try another keyword or contact us directly on WhatsApp.",
+    "cta_title": "Ready to grow your business?",
+    "cta_subtitle": "Request a quote on WhatsApp and our team will reply.",
+    "quote": "Quote – {}",
+    "category": {
+      "language": "Language",
+      "operation": "Operation",
+      "integration": "Integration",
+      "support": "Support",
+      "security": "Security"
+    },
+    "items": {
+      "bilingual": {
+        "q": "Does the software support Arabic and English?",
+        "a": "Yes, all our systems are fully bilingual (Arabic + English) with RTL support across every screen and report."
+      },
+      "offline": {
+        "q": "Do I always need an internet connection?",
+        "a": "The system works both online and offline. You can run it on a local network, or from the cloud to access it anywhere."
+      },
+      "whatsapp": {
+        "q": "Does the software integrate with WhatsApp?",
+        "a": "Yes, we provide professional integration with the Meta platform to send invoices, notifications and offers over WhatsApp."
+      },
+      "support_cost": {
+        "q": "How much does technical support cost?",
+        "a": "The first year of technical support is free from the installation date. Renewing the support contract is available at competitive prices."
+      },
+      "training": {
+        "q": "Do you provide training on the software?",
+        "a": "Yes, we provide comprehensive team training at installation, plus tutorial videos and a user manual."
+      },
+      "security": {
+        "q": "Is my data secure?",
+        "a": "We use the latest encryption techniques with regular automatic backups to protect your company's data."
+      }
+    }
+  },
   "common": {
+    "required": "This field is required",
     "error": "Something went wrong",
     "cancel": "Cancel",
     "confirm": "Confirm",
@@ -303,7 +494,6 @@
     "EGP": "EGP",
     "total": "Total"
   },
-
   "purchase_invoice": {
     "title": "Purchase Invoice",
     "invoice_number": "Purchase Invoice No.",
@@ -311,13 +501,10 @@
     "review": "Review",
     "order_saved_successfully": "Purchase invoice saved successfully"
   },
-
   "printing": {
+    "timeout": "The printer did not respond in time. Check that it is on and in range.",
     "title": "Print Receipt",
     "paper_size": "Paper size",
-    "size_55": "55 mm",
-    "size_72": "72 mm",
-    "size_80": "80 mm",
     "select_printer": "Select a printer",
     "no_printers": "No paired printers. Pair one in Bluetooth settings first.",
     "no_bluetooth": "Bluetooth is unavailable",
@@ -332,7 +519,134 @@
     "connect_failed": "Could not connect to the printer",
     "write_failed": "Could not send data to the printer",
     "thank_you": "Thank you",
-    "built_in_print": "Print on Built-in Printer"
+    "built_in_print": "Print on Built-in Printer",
+    "layout_load_failed": "Your saved receipt design could not be read; the default design is used",
+    "paper_from_designer": "{paper} — set in the Invoice Designer",
+    "thermal_needs_roll": "This layout uses A4 paper. To print on a thermal printer, choose 58, 72 or 80 mm in the Invoice Designer.",
+    "preview": "Print preview",
+    "generating_pdf": "Preparing the invoice PDF…",
+    "share_pdf": "Share PDF",
+    "save_pdf": "Save PDF",
+    "pdf_saved": "Invoice PDF saved",
+    "save_cancelled": "Save cancelled",
+    "save_failed": "Could not save the PDF",
+    "share_failed": "Could not open sharing"
+  },
+  "receipt_designer": {
+    "saving": "Saving…",
+    "saved": "Saved",
+    "save_failed": "Save failed",
+    "branding_protected": "Protected — always printed at the end of the invoice",
+    "paper_mm": "{n} mm",
+    "title": "Print Settings",
+    "company_info": "Company Information",
+    "company_hint": "Saved on this device only, separately for each company. Empty fields are never printed.",
+    "save_draft": "Save Draft",
+    "draft_saved": "Draft saved",
+    "activate": "Apply to Printing",
+    "activate_title": "Apply design?",
+    "activate_msg": "This design will be used for all printed receipts.",
+    "activated": "Design applied to printing",
+    "reset": "Restore Default",
+    "reset_title": "Restore default layout?",
+    "reset_msg": "Company information is kept. Only the layout returns to default.",
+    "discard_title": "Discard changes?",
+    "discard_msg": "You have unsaved changes. Leave without saving?",
+    "elements": "Receipt Elements",
+    "add_element": "Add Element",
+    "remove": "Remove",
+    "branding_locked": "“Powered by TheOne” branding is permanent and always printed.",
+    "sample_preview": "Live preview (sample data)",
+    "alignment": "Alignment",
+    "font_size": "Font size",
+    "bold": "Bold",
+    "custom_text": "Text",
+    "logo_height": "Logo height",
+    "spacing": "Spacing",
+    "upload_logo": "Upload Logo",
+    "simplified_tax_invoice": "Simplified Tax Invoice",
+    "sales_invoice": "Sales Invoice",
+    "sales_return": "Sales Return",
+    "sales": "Sales",
+    "default_invoice": {
+      "invoice_number": "Invoice No.",
+      "order_date": "Order Date",
+      "customer": "Customer",
+      "phone": "Phone",
+      "delivery_address": "Delivery Address",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "addition": "Addition",
+      "total": "Final Price",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "payment_method": "Payment Method",
+      "status": "Status",
+      "thank_you": "Thank you for shopping with us",
+      "thank_you_named": "Thank you for shopping at {name}"
+    },
+    "element": {
+      "customerPhone": "Customer Phone",
+      "deliveryAddress": "Delivery Address",
+      "orderStatus": "Order Status",
+      "companyLogo": "Company Logo",
+      "companyName": "Company Name",
+      "companyTagline": "Tagline",
+      "companyAddress": "Address",
+      "companyPhone": "Phone",
+      "companyEmail": "Email",
+      "taxNumber": "Tax Number",
+      "commercialReg": "Commercial Reg. No.",
+      "invoiceTitle": "Invoice Title",
+      "invoiceNumber": "Invoice No.",
+      "invoiceDateTime": "Date & Time",
+      "invoiceType": "Invoice Type",
+      "branch": "Branch",
+      "cashier": "Cashier",
+      "customer": "Customer",
+      "paymentMethod": "Payment Method",
+      "productsTable": "Products Table",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "addition": "Addition",
+      "total": "Total",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "customText": "Custom Text",
+      "divider": "Divider",
+      "spacer": "Spacer",
+      "thankYou": "Thank-you Note"
+    },
+    "col": {
+      "item": "Item",
+      "qty": "Qty",
+      "price": "Price",
+      "total": "Total"
+    },
+    "tab_preview": "Live Preview",
+    "unsaved": "Unsaved",
+    "visible": "Visible on receipt",
+    "align_start": "Start",
+    "align_center": "Center",
+    "align_end": "End",
+    "columns": "Columns",
+    "width": "Width",
+    "empty_column": "Empty — drop an element here",
+    "empty_layout": "No rows yet. Add an element to start.",
+    "duplicate": "Duplicate",
+    "new_row_above": "New row above",
+    "new_row_below": "New row below",
+    "move_prev_col": "Previous column",
+    "move_next_col": "Next column",
+    "edit_props": "Edit properties",
+    "hide": "Hide",
+    "show": "Show",
+    "element_spacing": "Spacing between elements",
+    "spacing_compact": "Compact",
+    "spacing_normal": "Normal",
+    "spacing_relaxed": "Relaxed",
+    "saved_for_printing": "Saved — this design is now used for printing",
+    "paper_a4": "A4"
   },
   "invoice_details": {
     "title": "Invoice Details",
@@ -367,6 +681,8 @@
     "currency_default": "KWD"
   },
   "new_invoice": {
+    "price_quote_title": "Price Quote",
+    "price_quote_pattern": "Price quote pattern",
     "title": "New Sales Invoice",
     "seller": "Seller",
     "currency": "Currency",
@@ -421,72 +737,69 @@
     "required": "Required",
     "invalid": "Invalid value"
   },
-
-
   "live_sales_report": {
-    "title":                       "Live Sales",
-    "branches":                    "Branches",
-    "sellers":                     "Sellers",
-    "all":                         "All",
-    "report_options":              "Report Options",
-    "show_by_seller":              "Show by Seller",
-    "show_weight":                 "Show Weight",
-    "show_in_branch_currency":     "Show invoices in branch currency",
-    "from_date":                   "From date",
-    "to_date":                     "To date",
-    "preview":                     "Preview",
-    "no_results":                  "No data for the selected filters",
-    "qty":                         "Qty",
-    "value":                       "Value",
-    "invoice_no":                  "Invoice No",
-    "payment_methods":             "Payment Methods",
-    "sum_profit":                  "Profit",
-    "sum_final_value":             "Final Value",
-    "sum_cost":                    "Cost",
-    "sum_profit_ratio":            "Profit %",
-    "sum_qty":                     "Total Qty",
-    "sum_cost_ratio":              "Cost %",
-    "select_at_least_one_branch":  "Select at least one branch",
-    "select_branch_or_seller":     "Select at least one branch or seller",
-    "disabled_by_sellers":         "Clear the seller selection to filter by branch",
-    "disabled_by_branches":        "Clear the branch selection to filter by seller",
-    "invoice":                     "Invoice",
-    "total_value":                 "Total Value",
-    "total_cost":                  "Total Cost",
-    "total_profit":                "Total Profit",
-    "total_qty":                   "Total Qty",
-    "profit_ratio":                "Profit Ratio",
-    "profit_of_cost_ratio":        "Profit-to-Cost Ratio"
+    "title": "Live Sales",
+    "branches": "Branches",
+    "sellers": "Sellers",
+    "all": "All",
+    "report_options": "Report Options",
+    "show_by_seller": "Show by Seller",
+    "show_weight": "Show Weight",
+    "show_in_branch_currency": "Show invoices in branch currency",
+    "from_date": "From date",
+    "to_date": "To date",
+    "preview": "Preview",
+    "no_results": "No data for the selected filters",
+    "qty": "Qty",
+    "value": "Value",
+    "invoice_no": "Invoice No",
+    "payment_methods": "Payment Methods",
+    "sum_profit": "Profit",
+    "sum_final_value": "Final Value",
+    "sum_cost": "Cost",
+    "sum_profit_ratio": "Profit %",
+    "sum_qty": "Total Qty",
+    "sum_cost_ratio": "Cost %",
+    "select_at_least_one_branch": "Select at least one branch",
+    "select_branch_or_seller": "Select at least one branch or seller",
+    "disabled_by_sellers": "Clear the seller selection to filter by branch",
+    "disabled_by_branches": "Clear the branch selection to filter by seller",
+    "invoice": "Invoice",
+    "total_value": "Total Value",
+    "total_cost": "Total Cost",
+    "total_profit": "Total Profit",
+    "total_qty": "Total Qty",
+    "profit_ratio": "Profit Ratio",
+    "profit_of_cost_ratio": "Profit-to-Cost Ratio"
   },
-
   "invoice_collection": {
-    "title":              "Invoice Collection",
-    "branch":             "Branch",
-    "select_branch":      "Select Branch",
-    "date":               "Date",
-    "credit_account":     "Debit Account",
-    "collection_method":  "Collection Method",
-    "payment_method":     "Payment Method",
-    "currency":           "Currency",
-    "disbursement":       "Disbursement",
-    "equivalent":         "Equivalent",
-    "local_value":        "Local Value",
-    "in_voice":           "Invoice",
-    "type_of_receipt":    "Type of Receipt",
-    "knet_number":        "KNet Number",
-    "approval_number":    "Approval Number",
-    "check_number":       "Check Number",
-    "due_date":           "Due Date",
-    "description":        "Description",
-    "enter_description":  "Enter description here",
-    "save":               "Save",
+    "title": "Invoice Collection",
+    "branch": "Branch",
+    "select_branch": "Select Branch",
+    "date": "Date",
+    "credit_account": "Debit Account",
+    "collection_method": "Collection Method",
+    "payment_method": "Payment Method",
+    "currency": "Currency",
+    "disbursement": "Disbursement",
+    "equivalent": "Equivalent",
+    "local_value": "Local Value",
+    "in_voice": "Invoice",
+    "type_of_receipt": "Type of Receipt",
+    "knet_number": "KNet Number",
+    "approval_number": "Approval Number",
+    "check_number": "Check Number",
+    "due_date": "Due Date",
+    "description": "Description",
+    "enter_description": "Enter description here",
+    "save": "Save",
     "saved_successfully": "Voucher saved successfully",
     "invoice_picker_title": "Find Invoice",
     "search_invoices_hint": "Search by invoice number or customer",
-    "invoice_no":           "Invoice No",
-    "account":              "Account",
-    "total":                "Total",
-    "remaining":            "Remaining"
+    "invoice_no": "Invoice No",
+    "account": "Account",
+    "total": "Total",
+    "remaining": "Remaining"
   },
   "time_period": "Date Range",
   "revenue_analysis": "Revenue Analysis",
@@ -508,16 +821,13 @@
   "detailed_comparison_sub": "Detailed comparison between periods",
   "view_report": "View Report",
   "reset": "Reset",
-
   "revenue_analysis_monthly": "Monthly Revenue Analysis",
-
   "january_july_2026": "January – July 2026",
   "total_revenue": "Total Revenue",
   "total_expenses": "Total Expenses",
   "7_months": "7 Months",
   "total_7_months": "Total 7 Months",
   "by_account": "By Account",
-
   "show_more": "Show More",
   "of": "of",
   "advanced_filter": "Advanced Filter",
@@ -525,7 +835,6 @@
   "report_sources": "Report Sources",
   "selected": "selected",
   "select_all": "Select All",
-
   "show_remaining": "Show Remaining",
   "zero_invoices": "Zero Invoices",
   "cost_from_last_purchase": "Cost from Last Purchase",
@@ -539,7 +848,6 @@
   "back": "Back",
   "invoice_profits": "Invoice Profits",
   "basic_filters": "Basic Filters",
-
   "invoice_data": "Invoice Data",
   "account": "Account",
   "select_account": "Select Account…",
@@ -551,17 +859,13 @@
   "select_cost_center": "Select Cost Center",
   "view_mode": "View Mode",
   "daily": "Daily",
-
   "weekly": "Weekly",
-
   "date_range": "28-07-2026 to 29-07-2026",
   "date_range_full": "From 28-07-2026 to 29-07-2026",
   "records": "Record",
-
   "cost": "Cost",
   "profits": "Profits",
   "net_profit": "Net Profit",
-
   "total_sum": "Total — Sum",
   "net": "Net",
   "discount": "Discount",
@@ -569,14 +873,11 @@
   "net_value": "Net Value",
   "profit_cost_percent": "Profit/Cost %",
   "expense_analysis": "Expense Analysis",
-
   "select_accounts": "Select one or more accounts…",
-
   "compare_to_budget": "Compare to Budget",
   "compare_to_budget_sub": "Compare actual to approved budget",
   "multi_database": "Multiple Databases",
   "multi_database_sub": "Include additional branches or companies",
-
   "add": "+ Add",
   "search": "Search",
   "no_data_available": "No data available",
@@ -585,14 +886,12 @@
   "months": "Months",
   "expense_analysis_monthly": "Monthly Expense Analysis",
   "accounts_selected": "accounts selected",
-
   "no_accounts_found": "No accounts found",
   "loading_accounts": "Loading accounts...",
   "no_accounts_available": "No accounts available",
   "confirm": "Confirm",
   "item_profit_report": "Item Profit Report",
   "query_options": "Query Options",
-
   "sale_price": "Sale Price",
   "cost_price": "Cost Price",
   "cost_filters": "Cost Filters",
@@ -606,7 +905,6 @@
   "branches": "Company Branches",
   "select_branch": "Please select a branch",
   "show_report": "Show Report",
-
   "item_profit_results": "Item Profit Results",
   "report_details": "Report Details",
   "total_qty": "Total Qty",
@@ -621,43 +919,27 @@
   "qty": "Qty",
   "value": "Value",
   "items": "Items",
-
   "profit": "Profit",
   "error": "Error",
   "error_occurred": "An error occurred while loading data",
   "retry": "Retry",
   "no_data": "No data available",
-
-
   "additional_filters": "Additional Filters",
   "currency": "Currency",
   "user": "User",
   "branch": "Branch",
   "pay_way": "Pay Way",
   "bill_source": "Bill Source",
-
   "report_source": "Report Source",
-
-
   "advanced_filter_sub": "Advanced filter sub",
-
-
   "select_currency": "Select Currency",
   "select_user": "Select User",
-
   "select_pay_way": "Select Pay Way",
   "select_bill_source": "Select Bill Source",
-
   "report_options_and_views": "Report Options & Views",
-
-
   "discount_percent": "Discount %",
-
   "view_controls": "View Controls",
-
   "analytical": "Analytical",
-
-
   "sort_by": "Sort By",
   "date": "Date",
   "invoice_number": "Invoice No.",
@@ -670,61 +952,41 @@
   "group_date": "Group Date",
   "price_types": "Price Types",
   "warning": "Warning",
-
   "cannot_select_account_with_client": "⚠️ You cannot select both an account and a client.\nThe current client selection will be cleared.",
   "cannot_select_client_with_account": "⚠️ You cannot select both a client and an account.\nThe current account selection will be cleared.",
-
   "receipts_payments_movement_report": "Receipts & Payments Movement Report",
   "advanced_filters": "Advanced Filters",
   "report_results": "Report Results",
-
   "received_from": "Received From",
   "delivered_to": "Delivered To",
-
   "select_received_from": "Select Received From",
   "select_delivered_to": "Select Delivered To",
   "select_report_source": "Select Report Source",
-
   "receipts": "Receipts",
   "payments": "Payments",
-
   "movement_type": "Movement Type",
   "voucher_type": "Voucher Type",
-
-
-
   "preview": "Preview",
   "print": "Print",
-
-
   "all": "All",
-
   "amount": "Amount",
   "vouchers_movement": "Vouchers Movement",
   "exchange_rate": "Exchange Rate",
-
-
   "show_zero_movements": "Show Zero Movements",
-
   "voucher_number": "Voucher No.",
-
   "description": "Description",
-
   "no_data_found": "No Data Found",
   "sources_options_fields": "Sources & Options",
   "all_sources": "All Sources",
   "receipt_vouchers": "Receipt Vouchers",
   "payment_vouchers": "Payment Vouchers",
-
   "show_net_voucher": "Show Net Voucher",
   "show_posted": "Show Posted",
   "show_unposted": "Show Unposted",
   "rep_by_client": "Representative by Customer",
-
   "order_by": "Order By",
   "by_date": "By Date",
   "by_voucher_number": "By Voucher Number",
-
   "voucher_fields": "Voucher Fields",
   "collection_voucher": "Receipt Voucher",
   "check_number": "Check Number",
@@ -733,12 +995,10 @@
   "note": "Note",
   "from": "From",
   "total_summary": "Total Summary",
-
   "bill_type": "Bill Type",
   "extra": "Extra",
   "cost_profit_percentage": "Cost / Profit Percentage",
   "receipt": "Receipt",
-
   "posted": "Posted",
   "yes": "Yes",
   "no": "No",
@@ -752,11 +1012,9 @@
   "display_options_order": "Display Options & Sorting",
   "no_vouchers_found": "No vouchers found",
   "back_to_filters": "Back to Filters",
-
   "daily_operations": "Daily Operations",
   "client_statement": "Client Statement",
   "select_client_and_period": "Select Client and Period",
-
   "choose_client": "Choose Client",
   "view_statement": "View Statement",
   "please_select_client": "Please select a client",
@@ -765,16 +1023,12 @@
   "search_clients": "Search clients...",
   "no_clients_found": "No clients found",
   "period_range": "Period Range",
-
   "total_debit": "Total Debit",
   "total_credit": "Total Credit",
   "net_balance": "Net Balance",
-
   "doc_no": "Doc No.",
-
   "debit": "Debit",
   "credit": "Credit",
-
   "opening_balance": "Opening Balance",
   "closing_balance": "Closing Balance",
   "error_loading_statement": "Error loading client statement",
@@ -811,7 +1065,6 @@
   "posted_only": "Do not show unposted invoices",
   "profit_from_last_price": "Profit from Last Cost",
   "analysis": "Analysis",
-
   "order_by_branch": "Order By Branch",
   "group_by_branch": "Group By Branch",
   "top_selling": "Top Selling",
@@ -865,13 +1118,9 @@
   "date_bill": "Date / Bill",
   "in": "In",
   "out": "Out",
-
-
   "please_select_product": "Please select a product",
-
   "item_movement_balance_report": "Item Movement & Balance Report",
   "select_filters_for_report": "Select filters to view the item movement and balance report",
-
   "incoming": "Incoming",
   "outgoing": "Outgoing",
   "items_details": "Items Details",
@@ -887,84 +1136,62 @@
   "output_at_cost": "Output at Cost",
   "last_period": "Last Period",
   "total_items": "Total Items",
-
   "movements": "Movements",
-
   "more_transactions": "More Transactions",
   "entries": "Entries",
   "manage_entries": "Manage Entries",
   "select_entry_type_below": "Select entry type below",
-
   "cash_receipt": "Cash Receipt",
   "cash_receipt_description": "Add cash receipt voucher",
   "check_receipt": "Check Receipt",
   "check_receipt_description": "Add check receipt voucher",
-
-
   "cash_payment": "Cash Payment",
   "cash_payment_description": "Add cash payment voucher",
   "check_payment": "Check Payment",
   "check_payment_description": "Add check payment voucher",
-
   "journal_entries": "Journal Entries",
   "journal_entries_description": "Create new journal entry",
   "journal_patterns": "Journal Patterns",
   "journal_patterns_description": "View journal patterns",
-
   "vouchers_report": "Vouchers Report",
   "vouchers_report_description": "View vouchers report",
   "journal_report": "Journal Report",
   "journal_report_description": "View journal report",
-
   "add_new": "Add New",
   "add_cash_receipt": "Add cash receipt",
   "add_check_receipt": "Add check receipt",
   "add_cash_payment": "Add cash payment",
   "add_check_payment": "Add check payment",
   "add_journal_entry": "Add journal entry",
-
   "journal_entry": "Journal Entry",
   "create_journal_entry": "Create Journal Entry",
-
   "voucher_details": "Voucher Details",
-
   "voucher_info": "Voucher Information",
   "voucher_accounts": "Voucher Accounts",
   "create_voucher": "Create Voucher",
   "save_voucher": "Save Voucher",
   "voucher_created_success": "Voucher created successfully",
   "error_creating_voucher": "Error creating voucher",
-
-
   "difference": "Difference",
-
-
   "select_date": "Select Date",
-
-
-
   "pending": "Pending",
   "save_journal": "Save Journal",
   "journal_entry_saved": "Journal entry saved successfully",
   "error_saving_journal": "Error saving journal entry",
   "journal_not_balanced": "Journal is not balanced - Debit does not equal Credit",
   "add_row": "Add Row",
-
   "error_loading": "Error loading data",
   "error_loading_vouchers": "Error loading vouchers",
   "error_loading_voucher": "Error loading voucher details",
   "no_results": "No results found",
   "required_field": "This field is required",
-
   "reports_section": "Reports",
   "entries_reports": "Entries Reports",
-
   "nav_entries": "Entries",
   "select_pattern": "Select Pattern",
   "search_pattern": "Search Pattern",
   "search_branch": "Search Branch",
   "select_counter_account": "Select Counter Account",
-
   "cash_receipt_voucher": "Cash Receipt Voucher",
   "check_receipt_voucher": "Check Receipt Voucher",
   "cash_payment_voucher": "Cash Payment Voucher",
@@ -975,9 +1202,30 @@
   "select_voucher_type": "Select Voucher Type",
   "search_voucher_type": "Search Voucher Type",
   "search_account": "Search Account",
-
   "search_currency": "Search Currency",
   "branch_profit": {
+    "title": "Branches Net Profit",
+    "subtitle": "Profit report by branch",
+    "filter": "Filter",
+    "results": "Results",
+    "total_net_profit": "Total Net Profit",
+    "sales": "Sales",
+    "cost": "Cost of Sales",
+    "expenses": "Expenses",
+    "expense": "Expense",
+    "gross_margin": "Gross Margin",
+    "expense_ratio": "Expense Ratio",
+    "net_margin": "Net Margin",
+    "sales_distribution": "Sales Distribution",
+    "financial_comparison": "Financial Comparison",
+    "cost_of_sales": "Cost of Sales",
+    "net_profit": "Net Profit",
+    "loss": "Loss",
+    "gross_profit": "Gross Profit",
+    "no_data": "No data",
+    "analysis": "Profit Analysis",
+    "items": "items",
+    "unknown_branch": "Unknown branch",
     "total_debit": "Total Debit",
     "total_credit": "Total Credit",
     "net_balance": "Net Balance",
@@ -1002,5 +1250,281 @@
   "person_account": "Person Account",
   "select_person_account": "Select Person Account",
   "search_person_account": "Search Person Account",
-  "search_main_account": "Search Main Account"
+  "search_main_account": "Search Main Account",
+  "confirm_delete": "Confirm Deletion",
+  "are_you_sure_you_want_to_delete_this_item": "Are you sure you want to delete this item?",
+  "delete": "Delete",
+  "no_patterns_available": "No patterns available",
+  "no_branches_available": "No branches available",
+  "no_person_accounts_available": "No personal accounts available",
+  "no_main_accounts_available": "No main accounts available",
+  "ai_assistant": {
+    "title": "Smart Assistant",
+    "open": "Ask the assistant",
+    "welcome": "Hi! I can look up your sales, invoices, products, stock and customers. Ask me a question.",
+    "input_hint": "Ask about sales, stock, invoices…",
+    "disclaimer": "Answers come only from your app data and can be wrong — check important numbers.",
+    "clear_chat": "Clear chat",
+    "clear_chat_title": "Clear the conversation?",
+    "clear_chat_msg": "The messages in this chat will be deleted.",
+    "clear": "Clear",
+    "cancel": "Cancel",
+    "thinking": "Thinking…",
+    "checking_data": "Checking your data…",
+    "retry": "Retry",
+    "cancelled": "Stopped.",
+    "not_available": "The assistant is not available on this device.",
+    "error_offline": "No internet connection. Check your connection and try again.",
+    "error_quota": "The assistant is busy (usage limit reached). Please try again later.",
+    "error_not_authorized": "The assistant is not authorized on this app yet (Firebase AI / App Check). Contact your administrator.",
+    "error_unavailable": "The assistant service is temporarily unavailable. Please try again.",
+    "error_blocked": "This request can't be answered. Please rephrase it.",
+    "error_too_many_steps": "This question needs too many steps. Please ask something more specific.",
+    "error_invalid_input": "Please type a shorter question.",
+    "error_rate_limited": "Please wait a moment before sending again.",
+    "error_unknown": "Something went wrong. Please try again.",
+    "suggestion_today_sales": "Today's sales",
+    "suggestion_sales_overview": "Sales overview",
+    "suggestion_low_stock": "Low stock",
+    "suggestion_top_selling": "Best sellers",
+    "suggestion_month_profit": "This month's profit",
+    "suggestion_find_product": "Find a product",
+    "stop": "Stop",
+    "send": "Send",
+    "copy": "Copy",
+    "edit": "Edit message",
+    "close": "Close",
+    "error_app_check": "This device could not be verified (Firebase App Check), so the assistant cannot connect. Contact your administrator.",
+    "error_model_unavailable": "The AI model is not available for this app right now. Contact your administrator.",
+    "subtitle_ready": "Ready to answer from your store data",
+    "today": "Today",
+    "tool_failed": "Couldn't get the data",
+    "tool_done_generic": "Data checked",
+    "show_more": "Show {n} more",
+    "showing_of": "Showing {n} of {total}",
+    "suggestion_today_invoices": "Today's invoices",
+    "suggestion_sales_period": "Sales this week",
+    "suggestion_cash": "Cash today",
+    "card_empty": "No results.",
+    "card_empty_period": "No results for this period.",
+    "card_empty_search": "Nothing matched your search.",
+    "card_empty_today": "No invoices yet today.",
+    "card_empty_low_stock": "No items are running low.",
+    "card_sales_overview": "Sales overview",
+    "card_today_invoices": "Today's invoices: {count} · {total}",
+    "card_invoice": "Sales invoice",
+    "card_return_invoice": "Sales return",
+    "card_invoice_items": "Items ({count})",
+    "card_branch_profit": "Branch profit",
+    "card_products": "Products",
+    "card_low_stock": "{count} items running low",
+    "card_top_selling": "Best sellers by quantity",
+    "card_top_selling_revenue": "Best sellers by revenue",
+    "card_customers": "Customers",
+    "card_sales_report": "Sales",
+    "card_expenses": "Expenses {from} – {to}",
+    "card_revenues": "Revenues {from} – {to}",
+    "card_cash": "Receipts & payments",
+    "card_invoices_profit": "Invoice profit",
+    "card_items_profit": "Most profitable items",
+    "card_item_movement": "Item movement",
+    "card_latest_movements": "Latest movements",
+    "card_stock_balance": "Stock balance {from} – {to}",
+    "card_statement": "Account statement",
+    "card_statement_lines": "Movements",
+    "qr_today": "Today",
+    "qr_yesterday": "Yesterday",
+    "qr_this_week": "This week",
+    "qr_this_month": "This month",
+    "qr_custom": "Custom…",
+    "qr_custom_value": "From {from} to {to}",
+    "qr_cancel": "Cancel",
+    "input_hint_image": "Ask about the image, or send it as is…",
+    "voice_record": "Record a voice message",
+    "voice_recording": "Recording…",
+    "voice_stop": "Stop and convert to text",
+    "voice_cancel": "Cancel recording",
+    "voice_transcribing": "Converting speech to text…",
+    "voice_permission_denied": "Microphone permission is needed to record a voice message.",
+    "voice_empty": "No speech was recognized. Please try again.",
+    "voice_failed": "Couldn't convert the recording to text. Try again or type your message.",
+    "attach_image": "Attach image",
+    "attach_title": "Add an image",
+    "attach_gallery": "Choose from gallery",
+    "attach_camera": "Take a photo",
+    "image_remove": "Remove image",
+    "image_preview": "Attached image",
+    "image_limit": "You can attach up to {n} images per message.",
+    "image_too_large": "This image is too large. Please choose a smaller one.",
+    "image_unsupported": "This file type isn't supported. Use JPEG, PNG, WebP or HEIC images.",
+    "image_failed": "Couldn't load the image. Please try again.",
+    "camera_permission_denied": "Camera permission is needed to take a photo.",
+    "photos_permission_denied": "Photo access is needed to choose an image.",
+    "option": {
+      "sort_by": {
+        "quantity": "By quantity",
+        "revenue": "By revenue"
+      },
+      "direction": {
+        "owed_to_us": "Owed to us",
+        "owed_by_us": "Owed by us"
+      },
+      "kind": {
+        "branches": "Branches",
+        "stores": "Stores",
+        "payment_methods": "Payment methods",
+        "currencies": "Currencies",
+        "categories": "Categories"
+      }
+    },
+    "card_customer_invoices": "Customer invoices ({count})",
+    "card_balances": "Highest balances owed to us",
+    "card_balances_payable": "Highest balances we owe",
+    "card_setup_branches": "Branches ({count})",
+    "card_setup_stores": "Stores ({count})",
+    "card_setup_payment_methods": "Payment methods ({count})",
+    "card_setup_currencies": "Currencies ({count})",
+    "card_setup_categories": "Categories ({count})",
+    "col_item": "Item",
+    "col_qty": "Qty",
+    "col_price": "Price",
+    "col_total": "Total",
+    "col_account": "Account",
+    "col_document": "Document",
+    "col_date": "Date",
+    "col_debit": "Debit",
+    "col_credit": "Credit",
+    "col_balance": "Balance",
+    "col_in": "In",
+    "col_out": "Out",
+    "col_closing": "Closing",
+    "row_remaining": "{n} left",
+    "row_stock": "In stock: {n}",
+    "row_stock_short": "{n} in stock",
+    "row_sold": "Sold: {n}",
+    "row_sold_value": "Sold {n} · {value}",
+    "row_qty": "Qty: {n}",
+    "row_remaining_amount": "Remaining: {value}",
+    "field": {
+      "date": "Date",
+      "customer": "Customer",
+      "branch": "Branch",
+      "cashier": "Cashier",
+      "payment_methods": "Payment",
+      "subtotal_text": "Subtotal",
+      "discount_text": "Discount",
+      "addition_text": "Addition",
+      "total_text": "Total",
+      "paid_text": "Paid",
+      "net_sales_text": "Net sales",
+      "sales_total_text": "Total sales",
+      "sales_returns_text": "Returns",
+      "cash_on_hand_text": "Cash on hand",
+      "cash_and_banks_text": "Cash & banks",
+      "customers_balance_text": "Customers' balance",
+      "suppliers_balance_text": "Suppliers' balance",
+      "net_profit_text": "Net profit",
+      "total_sales_text": "Sales",
+      "total_cost_text": "Cost",
+      "gross_profit_text": "Gross profit",
+      "expenses_text": "Expenses",
+      "sales_text": "Sales",
+      "quantity": "Quantity",
+      "profit_text": "Profit",
+      "cost_text": "Cost",
+      "grand_total_text": "Total",
+      "net_text": "Net",
+      "receipts_text": "Receipts",
+      "payments_text": "Payments",
+      "voucher_count": "Vouchers",
+      "invoice_count": "Invoices",
+      "quantity_in": "Quantity in",
+      "quantity_out": "Quantity out",
+      "closing_balance": "Closing balance",
+      "closing_balance_text": "Closing balance",
+      "period": "Period"
+    },
+    "tool": {
+      "get_sales_overview": {
+        "running": "Checking sales…",
+        "done": "Sales checked"
+      },
+      "get_today_invoices": {
+        "running": "Checking today's invoices…",
+        "done": "Invoices checked"
+      },
+      "get_invoice_details": {
+        "running": "Looking up the invoice…",
+        "done": "Invoice found"
+      },
+      "search_products": {
+        "running": "Searching products…",
+        "done": "Products checked"
+      },
+      "get_low_stock_items": {
+        "running": "Checking inventory…",
+        "done": "Inventory checked"
+      },
+      "get_top_selling_items": {
+        "running": "Checking best sellers…",
+        "done": "Best sellers checked"
+      },
+      "search_customers": {
+        "running": "Searching customers…",
+        "done": "Customers checked"
+      },
+      "get_branch_profit": {
+        "running": "Calculating branch profit…",
+        "done": "Profit checked"
+      },
+      "get_sales_report": {
+        "running": "Checking sales for the period…",
+        "done": "Sales checked"
+      },
+      "get_expenses_summary": {
+        "running": "Checking expenses…",
+        "done": "Expenses checked"
+      },
+      "get_revenues_summary": {
+        "running": "Checking revenues…",
+        "done": "Revenues checked"
+      },
+      "get_cash_movements": {
+        "running": "Checking receipts and payments…",
+        "done": "Cash checked"
+      },
+      "get_invoices_profit": {
+        "running": "Calculating invoice profit…",
+        "done": "Profit checked"
+      },
+      "get_items_profit": {
+        "running": "Calculating item profit…",
+        "done": "Profit checked"
+      },
+      "get_item_movement": {
+        "running": "Checking item movement…",
+        "done": "Movement checked"
+      },
+      "get_stock_balance": {
+        "running": "Checking stock balance…",
+        "done": "Stock checked"
+      },
+      "get_customer_statement": {
+        "running": "Preparing the statement…",
+        "done": "Statement ready"
+      },
+      "get_customer_invoices": {
+        "running": "Checking customer invoices…",
+        "done": "Invoices checked"
+      },
+      "get_customer_balances": {
+        "running": "Checking balances…",
+        "done": "Balances checked"
+      },
+      "get_store_setup": {
+        "running": "Checking store setup…",
+        "done": "Setup checked"
+      }
+    }
+  }
 }

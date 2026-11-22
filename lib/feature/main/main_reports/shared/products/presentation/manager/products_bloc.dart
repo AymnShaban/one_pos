@@ -2,7 +2,7 @@
 import '../../../shared_imports.dart';
 
 class ProductsBloc extends Bloc<ProductsEvent, BaseState<List<ProductModel>>> {
-  final ProductsDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   ProductsBloc({required this.dataSource})
       : super(const BaseState<List<ProductModel>>()) {

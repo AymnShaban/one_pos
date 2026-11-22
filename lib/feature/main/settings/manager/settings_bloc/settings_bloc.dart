@@ -4,53 +4,50 @@ class SettingsBloc extends Bloc<SettingsEvent, BaseState<UserSettingsModel>> {
   final HiveServiceImpl _hiveService;
   final AuthDataSource _authDataSource; // ✅ أضفنا هذا
 
-  SystemInfoModel systemInfo = const SystemInfoModel();
-
   SettingsBloc({
     required HiveServiceImpl hiveService,
     required AuthDataSource authDataSource, // ✅ أضفنا هذا في constructor
-  })  : _hiveService = hiveService,
-        _authDataSource = authDataSource, // ✅ أضفنا هذا
-        super(const BaseState()) {
+  }) : _hiveService = hiveService,
+       _authDataSource = authDataSource, // ✅ أضفنا هذا
+       super(const BaseState()) {
     on<LoadSettings>(_onLoad);
     on<LogoutRequested>(_onLogout);
-    on<UpdateDatabase>(_onUpdateDatabase);
-    on<ToggleNotifications>(_onToggleNotifications);
     on<ResetActivationRequested>(_onResetActivation);
   }
 
-  void _onLoad(
-      LoadSettings event,
-      Emitter<BaseState<UserSettingsModel>> emit,
-      ) {
+  Future<void> _onLoad(
+    LoadSettings event,
+    Emitter<BaseState<UserSettingsModel>> emit,
+  ) async {
     emit(state.copyWith(status: Status.loading));
     try {
       // Read the typed UserModel that login persisted via cacheUserModel().
-      // Everything below is sourced from that record — no hard-coded values.
+      // Everything below is sourced from that record + real package metadata —
+      // no hard-coded values.
       final user = _hiveService.getUserModel();
 
-      final model = UserSettingsModel(
-        fullName: user?.fullUserName.isNotEmpty == true
-            ? user!.fullUserName
-            : (user?.userName ?? ''),
-        role: (user?.fullAccess ?? false)
-            ? 'settings.role_admin'.tr()
-            : 'settings.role_user'.tr(),
-        // The server returns a comma-joined branch-id string (e.g. "1,2").
-        // Display verbatim — looking up branch *names* would need BranchBloc
-        // here, which we deliberately keep out of the settings bloc.
-        branch: user?.userBranches ?? '',
-        // The JWT carries an `iat` (issued-at) claim — decode it for the
-        // user's last successful login timestamp. No extra Hive field needed.
+      // Real app version/build from the platform (package_info_plus). On any
+      // failure (e.g. a test host without the channel) fall back to empty
+      // rather than a fabricated value.
+      String appVersion = '';
+      String buildNumber = '';
+      try {
+        final info = await PackageInfo.fromPlatform();
+        appVersion = info.version;
+        buildNumber = info.buildNumber;
+      } catch (_) {
+        /* leave empty — never fake */
+      }
+
+      final model = UserSettingsModel.fromSession(
+        user: user,
         lastLogin: _lastLoginFromToken(user?.token ?? ''),
-        isOnline: true,
+        appVersion: appVersion,
+        buildNumber: buildNumber,
       );
       emit(state.copyWith(status: Status.success, items: [model]));
     } catch (e) {
-      emit(state.copyWith(
-        status: Status.failure,
-        errorMessage: e.toString(),
-      ));
+      emit(state.copyWith(status: Status.failure, errorMessage: e.toString()));
     }
   }
 
@@ -79,43 +76,33 @@ class SettingsBloc extends Bloc<SettingsEvent, BaseState<UserSettingsModel>> {
   }
 
   void _onLogout(
-      LogoutRequested event,
-      Emitter<BaseState<UserSettingsModel>> emit,
-      ) async {
-    await _hiveService.clearUserModel();
-    await _hiveService.clearJwtToken();
-    emit(state.copyWith(status: Status.success, metadata: {'action': 'logout'}));
-  }
-
-  void _onUpdateDatabase(
-      UpdateDatabase event,
-      Emitter<BaseState<UserSettingsModel>> emit,
-      ) {
-    // Wire to API later
-  }
-
-  void _onToggleNotifications(
-      ToggleNotifications event,
-      Emitter<BaseState<UserSettingsModel>> emit,
-      ) {
-    // Wire to local settings later
+    LogoutRequested event,
+    Emitter<BaseState<UserSettingsModel>> emit,
+  ) async {
+    // Phase-02 (D-02): delegate to the single centralized logout — it clears
+    // the token, user, and user-scoped cache, resets PermissionService to
+    // guest, and replaces the navigation stack with Login.
+    if (getIt.isRegistered<SessionManager>()) {
+      await getIt<SessionManager>().logout();
+    }
+    emit(state.copyWith(status: Status.success));
   }
 
   // ✅ الدالة المطورة مع deactivateDevice
   void _onResetActivation(
-      ResetActivationRequested event,
-      Emitter<BaseState<UserSettingsModel>> emit,
-      ) async {
+    ResetActivationRequested event,
+    Emitter<BaseState<UserSettingsModel>> emit,
+  ) async {
     emit(state.copyWith(status: Status.loading));
 
     try {
       // 1️⃣ جلب كود التفعيل من Hive
       final activationCode = _hiveService.getActivationCode();
-      debugPrint('[Settings] Activation code found: $activationCode');
+      _debugLog('[Settings] Activation code found: $activationCode');
 
       // 2️⃣ لو في كود تفعيل، نطلبه من السيرفر
       if (activationCode != null && activationCode.isNotEmpty) {
-        debugPrint('[Settings] Calling deactivateDevice for: $activationCode');
+        _debugLog('[Settings] Calling deactivateDevice for: $activationCode');
 
         final result = await _authDataSource.deactivateDevice(
           activationCode: activationCode,
@@ -123,21 +110,27 @@ class SettingsBloc extends Bloc<SettingsEvent, BaseState<UserSettingsModel>> {
 
         if (result.isError) {
           // لو السيرفر رجع error، نعرض رسالة للمستخدم
-          debugPrint('[Settings] Deactivation failed: ${result.throwError().message}');
+          _debugLog(
+            '[Settings] Deactivation failed: ${result.throwError().message}',
+          );
           emit(
             state.copyWith(
               status: Status.failure,
               errorMessage: 'settings.deactivation_failed'.tr(),
+              // UI-009: the screen shows the error only for this action.
+              metadata: {'action': 'reset_activation_failed'},
             ),
           );
           return;
         }
 
         // لو نجحنا، نطبع log للتأكيد
-        debugPrint('[Settings] Device deactivated successfully: $activationCode');
+        _debugLog(
+          '[Settings] Device deactivated successfully: $activationCode',
+        );
       } else {
         // لو مفيش كود تفعيل، نكمل عادي
-        debugPrint('[Settings] No activation code found to deactivate');
+        _debugLog('[Settings] No activation code found to deactivate');
       }
 
       // 3️⃣ مسح كل البيانات المحلية
@@ -147,7 +140,12 @@ class SettingsBloc extends Bloc<SettingsEvent, BaseState<UserSettingsModel>> {
       await _hiveService.clearUserModel();
       await _hiveService.clearBasket(); // اختياري: مسح السلة
 
-      debugPrint('[Settings] All local data cleared successfully');
+      // Phase-01 RBAC: reset permissions to guest after wiping the user.
+      if (getIt.isRegistered<PermissionService>()) {
+        getIt<PermissionService>().refresh();
+      }
+
+      _debugLog('[Settings] All local data cleared successfully');
 
       // 4️⃣ إرسال تحديث الحالة مع metadata
       emit(
@@ -158,13 +156,8 @@ class SettingsBloc extends Bloc<SettingsEvent, BaseState<UserSettingsModel>> {
       );
     } catch (e) {
       // 5️⃣ أي خطأ غير متوقع
-      debugPrint('[Settings] Reset activation error: $e');
-      emit(
-        state.copyWith(
-          status: Status.failure,
-          errorMessage: e.toString(),
-        ),
-      );
+      _debugLog('[Settings] Reset activation error: $e');
+      emit(state.copyWith(status: Status.failure, errorMessage: e.toString()));
     }
   }
 
@@ -173,4 +166,10 @@ class SettingsBloc extends Bloc<SettingsEvent, BaseState<UserSettingsModel>> {
     // تنظيف الموارد لو محتاج
     return super.close();
   }
+}
+
+/// SEC-004: activation/config diagnostics only in debug builds (debugPrint
+/// is not stripped from release builds and would leak codes/config to logcat).
+void _debugLog(String? message) {
+  if (kDebugMode) debugPrint(message);
 }

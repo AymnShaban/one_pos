@@ -2,6 +2,8 @@ import '../../../../../core/helper/helper.dart';
 import '../../../../../core/constant/end_points.dart';
 import '../../../core/http/api_consumer.dart';
 import '../../../core/services/service_locator/services_imports.dart';
+import '../../../core/permissions/permissions.dart';
+import '../../../core/session/session_manager.dart';
 import '../models/user_model.dart';
 
 abstract interface class LoginDataSource {
@@ -70,5 +72,15 @@ class LoginDataSourceImpl implements LoginDataSource {
     await hive.saveUserId(user.userId);
     await hive.saveSellerName(user.userName);
     await hive.saveHaveDiscount(user.haveDiscount);
+    // Phase-01 RBAC: rebuild the permission snapshot for the user that just
+    // logged in, so no previous user's permissions linger.
+    if (getIt.isRegistered<PermissionService>()) {
+      getIt<PermissionService>().refresh();
+    }
+    // Phase-02 (D-02): a fresh session may navigate to Login again on a future
+    // logout — clear the session manager's one-shot navigation guard.
+    if (getIt.isRegistered<SessionManager>()) {
+      getIt<SessionManager>().onAuthenticated();
+    }
   }
 }

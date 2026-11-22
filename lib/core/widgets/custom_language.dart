@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import 'feedback/app_snack_bar.dart';
+
 class NavigationService {
   static final GlobalKey<NavigatorState> navigatorKey =
   GlobalKey<NavigatorState>();
@@ -74,9 +76,7 @@ class NavigationService {
   GlobalKey<ScaffoldMessengerState>();
 
   static void showToast(String message) {
-    scaffoldMessengerKey.currentState?.showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    AppSnackBar.show(null, message);
   }
 
   // Cycle through languages: ar -> en -> fr -> ar

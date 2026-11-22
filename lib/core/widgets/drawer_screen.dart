@@ -2,38 +2,37 @@ import '../helper/helper.dart';
 import '../services/service_locator/services_imports.dart';
 import 'language_toggle_button.dart';
 
-
 class CustomAppDrawer extends StatelessWidget {
   const CustomAppDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final profileImage = getIt<IUserCache>().getProfileImage();
     return Drawer(
       child: ColoredBox(
         color: AppColors.white,
         child: Column(
           children: [
-
             SizedBox(height: 40.h),
-            getIt<IUserCache>().getProfileImage() != null
+            profileImage != null
                 ? CircleAvatar(
                     radius: 50.r,
-                    backgroundImage:
-                        FileImage(File(getIt<IUserCache>().getProfileImage()!)),
+                    backgroundImage: FileImage(File(profileImage)),
                   )
                 : ClipRRect(
                     borderRadius: BorderRadius.circular(50),
-                    child: Image.asset(AppAssets.appLogo, height: 100)),
-
-            // 66206215
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                children: [
-                  const Divider(height: 32, thickness: 1),
-                  LanguageDropdownSection(),
-                  const Divider(height: 32, thickness: 1),
-                ],
+                    child: Image.asset(AppAssets.appLogo, height: 100),
+                  ),
+            const Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Column(
+                  children: [
+                    Divider(height: 32, thickness: 1),
+                    LanguageDropdownSection(),
+                    Divider(height: 32, thickness: 1),
+                  ],
+                ),
               ),
             ),
             Padding(
@@ -57,22 +56,4 @@ class CustomAppDrawer extends StatelessWidget {
       ),
     );
   }
-
-  // Widget _buildDrawerItem(
-  //   BuildContext context, {
-  //   required IconData icon,
-  //   required String title,
-  //   required Color iconColor,
-  //   required VoidCallback onTap,
-  // }) {
-  //   return ListTile(
-  //     contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
-  //     leading: Icon(icon, color: iconColor, size: 24),
-  //     title: Text(
-  //       title,
-  //       style: AppTextTheme.body1.copyWith(color: AppColors.mainAppColor),
-  //     ),
-  //     onTap: onTap,
-  //   );
-  // }
 }

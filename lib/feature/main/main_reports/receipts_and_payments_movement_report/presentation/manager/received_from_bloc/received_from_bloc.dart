@@ -1,7 +1,7 @@
 import '../../../receipts_and_payments_movement_report_import.dart';
 class ReceivedFromBloc
     extends Bloc<ReceivedFromEvent, ReceivedFromState> {
-  final ReceivedFromDataSource dataSource;
+  final ReportsLookupDataSource dataSource;
 
   ReceivedFromBloc({
     required this.dataSource,
