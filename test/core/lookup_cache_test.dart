@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:one_pos/core/cache/lookup_cache.dart';
-import 'package:one_pos/core/http/either.dart';
-import 'package:one_pos/core/http/failure.dart';
+import 'package:one_pos/core/errors/either.dart';
+import 'package:one_pos/core/errors/failure.dart';
 
 void main() {
   group('LookupCache', () {
@@ -10,7 +10,7 @@ void main() {
 
     Future<Either<Failure, List<int>>> fetchOk() async {
       calls++;
-      await Future<void>.delayed(const Duration(milliseconds: 5));
+      await Future<void>.delayed(Duration.zero);
       return Right([calls]);
     }
 
@@ -37,13 +37,10 @@ void main() {
     });
 
     test('does not cache failures', () async {
-      await cache.resolve<List<int>>(
-        'k',
-        () async {
-          calls++;
-          return Left(ServerFailure(message: 'boom'));
-        },
-      );
+      await cache.resolve<List<int>>('k', () async {
+        calls++;
+        return Left(ServerFailure(message: 'boom'));
+      });
       await cache.resolve('k', fetchOk);
       expect(calls, 2);
     });
@@ -67,10 +64,17 @@ void main() {
     });
 
     test('expired entries are refetched', () async {
-      final shortCache = LookupCache(ttl: Duration.zero);
-      await shortCache.resolve('k', fetchOk);
-      await Future<void>.delayed(const Duration(milliseconds: 2));
-      await shortCache.resolve('k', fetchOk);
+      var now = DateTime(2026, 1, 1, 9);
+      final clockCache = LookupCache(
+        ttl: const Duration(minutes: 10),
+        clock: () => now,
+      );
+      await clockCache.resolve('k', fetchOk);
+      now = now.add(const Duration(minutes: 9));
+      await clockCache.resolve('k', fetchOk);
+      expect(calls, 1);
+      now = now.add(const Duration(minutes: 2));
+      await clockCache.resolve('k', fetchOk);
       expect(calls, 2);
     });
   });

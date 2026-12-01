@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:one_pos/core/financial/financial_rules.dart';
+import 'package:one_pos/core/utils/financial_rules.dart';
 
 void main() {
   group('clampDiscountPercent', () {
@@ -28,36 +28,42 @@ void main() {
       expect(FinancialRules.lineNet(quantity: 2, price: 10), 20);
     });
     test('applies a percentage discount', () {
-      expect(FinancialRules.lineNet(quantity: 2, price: 10, discountPercent: 50),
-          10);
+      expect(
+        FinancialRules.lineNet(quantity: 2, price: 10, discountPercent: 50),
+        10,
+      );
     });
     test('100% discount yields zero, never negative', () {
       expect(
-          FinancialRules.lineNet(quantity: 2, price: 10, discountPercent: 100),
-          0);
+        FinancialRules.lineNet(quantity: 2, price: 10, discountPercent: 100),
+        0,
+      );
       expect(
-          FinancialRules.lineNet(quantity: 2, price: 10, discountPercent: 150),
-          0);
+        FinancialRules.lineNet(quantity: 2, price: 10, discountPercent: 150),
+        0,
+      );
     });
     test('negative price or quantity yields zero', () {
       expect(FinancialRules.lineNet(quantity: -2, price: 10), 0);
       expect(FinancialRules.lineNet(quantity: 2, price: -10), 0);
     });
     test('rounding is predictable (double arithmetic)', () {
-      expect(FinancialRules.lineNet(quantity: 3, price: 0.1),
-          closeTo(0.3, 1e-9));
+      expect(
+        FinancialRules.lineNet(quantity: 3, price: 0.1),
+        closeTo(0.3, 1e-9),
+      );
     });
   });
 
   group('percentAmount / additionAmount', () {
     test('percentAmount never exceeds the base (discount clamp)', () {
       expect(FinancialRules.percentAmount(100, 25), 25);
-      expect(FinancialRules.percentAmount(100, 150), 100); // clamped to base
+      expect(FinancialRules.percentAmount(100, 150), 100);
       expect(FinancialRules.percentAmount(-100, 25), 0);
     });
     test('additionAmount is floored at 0 but not capped', () {
       expect(FinancialRules.additionAmount(100, 50), 50);
-      expect(FinancialRules.additionAmount(100, 200), 200); // no cap
+      expect(FinancialRules.additionAmount(100, 200), 200);
       expect(FinancialRules.additionAmount(100, -10), 0);
     });
   });
@@ -83,9 +89,41 @@ void main() {
   group('isFullyPaid', () {
     test('tolerant of float rounding, strict on underpayment', () {
       expect(FinancialRules.isFullyPaid(100, 100), isTrue);
-      expect(FinancialRules.isFullyPaid(100, 99.9999), isTrue); // within epsilon
+      expect(FinancialRules.isFullyPaid(100, 99.9999), isTrue);
       expect(FinancialRules.isFullyPaid(100, 99), isFalse);
-      expect(FinancialRules.isFullyPaid(100, 120), isTrue); // overpaid
+      expect(FinancialRules.isFullyPaid(100, 120), isTrue);
+    });
+  });
+
+  group('paymentAmount', () {
+    test('an empty field pays the full remaining amount', () {
+      expect(FinancialRules.paymentAmount('', remaining: 40), 40);
+      expect(FinancialRules.paymentAmount('   ', remaining: 40), 40);
+    });
+
+    test('an empty field with nothing remaining adds no payment', () {
+      expect(FinancialRules.paymentAmount('', remaining: 0), isNull);
+    });
+
+    test('zero and negative amounts are rejected, never replaced', () {
+      expect(FinancialRules.paymentAmount('0', remaining: 40), isNull);
+      expect(FinancialRules.paymentAmount('-5', remaining: 40), isNull);
+    });
+
+    test('text that is not a number is rejected', () {
+      expect(FinancialRules.paymentAmount('abc', remaining: 40), isNull);
+      expect(FinancialRules.paymentAmount('1.2.3', remaining: 40), isNull);
+    });
+
+    test('Arabic-Indic digits and decimal commas are accepted', () {
+      expect(FinancialRules.paymentAmount('١٠', remaining: 40), 10);
+      expect(FinancialRules.paymentAmount('۵', remaining: 40), 5);
+      expect(FinancialRules.paymentAmount('5,5', remaining: 40), 5.5);
+      expect(FinancialRules.paymentAmount('٢٫٥', remaining: 40), 2.5);
+    });
+
+    test('a partial amount is kept as typed', () {
+      expect(FinancialRules.paymentAmount('12.75', remaining: 40), 12.75);
     });
   });
 }

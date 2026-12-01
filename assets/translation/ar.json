@@ -1,4 +1,9 @@
 {
+  "keyboard": {
+    "done": "تم",
+    "next": "التالي",
+    "previous": "السابق"
+  },
   "could_not_launch_whatsapp": "تعذر فتح واتساب",
   "support_contact_number": "رقم الدعم",
   "call_failed": "تعذر إجراء المكالمة",
@@ -69,6 +74,10 @@
     "empty_message": "لا يوجد محتوى متاح حالياً"
   },
   "home": {
+    "top_items_count": "أعلى {} أصناف",
+    "items_count": "{} أصناف",
+    "low_stock_negative_legend": "أحمر = رصيد سالب",
+    "low_stock_minimum_legend": "أصفر = أقل من الحد الأدنى",
     "title": "The One POS",
     "subtitle": "نقطة البيع الواحد",
     "welcome": "مرحباً بك",
@@ -150,6 +159,20 @@
     "cashier": "الكاشير",
     "branches_distribution": "توزيع المبيعات حسب الفروع",
     "weekly_sales": "المبيعات خلال 7 أيام",
+    "weekly_sales_legend_daily": "المبيعات اليومية",
+    "weekly_sales_legend_peak": "أعلى يوم مبيعات",
+    "weekly_sales_legend_today": "اليوم",
+    "weekly_sales_no_data": "لا توجد بيانات",
+    "weekly_sales_total": "إجمالي المبيعات",
+    "weekly_sales_invoices": "عدد فواتير المبيعات",
+    "weekly_sales_not_available": "غير متوفر",
+    "weekday_1": "الإثنين",
+    "weekday_2": "الثلاثاء",
+    "weekday_3": "الأربعاء",
+    "weekday_4": "الخميس",
+    "weekday_5": "الجمعة",
+    "weekday_6": "السبت",
+    "weekday_7": "الأحد",
     "salmiya": "السالمية",
     "hawalli": "حولي",
     "farwaniya": "الفروانية",
@@ -171,6 +194,7 @@
   "no_categories": "لا توجد أقسام",
   "no_products": "لا توجد منتجات",
   "basket_details": "تفاصيل السلة",
+  "pricing_not_allowed": "ليست لديك صلاحية لتعديل السعر أو الخصم.",
   "cart_is_empty": "السلة فارغة",
   "invoice_created_successfully": "تم إنشاء الفاتورة بنجاح",
   "subtotal": "المجموع الفرعي",
@@ -205,6 +229,7 @@
   "export_excel": "تصدير إلى Excel",
   "stock_taking": {
     "fractional_not_supported": "لا يمكن حفظ كميات كسرية حالياً. يرجى إدخال كميات صحيحة.",
+    "invalid_quantity": "الكمية غير صحيحة. أدخل رقماً أكبر من صفر.",
     "title": "جرد المخزون",
     "select_store": "اختر المخزن",
     "loading_stores": "جاري تحميل المخازن...",
@@ -213,6 +238,8 @@
     "no_stores": "لا توجد مخازن",
     "store_without_name": "مخزن بدون اسم",
     "select_store_first": "من فضلك اختر المخزن أولاً",
+    "all_items": "كل الأصناف",
+    "counted_items": "تم جردها",
     "save_success": "تم حفظ الجرد بنجاح",
     "save_error": "حدث خطأ أثناء حفظ الجرد",
     "add_products_first": "من فضلك أضف أصناف أولاً",
@@ -224,10 +251,19 @@
     "clear_confirmation": "هل أنت متأكد من مسح الأصناف؟",
     "invoice_cleared": "تم مسح الأصناف بنجاح",
     "yes": "نعم",
-    "no": "لا"
+    "no": "لا",
+    "export_item": "الصنف",
+    "export_barcode": "الباركود",
+    "export_stock": "المخزون",
+    "export_real_qty": "الكمية الفعلية",
+    "export_diff": "الفرق",
+    "export_item_count": "عدد الأصناف: {}",
+    "export_dialog_title": "حفظ الفاتورة"
   },
   "auth": {
     "activation_server_error": "تعذر الاتصال بخادم التفعيل. يرجى المحاولة لاحقاً.",
+    "device_already_activated": "هذا الجهاز مُفعّل بالفعل.",
+    "activation_rejected": "تعذر إتمام التفعيل. تحقق من الكود أو تواصل مع الدعم الفني.",
     "welcome_back": "مرحباً بعودتك",
     "shop_easily_and_enjoy_special_offers": "سجّل دخولك للمتابعة",
     "username": "اسم المستخدم",
@@ -245,8 +281,8 @@
     "invalid_username_or_password": "اسم المستخدم أو كلمة المرور غير صحيحة",
     "or_activate_using": "أو فعّل باستخدام",
     "scan_barcode": "مسح الباركود",
-    "scan_barcode_subtitle": "استخدم الكاميرا",
-    "nfc_activation": "التفعيل عبر NFC",
+    "scan_barcode_subtitle": "بالكاميرا",
+    "nfc_activation": "بطاقة NFC",
     "nfc_activation_subtitle": "قرّب البطاقة",
     "nfc_instruction": "قرّب بطاقة التفعيل من ظهر الجهاز",
     "nfc_reading": "جارٍ القراءة… ثبّت البطاقة",
@@ -255,7 +291,33 @@
     "invalid_activation_code": "كود تفعيل غير صالح",
     "code_captured": "تم التقاط الكود — راجعه ثم أكّد",
     "need_help": "هل تحتاج إلى مساعدة؟",
-    "need_help_subtitle": "للحصول على نسخة من البرنامج أو التواصل مع الدعم الفني، يمكنك الوصول إلى المساعدة والدعم من هنا."
+    "need_help_subtitle": "للحصول على نسخة من البرنامج أو التواصل مع الدعم الفني، يمكنك الوصول إلى المساعدة والدعم من هنا.",
+    "activation_header_subtitle": "فعّل نسختك وابدأ الاستخدام",
+    "paste_code_hint": "الصق الكود كاملاً وهيتوزّع تلقائيًا",
+    "paste": "لصق",
+    "code_complete": "الكود مكتمل",
+    "confirm_activation": "تأكيد التفعيل",
+    "retry_activation": "إعادة المحاولة",
+    "first_time_activation": "أول مرة تفعّل البرنامج؟",
+    "request_activation_code": "اطلب كود أو كارت التفعيل",
+    "need_help_short": "تحتاج مساعدة؟",
+    "technical_support": "الدعم الفني",
+    "contact_support_cta": "تحتاج مساعدة؟ تواصل مع الدعم",
+    "enter_username_hint": "أدخل اسم المستخدم",
+    "remember_me": "تذكرني",
+    "forgot_password": "نسيت كلمة المرور؟",
+    "device_activated": "الجهاز مفعّل",
+    "activation_info_title": "كيفية الحصول على كود التفعيل؟",
+    "activation_info_body": "اطلب كود التفعيل أو كارت التفعيل من شركة The One لتفعيل نسختك من البرنامج.",
+    "activation_info_hint": "أدخل كود التفعيل في الخانات أعلاه ثم اضغط على زر تفعيل البرنامج.",
+    "support_section_title": "هل لديك استفسار؟",
+    "support_section_body": "لطلب عرض سعر، أو الحصول على نسخة من البرنامج، أو معرفة المزيد، تواصل مع فريق الدعم.",
+    "support_contact_cta": "تواصل مع الدعم الفني",
+    "support_faq_cta": "الأسئلة الشائعة",
+    "paste_empty": "لا يوجد كود لنسخه.",
+    "paste_invalid_characters": "الكود المنسوخ يحتوي على رموز غير صالحة. يُسمح بالحروف الإنجليزية والأرقام فقط.",
+    "paste_too_long": "الكود المنسوخ أطول من كود التفعيل (16 حرفًا). تأكد من نسخ الكود الصحيح.",
+    "paste_incomplete": "تم لصق جزء من الكود، أكمل باقي الخانات."
   },
   "sales": {
     "title": "المبيعات",
@@ -277,7 +339,8 @@
     "please_log_in_to_manage_favorites": "يرجى تسجيل الدخول لإدارة المفضلة",
     "please_log_in_to_manage_cart": "يرجى تسجيل الدخول لإدارة السلة",
     "unit": "وحدة",
-    "only_active": "النشط فقط"
+    "only_active": "النشط فقط",
+    "stale_products": "غير متصل: يتم عرض الأصناف المحفوظة الساعة {time}. قد تكون الأسعار والكميات تغيّرت."
   },
   "invoices": {
     "title": "إدارة الفواتير",
@@ -374,7 +437,8 @@
     "reset_success": "تم إلغاء التفعيل بنجاح",
     "printing": "الطباعة",
     "receipt_designer": "إعدادات الطباعة",
-    "receipt_designer_subtitle": "تخصيص الإيصال المطبوع"
+    "receipt_designer_subtitle": "تخصيص الإيصال المطبوع",
+    "deactivation_network_error": "لا يوجد اتصال بالإنترنت. لم يتم إلغاء تفعيل الجهاز، حاول مرة أخرى."
   },
   "support": {
     "title": "الدعم والتواصل",
@@ -471,6 +535,44 @@
     "review": "مراجعة",
     "order_saved_successfully": "تم حفظ فاتورة المشتريات بنجاح"
   },
+  "document_printing": {
+    "render_failed": "تعذر تجهيز المستند. حاول مرة أخرى.",
+    "print_failed": "فشلت الطباعة. حاول مرة أخرى.",
+    "share_failed": "تعذرت مشاركة المستند.",
+    "save_failed": "تعذر حفظ المستند.",
+    "pdf_saved": "تم حفظ المستند PDF",
+    "share": "مشاركة",
+    "save": "حفظ PDF",
+    "filters": "الفلاتر المحددة",
+    "no_records": "لا توجد سجلات للفلاتر المحددة",
+    "end_of_document": "نهاية المستند",
+    "generated_at": "تاريخ الطباعة",
+    "tax_number": "الرقم الضريبي",
+    "settings_title": "طباعة التقارير والسندات",
+    "settings_subtitle": "الطباعة التلقائية والطابعة الافتراضية",
+    "settings_save_failed": "تعذر حفظ إعداد الطباعة",
+    "auto_print_hint": "عند التفعيل يُطبع المستند تلقائياً بعد عرض التقرير أو حفظ السند باستخدام آخر طابعة تمت الطباعة عليها. فتح التقرير أو تغيير الفلاتر لا يؤدي إلى الطباعة أبداً.",
+    "auto_print": "طباعة تلقائية",
+    "default_printer": "الطابعة الافتراضية",
+    "no_default_printer": "غير محددة — سيُطلب الاختيار عند أول طباعة",
+    "forget_printer": "إلغاء",
+    "records_count": "عدد السجلات",
+    "net": "الصافي",
+    "report_period": "الفترة",
+    "voucher_dates": "تواريخ السندات",
+    "grand_totals": "الإجماليات العامة",
+    "summary": "الملخص",
+    "invoice_dates": "تواريخ الفواتير",
+    "data_months": "الأشهر التي بها بيانات",
+    "monthly_totals": "الإجماليات الشهرية",
+    "month": "الشهر",
+    "months_breakdown": "التفصيل الشهري",
+    "document": "المستند",
+    "accounts_count": "عدد الحسابات",
+    "cash_account": "حساب الصندوق / البنك",
+    "receiver_signature": "توقيع المستلم",
+    "accountant_signature": "توقيع المحاسب"
+  },
   "printing": {
     "timeout": "لم تستجب الطابعة في الوقت المحدد. تأكد من تشغيلها وقربها.",
     "title": "طباعة الإيصال",
@@ -478,6 +580,8 @@
     "select_printer": "اختر الطابعة",
     "no_printers": "لا توجد طابعات مقترنة. اقترن طابعة من إعدادات البلوتوث أولاً.",
     "no_bluetooth": "البلوتوث غير متاح",
+    "bluetooth_off": "البلوتوث مغلق. قم بتشغيله لاستخدام الطابعة.",
+    "built_in_unavailable": "لم يتم العثور على طابعة مدمجة في هذا الجهاز.",
     "permission_denied": "تم رفض إذن البلوتوث",
     "print": "طباعة",
     "pdf_print": "PDF وطباعة",
@@ -500,7 +604,8 @@
     "pdf_saved": "تم حفظ ملف الفاتورة PDF",
     "save_cancelled": "تم إلغاء الحفظ",
     "save_failed": "تعذّر حفظ ملف PDF",
-    "share_failed": "تعذّر فتح المشاركة"
+    "share_failed": "تعذّر فتح المشاركة",
+    "partial_print": "ربما لم تكتمل طباعة الإيصال. تحقق من الورقة المطبوعة قبل إعادة الطباعة."
   },
   "receipt_designer": {
     "saving": "جارٍ الحفظ…",
@@ -534,6 +639,7 @@
     "logo_height": "ارتفاع الشعار",
     "spacing": "التباعد",
     "upload_logo": "رفع الشعار",
+    "logo_failed": "تعذر حفظ الشعار. حاول مرة أخرى.",
     "simplified_tax_invoice": "فاتورة ضريبية مبسطة",
     "sales_invoice": "فاتورة مبيعات",
     "sales_return": "مرتجع مبيعات",
@@ -616,7 +722,10 @@
     "spacing_normal": "عادي",
     "spacing_relaxed": "واسع",
     "saved_for_printing": "تم الحفظ — سيُستخدم هذا التصميم في الطباعة",
-    "paper_a4": "A4"
+    "paper_a4": "A4",
+    "temporary_storage": "تعذّر فتح ملف التصاميم المحفوظة. التعديلات في هذه الجلسة لن تبقى بعد إعادة تشغيل التطبيق.",
+    "use_default_logo": "استخدام الشعار الافتراضي",
+    "default_logo_hint": "يُعرض الشعار الافتراضي. ارفع شعارك لاستبداله."
   },
   "invoice_details": {
     "title": "تفاصيل الفاتورة",
@@ -695,6 +804,7 @@
     "select_items": "يرجى اختيار مجموعة من الأصناف",
     "select_branch_and_pattern": "يرجى اختيار الفرع والنمط",
     "enter_payment_method_and_amount": "يرجى إدخال طريقة الدفع والمبلغ المدفوع",
+    "invalid_payment_amount": "مبلغ الدفع غير صالح. أدخل رقماً أكبر من صفر أو اترك الحقل فارغاً لدفع كامل المتبقي",
     "item_removed_successfully": "تم حذف الصنف بنجاح",
     "order_saved_successfully": "تم تسجيل الطلبية بنجاح",
     "order_not_saved": "لم يتم حفظ الطلبية.. حاول مرة أخرى",
@@ -769,7 +879,9 @@
     "invoice_no": "رقم الفاتورة",
     "account": "الحساب",
     "total": "الإجمالي",
-    "remaining": "الباقي"
+    "remaining": "الباقي",
+    "select_customer": "اختر العميل قبل الحفظ",
+    "select_payment_method": "اختر طريقة التحصيل قبل الحفظ"
   },
   "time_period": "الفترة الزمنية",
   "revenue_analysis": "تحليل الإيرادات",
@@ -985,6 +1097,7 @@
   "no_vouchers_found": "لا توجد سندات مطابقة",
   "back_to_filters": "العودة إلى الفلاتر",
   "daily_operations": "العمليات اليومية",
+  "statement_accounts_count": "الكشف يشمل {} حسابات — اختر حساباً لعرضه",
   "client_statement": "كشف حساب العميل",
   "select_client_and_period": "اختر العميل والفترة",
   "choose_client": "اختر عميل",
@@ -1034,7 +1147,7 @@
   "daily_sales_enabled": "تفعيل المبيعات اليومية",
   "daily_sales_enabled_hint": "تفعيل عرض المبيعات اليومية",
   "show_expenses": "عرض الإيرادات والمصروفات",
-  "analysis": "تحليي",
+  "analysis": "تحليلي",
   "posted_only": "عدم عرض الفواتير غير المرحلة",
   "profit_from_last_price": "الأرباح من آخر تكلفة",
   "order_by_branch": "ترتيب حسب الفرع",
@@ -1523,7 +1636,106 @@
       "get_store_setup": {
         "running": "أتحقق من إعدادات المتجر…",
         "done": "تم الاستعلام عن الإعدادات"
+      },
+      "open_screen": {
+        "running": "جارٍ فتح الشاشة…",
+        "done": "تم فتح الشاشة"
+      },
+      "print_report": {
+        "running": "جارٍ تجهيز التقرير للطباعة…",
+        "done": "التقرير جاهز للطباعة"
+      },
+      "logout": {
+        "running": "جارٍ تسجيل الخروج…",
+        "done": "تم تسجيل الخروج"
+      },
+      "deactivate_device": {
+        "running": "جارٍ إلغاء تفعيل الجهاز…",
+        "done": "تم إلغاء تفعيل الجهاز"
+      },
+      "get_company_info": {
+        "running": "جارٍ مراجعة معلومات موقع ذا ون سيستم…",
+        "done": "تمت مراجعة معلومات الموقع"
       }
-    }
-  }
+    },
+    "confirm": {
+      "logout_title": "تسجيل الخروج؟",
+      "logout_message": "المساعد يريد تسجيل خروجك. ستحتاج اسم المستخدم وكلمة المرور للدخول مرة أخرى، وستفقد أي بيانات غير محفوظة في الشاشات المفتوحة.",
+      "logout_action": "تسجيل الخروج",
+      "deactivate_title": "إلغاء تفعيل الجهاز؟",
+      "deactivate_message": "المساعد يريد إلغاء تفعيل هذا الجهاز على السيرفر. سيتم مسح بيانات التفعيل والجلسة من الجهاز، ولن يمكن استخدام التطبيق حتى إدخال كود تفعيل جديد.",
+      "deactivate_action": "إلغاء التفعيل"
+    },
+    "action": {
+      "navigated": "تم فتح الشاشة",
+      "print_ready": "تم فتح نافذة الطباعة",
+      "print_title": "طباعة التقرير",
+      "logged_out": "جارٍ تسجيل الخروج…",
+      "deactivated": "تم إلغاء تفعيل الجهاز"
+    },
+    "awaiting_confirmation": "بانتظار تأكيدك",
+    "action_cancelled": "تم الإلغاء — لم يتم تنفيذ أي شيء",
+    "card_company_info": "ذا ون سيستم",
+    "source_website": "المصدر: theonesystemco.com",
+    "suggestion_print_sales": "اطبع تقرير مبيعات اليوم",
+    "suggestion_open_report": "افتح تقرير المبيعات",
+    "suggestion_company": "كيف أتواصل مع دعم ذا ون سيستم؟",
+    "error_ungrounded": "لم أتمكن من جلب هذه البيانات من النظام، لذلك لن أعرض أرقامًا غير مؤكدة. حاول مرة أخرى.",
+    "unverified_numbers": "بعض الأرقام في هذا النص غير موجودة في بيانات النظام — اعتمد على البطاقات أعلاه."
+  },
+  "network_errors": {
+    "cancelled": "تم إلغاء الطلب",
+    "connect_timeout": "انتهت مهلة الاتصال",
+    "receive_timeout": "انتهت مهلة الاستقبال في الاتصال",
+    "send_timeout": "انتهت مهلة الإرسال في الاتصال",
+    "connection_failed": "تعذر الاتصال",
+    "unauthorized": "غير مصرح لك",
+    "forbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء",
+    "unavailable": "الخدمة غير متاحة حالياً",
+    "file_too_large": "حجم الملف كبير جداً",
+    "not_found": "العنصر المطلوب غير موجود",
+    "opened_elsewhere": "تم فتح التطبيق في جهاز آخر",
+    "code_verification": "خطأ في التحقق من الكود",
+    "unexpected": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+    "server_error": "خطأ من الخادم (رمز {status})"
+  },
+  "permission": {
+    "required_title": "الإذن مطلوب",
+    "open_settings": "فتح الإعدادات",
+    "not_now": "ليس الآن",
+    "camera_settings": "تم رفض إذن الكاميرا نهائياً. افتح إعدادات التطبيق واسمح باستخدام الكاميرا لمسح الباركود.",
+    "bluetooth_settings": "تم رفض إذن الأجهزة القريبة (البلوتوث) نهائياً. افتح إعدادات التطبيق واسمح به للطباعة على طابعة بلوتوث."
+  },
+  "basket": {
+    "refresh": "تحديث السلة",
+    "quantity_prompt_decrease": "الكمية كبيرة. أدخل الكمية الإجمالية المطلوبة",
+    "quantity_prompt_increase": "الكمية أصبحت كبيرة. أدخل الكمية الإجمالية المطلوبة:"
+  },
+  "splash": {
+    "checking_updates": "جارٍ التحقق من التحديثات",
+    "downloading_update": "جارٍ تحميل التحديث"
+  },
+  "cannot_select_account_and_client": "لا يمكن اختيار حساب وعميل معاً. هل تريد مسح الحساب؟",
+  "voucher_saved_success": "تم تسجيل السند بنجاح",
+  "filters": {
+    "select_placeholder": "اختر…",
+    "add_chip": "إضافة"
+  },
+  "price_type": {
+    "price": "السعر",
+    "cost": "تكلفة",
+    "wholesale": "الجملة",
+    "half_wholesale": "نصف الجملة",
+    "export": "التصدير",
+    "delegate": "المندوب",
+    "retail": "القطاعي",
+    "consumer": "المستهلك",
+    "last_purchase": "آخر شراء",
+    "numbered": "سعر{}"
+  },
+  "date_picker": {
+    "today": "اليوم"
+  },
+  "write_result_unknown": "لم يؤكد الخادم هذه العملية. قد تكون حُفظت بالفعل — راجع القائمة قبل إعادة المحاولة.",
+  "write_result_unknown_title": "لم يتم تأكيد النتيجة"
 }

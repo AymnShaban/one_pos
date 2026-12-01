@@ -1,18 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../constant/app_colors.dart';
+import '../../constants/app_colors.dart';
 import '../../theme/app_text_theme.dart';
-import '../custom_language.dart';
+import '../language/custom_language.dart';
 
-/// Semantic type of a [AppSnackBar] message.
 enum AppSnackBarType { success, error, warning, info }
 
-/// The one place the app shows SnackBars.
-///
-/// Colors come from [AppColors]: a tinted background (`*Bg`) with the matching
-/// strong color for the icon and border, and dark text for contrast. Floating,
-/// rounded and direction-aware (icon sits at the reading start). Any snackbar
-/// already on screen is cleared first so messages never queue up.
 abstract final class AppSnackBar {
   static ({Color fg, Color bg, IconData icon}) palette(AppSnackBarType type) =>
       switch (type) {
@@ -38,13 +31,12 @@ abstract final class AppSnackBar {
         ),
       };
 
-  /// Builds the styled [SnackBar] (exposed for tests and for callers that
-  /// must use a specific [ScaffoldMessengerState]).
   static SnackBar build(
     String message, {
     AppSnackBarType type = AppSnackBarType.info,
     Duration duration = const Duration(seconds: 3),
     SnackBarAction? action,
+    EdgeInsetsGeometry? margin,
   }) {
     final p = palette(type);
     return SnackBar(
@@ -53,6 +45,7 @@ abstract final class AppSnackBar {
       elevation: 2,
       duration: duration,
       behavior: SnackBarBehavior.floating,
+      margin: margin,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: p.fg.withValues(alpha: 0.35)),
@@ -77,14 +70,13 @@ abstract final class AppSnackBar {
     );
   }
 
-  /// Shows [message]. Uses the nearest [ScaffoldMessenger] for [context], or
-  /// the app-wide messenger when [context] has none (or is null).
   static void show(
     BuildContext? context,
     String message, {
     AppSnackBarType type = AppSnackBarType.info,
     Duration duration = const Duration(seconds: 3),
     SnackBarAction? action,
+    EdgeInsetsGeometry? margin,
   }) {
     final messenger =
         (context != null && context.mounted
@@ -95,7 +87,13 @@ abstract final class AppSnackBar {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        build(message, type: type, duration: duration, action: action),
+        build(
+          message,
+          type: type,
+          duration: duration,
+          action: action,
+          margin: margin,
+        ),
       );
   }
 

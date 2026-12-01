@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local audit and logs
+PROJECT_AUDIT_AR.md
+play_store_logs.txt
+flutter_01.log
+
+# Promo video folder
+promo_video/

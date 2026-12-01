@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../constant/app_colors.dart';
+import '../../constants/app_colors.dart';
 
 class AppLoadingField extends StatelessWidget {
   const AppLoadingField({super.key, this.message});

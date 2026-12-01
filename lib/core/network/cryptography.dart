@@ -19,15 +19,14 @@ class SignedHeaders {
   });
 
   Map<String, String> toMap() => {
-        'X-Timestamp': timestamp,
-        'X-Signature': signature,
-        'X-Client-Key': clientKey,
-      };
+    'X-Timestamp': timestamp,
+    'X-Signature': signature,
+    'X-Client-Key': clientKey,
+  };
 }
 
 SignedHeaders signRequest(String body) {
-  final timestamp =
-      (DateTime.now().millisecondsSinceEpoch ~/ 1000).toString();
+  final timestamp = (DateTime.now().millisecondsSinceEpoch ~/ 1000).toString();
   final payload = body + timestamp;
   final hmac = crypto.Hmac(crypto.sha256, utf8.encode(hmacSecret));
   final digest = hmac.convert(utf8.encode(payload));
@@ -48,16 +47,9 @@ Future<String> decryptAesGcm(String base64Data) async {
   final secretKey = SecretKey(utf8.encode(aesGcmKey));
   final algorithm = AesGcm.with128bits();
 
-  final secretBox = SecretBox(
-    cipherText,
-    nonce: nonce,
-    mac: Mac(tag),
-  );
+  final secretBox = SecretBox(cipherText, nonce: nonce, mac: Mac(tag));
 
-  final clearText = await algorithm.decrypt(
-    secretBox,
-    secretKey: secretKey,
-  );
+  final clearText = await algorithm.decrypt(secretBox, secretKey: secretKey);
 
   return utf8.decode(clearText);
 }

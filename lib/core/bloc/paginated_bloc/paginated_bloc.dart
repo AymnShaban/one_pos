@@ -1,25 +1,26 @@
 import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../helper/connectivity_service.dart';
-import '../../helper/paginatation_helper.dart';
-import '../../helper/sync_manager.dart';
-import '../../http/either.dart';
-import '../../http/failure.dart';
-import '../../services/service_locator/services_imports.dart';
+import '../pagination_helper.dart';
+import '../../utils/sync_manager.dart';
+import '../../errors/either.dart';
+import '../../errors/failure.dart';
+import '../../di/services_imports.dart';
 
 part 'paginated_event.dart';
 part '../base_state/base_state.dart';
-typedef FetchPage<T> = Future<Either<Failure, List<T>>> Function(
-    int page,
-    int limit,
-    Map<String, dynamic>? query,
-    dynamic params,
+part '../base_state/lookup_state.dart';
+
+typedef FetchPage<T> =
+    Future<Either<Failure, List<T>>> Function(
+      int page,
+      int limit,
+      Map<String, dynamic>? query,
+      dynamic params,
     );
 
-abstract  class PaginatedBloc<T> extends Bloc<PaginatedEvent<T>, BaseState<T>> {
+abstract class PaginatedBloc<T> extends Bloc<PaginatedEvent<T>, BaseState<T>> {
   final SyncManager _syncManager = getIt<SyncManager>();
-  final ConnectivityService _connectivityService = getIt<ConnectivityService>();
 
   late final PaginationHandler<T, PaginatedBloc<T>> _paginationHandler;
   late final FetchPage<T> fetchPage;
@@ -27,7 +28,6 @@ abstract  class PaginatedBloc<T> extends Bloc<PaginatedEvent<T>, BaseState<T>> {
 
   dynamic lastParams;
   Map<String, dynamic>? lastQuery;
-  StreamSubscription<bool>? _connectivitySubscription;
   final int pageSize;
   PaginatedBloc({
     required this.fetchPage,
@@ -36,33 +36,36 @@ abstract  class PaginatedBloc<T> extends Bloc<PaginatedEvent<T>, BaseState<T>> {
   }) : super(BaseState<T>()) {
     _syncManager.registerSyncCallback(_syncData);
 
-    _connectivitySubscription = _connectivityService.onConnectivityChanged.listen((hasInternet) {
-      if (hasInternet) _syncManager.syncAll();
-    }); assert(
-    cacheKeyBuilder != null,
-    'ConnectivityService must be initialized before using PaginatedBloc',
+    _paginationHandler = PaginationHandler<T, PaginatedBloc<T>>(
+      bloc: this,
+      pageSize: pageSize,
     );
-
-    _paginationHandler = PaginationHandler<T, PaginatedBloc<T>>(bloc: this,pageSize: pageSize);
 
     on<LoadFirstPage<T>>(_onLoadFirstPage);
     on<LoadNextPage<T>>(_onFetchNextPage);
   }
 
-  FutureOr<void> _onLoadFirstPage(LoadFirstPage<T> event, Emitter<BaseState<T>> emit) async {
+  FutureOr<void> _onLoadFirstPage(
+    LoadFirstPage<T> event,
+    Emitter<BaseState<T>> emit,
+  ) async {
     lastParams = event.params;
     lastQuery = event.query;
     emit(state.copyWith(items: []));
     await _paginationHandler.loadFirstPage(
-          (page, limit, [_, __]) => fetchPage(page, limit, event.query, event.params),
+      (page, limit, [_, __]) =>
+          fetchPage(page, limit, event.query, event.params),
       cacheKey: cacheKeyBuilder?.call(event.params, event.query),
     );
   }
 
-  FutureOr<void> _onFetchNextPage(LoadNextPage<T> event, Emitter<BaseState<T>> emit) async {
+  FutureOr<void> _onFetchNextPage(
+    LoadNextPage<T> event,
+    Emitter<BaseState<T>> emit,
+  ) async {
     lastQuery = event.query ?? lastQuery;
     await _paginationHandler.fetchData(
-          (page, limit, [_, __]) => fetchPage(page, limit, lastQuery, lastParams),
+      (page, limit, [_, __]) => fetchPage(page, limit, lastQuery, lastParams),
     );
   }
 
@@ -73,11 +76,13 @@ abstract  class PaginatedBloc<T> extends Bloc<PaginatedEvent<T>, BaseState<T>> {
     _isSyncing = true;
 
     try {
-      if (lastParams != null || lastQuery != null) {
+      final needsReload = state.status == Status.failure || state.items.isEmpty;
+      if (!isClosed &&
+          needsReload &&
+          (lastParams != null || lastQuery != null)) {
         add(LoadFirstPage<T>(params: lastParams, query: lastQuery));
       }
     } finally {
-      // Delay slightly to debounce fast reconnect events
       await Future.delayed(const Duration(milliseconds: 500));
       _isSyncing = false;
     }
@@ -86,7 +91,6 @@ abstract  class PaginatedBloc<T> extends Bloc<PaginatedEvent<T>, BaseState<T>> {
   @override
   Future<void> close() {
     _syncManager.unregisterSyncCallback(_syncData);
-    _connectivitySubscription?.cancel();
     return super.close();
   }
 }

@@ -1,31 +1,29 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:one_pos/core/permissions/permissions.dart';
 import 'package:one_pos/core/session/session_manager.dart';
-import 'package:one_pos/feature/auth/models/user_model.dart';
+import 'package:one_pos/features/auth/data/models/user_model.dart';
 
 UserModel buildUser({
   bool full = false,
   bool showPrice = false,
   List<String> branches = const [],
-}) =>
-    UserModel(
-      userId: 1,
-      userName: 'u',
-      fullUserName: 'User',
-      token: 't',
-      fullAccess: full,
-      showPrice: showPrice,
-      userBranchesList: branches,
-    );
+}) => UserModel(
+  userId: 1,
+  userName: 'u',
+  fullUserName: 'User',
+  token: 't',
+  fullAccess: full,
+  showPrice: showPrice,
+  userBranchesList: branches,
+);
 
-/// Fake of the stored-session clear (stands in for HiveServiceImpl.clearSession).
 class _FakeStore {
   int clears = 0;
   UserModel? user;
   _FakeStore(this.user);
   Future<void> clear() async {
     clears++;
-    user = null; // token + user wiped
+    user = null;
   }
 }
 
@@ -63,7 +61,6 @@ void main() {
       await sm.logout(navigate: false);
       expect(permissions.isAuthenticated, isFalse);
       expect(permissions.canSeePrices, isFalse);
-      // Proxy for "logged-out user cannot access protected features".
       expect(permissions.can(AppFeature.pos), PermissionDecision.denied);
     });
 
@@ -77,14 +74,14 @@ void main() {
       sm = build(initialUser: buildUser(showPrice: true));
       await sm.logout(navigate: false);
       await sm.logout(navigate: false);
-      expect(store.clears, 2); // idempotent, no throw
+      expect(store.clears, 2);
       expect(permissions.isAuthenticated, isFalse);
     });
 
     test('de-duplicates navigation across concurrent logouts', () async {
       sm = build(initialUser: buildUser());
       await Future.wait([sm.logout(), sm.logout(), sm.logout()]);
-      expect(navCalls, 1); // only one navigation despite 3 logouts
+      expect(navCalls, 1);
     });
 
     test('onAuthenticated re-enables navigation for a later logout', () async {
@@ -92,39 +89,40 @@ void main() {
       await sm.logout();
       expect(navCalls, 1);
       await sm.logout();
-      expect(navCalls, 1); // still guarded
-      sm.onAuthenticated(); // simulate a fresh login
+      expect(navCalls, 1);
+      sm.onAuthenticated();
       await sm.logout();
       expect(navCalls, 2);
     });
 
-    test('switching users keeps no previous permissions or scoped state',
-        () async {
-      sm = build(initialUser: buildUser(showPrice: true, branches: ['1']));
-      expect(permissions.isBranchAllowed(1), isTrue);
-      expect(permissions.canSeePrices, isTrue);
+    test(
+      'switching users keeps no previous permissions or scoped state',
+      () async {
+        sm = build(initialUser: buildUser(showPrice: true, branches: ['1']));
+        expect(permissions.isBranchAllowed(1), isTrue);
+        expect(permissions.canSeePrices, isTrue);
 
-      await sm.logout(navigate: false);
-      expect(scopedResets, 1); // scoped data reset on the way out
-      expect(permissions.isAuthenticated, isFalse);
+        await sm.logout(navigate: false);
+        expect(scopedResets, 1);
+        expect(permissions.isAuthenticated, isFalse);
 
-      // Simulate login as user B.
-      store.user = buildUser(showPrice: false, branches: ['2']);
-      permissions.refresh();
-      sm.onAuthenticated();
+        store.user = buildUser(showPrice: false, branches: ['2']);
+        permissions.refresh();
+        sm.onAuthenticated();
 
-      expect(permissions.canSeePrices, isFalse);
-      expect(permissions.isBranchAllowed(2), isTrue);
-      expect(permissions.isBranchAllowed(1), isFalse);
-    });
+        expect(permissions.canSeePrices, isFalse);
+        expect(permissions.isBranchAllowed(2), isTrue);
+        expect(permissions.isBranchAllowed(1), isFalse);
+      },
+    );
 
     test('still demotes permissions even if storage clear throws', () async {
       store = _FakeStore(buildUser(showPrice: true));
       permissions = PermissionService(userReader: () => store.user);
       final failing = SessionManager(
         clearStoredSession: () async {
-          store.user = null; // user is gone…
-          throw StateError('disk error'); // …but clear throws
+          store.user = null;
+          throw StateError('disk error');
         },
         permissions: permissions,
         navigateToLogin: () {},

@@ -17,8 +17,9 @@ class CustomShimmerWidget extends StatelessWidget {
   const CustomShimmerWidget.circular({
     super.key,
     this.highlightColor = Colors.white,
-  })  : height = 20,
-        width = 20,shape = BoxShape.circle;
+  }) : height = 20,
+       width = 20,
+       shape = BoxShape.circle;
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(

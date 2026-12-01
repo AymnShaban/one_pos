@@ -1,10 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:one_pos/feature/main/new_invoice/new_invoice_imports.dart';
+import 'package:one_pos/features/new_invoice/new_invoice_imports.dart';
 
 void main() {
-  // Since models are 'part of' new_invoice_imports.dart, we need to import that.
-  // But unit tests usually need the specific file or the main import.
-
   test('CreateInvoiceRequest toJson should match user requirements', () {
     const request = CreateInvoiceRequest(
       invoicePatternId: 2,
@@ -21,8 +18,8 @@ void main() {
       payingType: 0,
       prePaid: 90,
       createdBy: "مدير",
-      items: [], // Simplified for test
-      payWays: [], // Simplified for test
+      items: [],
+      payWays: [],
     );
 
     final json = request.toJson();

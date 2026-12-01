@@ -16,7 +16,9 @@ import io.flutter.plugin.common.EventChannel
  * registration through [onListen] / [onCancel].
  *
  * The DataWedge profile on the device must be configured to:
- *   - Target this app's package (`com.example.one_pos`)
+ *   - Target this app's package (`com.TheOneSystem.TheOneAppPos` — the
+ *     applicationId; the action below keeps its historical `com.example`
+ *     prefix so already-configured scanners keep working)
  *   - Output → Intent → action `com.example.one_pos.SCAN`
  *   - Delivery: send via broadcast
  *
@@ -42,6 +44,12 @@ class MainActivity : FlutterActivity() {
     private var eventSink: EventChannel.EventSink? = null
     private var scanReceiver: BroadcastReceiver? = null
 
+    // PRN-015: identical codes delivered again within this window (some
+    // DataWedge profiles send a scan twice) are dropped.
+    private var lastBarcode: String? = null
+    private var lastBarcodeAt = 0L
+    private val duplicateWindowMs = 300L
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
@@ -61,10 +69,20 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun registerScanReceiver() {
+        // PRN-015: a second onListen (hot restart / re-subscribe) used to add
+        // another receiver without removing the first, so every scan was
+        // delivered twice. Always start from a clean registration.
+        unregisterScanReceiver()
         scanReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 val barcode = intent?.getStringExtra(BARCODE_KEY)
                 if (!barcode.isNullOrEmpty()) {
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    if (barcode == lastBarcode && now - lastBarcodeAt < duplicateWindowMs) {
+                        return
+                    }
+                    lastBarcode = barcode
+                    lastBarcodeAt = now
                     // EventSink methods are only safe on the platform main
                     // thread; broadcasts may not arrive there.
                     runOnUiThread {

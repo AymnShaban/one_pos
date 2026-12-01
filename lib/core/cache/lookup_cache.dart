@@ -1,20 +1,22 @@
-import '../http/either.dart';
-import '../http/failure.dart';
+import '../errors/either.dart';
+import '../errors/failure.dart';
 
 class LookupCache {
-  LookupCache({this.ttl = const Duration(minutes: 10)});
+  LookupCache({
+    this.ttl = const Duration(minutes: 10),
+    DateTime Function()? clock,
+  }) : _now = clock ?? DateTime.now;
 
   static final LookupCache instance = LookupCache();
 
   final Duration ttl;
+  final DateTime Function() _now;
   final Map<String, _CacheEntry> _entries = {};
   final Map<String, Future<Either<Failure, dynamic>>> _inFlight = {};
 
-  /// Bumped by [clear] (logout / login / token change). A fetch that started
-  /// under an older generation must not write its result into the cache, so a
-  /// request still in flight when the user logs out can never repopulate the
-  /// cache with the previous user's data (API-005).
   int _generation = 0;
+
+  int get generation => _generation;
 
   Future<Either<Failure, T>> resolve<T>(
     String key,
@@ -23,7 +25,7 @@ class LookupCache {
   }) async {
     if (!forceRefresh) {
       final entry = _entries[key];
-      if (entry != null && !entry.isExpired(ttl)) {
+      if (entry != null && !entry.isExpired(ttl, _now())) {
         return Right(entry.value as T);
       }
       final pending = _inFlight[key];
@@ -41,7 +43,7 @@ class LookupCache {
       if (generation == _generation) {
         result.fold(
           (_) => _entries.remove(key),
-          (value) => _entries[key] = _CacheEntry(value, DateTime.now()),
+          (value) => _entries[key] = _CacheEntry(value, _now()),
         );
       }
       return result;
@@ -65,5 +67,5 @@ class _CacheEntry {
   final Object? value;
   final DateTime storedAt;
 
-  bool isExpired(Duration ttl) => DateTime.now().difference(storedAt) > ttl;
+  bool isExpired(Duration ttl, DateTime now) => now.difference(storedAt) > ttl;
 }

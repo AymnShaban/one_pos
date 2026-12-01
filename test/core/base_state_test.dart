@@ -1,8 +1,6 @@
-// API-017: BaseState.copyWith can clear nullable fields; a successful page
-// load drops a previous error (REAL PaginationHandler).
 import 'package:flutter_test/flutter_test.dart';
-import 'package:one_pos/core/helper/helper.dart';
-import 'package:one_pos/core/helper/paginatation_helper.dart';
+import 'package:one_pos/core/utils/helper.dart';
+import 'package:one_pos/core/bloc/pagination_helper.dart';
 
 class _C extends Cubit<BaseState<int>> {
   _C() : super(const BaseState<int>());

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower (android:fullBackupContent).
+     SEC-005: flutter_secure_storage keeps its data in these SharedPreferences,
+     wrapped by an Android Keystore key that is NEVER part of a backup. Restored
+     onto another device they can't be decrypted, so they are excluded; the app
+     then creates a new Hive master key and leaves the old encrypted files
+     untouched (see HiveEncryption). Everything else keeps its default backup. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+</full-backup-content>

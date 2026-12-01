@@ -1,12 +1,10 @@
 import 'dart:io';
-import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import '../../core/extension/context_extension.dart';
+import '../utils/context_extension.dart';
 
-import '../constant/app_assets.dart';
 import 'custom_shimmer.dart';
 
 class FlexibleImage extends StatelessWidget {
@@ -19,11 +17,6 @@ class FlexibleImage extends StatelessWidget {
   final BoxFit? fit;
   final bool isProduct;
   final bool isCategory;
-
-  // List of fallback images
-  static const List<String> _fallbackImages = [
-    AppAssets.bacSplash,
-  ];
 
   const FlexibleImage({
     super.key,
@@ -38,83 +31,102 @@ class FlexibleImage extends StatelessWidget {
     this.isCategory = false,
   });
 
-  bool _isNetworkImage(String path) {
-    return Uri.tryParse(path)?.hasAbsolutePath ?? false;
+  static bool isNetworkSource(String path) {
+    final uri = Uri.tryParse(path);
+    return uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty;
   }
 
-  bool _isFileImage(String path) {
-    return File(path).existsSync();
-  }
+  static bool _looksLikeFilePath(String path) =>
+      path.startsWith('/') || path.startsWith('file:');
 
-  bool _isMemoryImage(dynamic data) {
-    return data is Uint8List;
-  }
-
-  // Get a random fallback image
-  String _getRandomFallbackImage() {
-    final random = Random();
-    return _fallbackImages[random.nextInt(_fallbackImages.length)];
+  static int? decodeSize(double? logical, double devicePixelRatio) {
+    if (logical == null || !logical.isFinite || logical <= 0) return null;
+    return (logical * devicePixelRatio).ceil();
   }
 
   Widget _defaultErrorImage(BuildContext context) {
     return Container(
+      key: const ValueKey('flexible_image_fallback'),
       height: height,
       width: width,
       color: context.colorScheme.secondary.withValues(alpha: 0.1),
-      child: Image.asset(
-        isProduct
-            ? AppAssets.fallBackProduct
-            : isCategory
-            ? AppAssets.fallBackCategory
-            : _getRandomFallbackImage(),
-        fit: BoxFit.cover,
-      ),    );
+      alignment: Alignment.center,
+      child: Icon(
+        isCategory
+            ? Icons.category_outlined
+            : isProduct
+            ? Icons.inventory_2_outlined
+            : Icons.image_outlined,
+        color: context.colorScheme.secondary.withValues(alpha: 0.45),
+        size: _iconSize,
+      ),
+    );
+  }
+
+  double get _iconSize {
+    final side = [width, height].whereType<double>().fold<double>(
+      double.infinity,
+      (a, b) => b < a ? b : a,
+    );
+    return side.isFinite ? (side * 0.45).clamp(16, 64) : 32;
+  }
+
+  Widget _network(BuildContext context, String url) {
+    final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2;
+    return CachedNetworkImage(
+      imageUrl: url,
+      memCacheWidth: decodeSize(width, dpr),
+      memCacheHeight: width == null ? decodeSize(height, dpr) : null,
+      placeholder: (context, url) =>
+          placeholder ?? Center(child: CustomShimmerWidget(height: height)),
+      errorWidget: (context, url, error) => _defaultErrorImage(context),
+      fit: fit,
+    );
+  }
+
+  Widget _image(BuildContext context) {
+    final src = source;
+    if (src is Uint8List) {
+      return Image.memory(
+        src,
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) =>
+            _defaultErrorImage(context),
+      );
+    }
+    if (src is! String || src.trim().isEmpty) {
+      return _defaultErrorImage(context);
+    }
+    if (isNetworkSource(src)) return _network(context, src);
+    if (_looksLikeFilePath(src)) {
+      return Image.file(
+        File(src.startsWith('file:') ? Uri.parse(src).toFilePath() : src),
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) =>
+            _defaultErrorImage(context),
+      );
+    }
+    if (src.startsWith('assets/')) {
+      return Image.asset(
+        src,
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) =>
+            _defaultErrorImage(context),
+      );
+    }
+    return _defaultErrorImage(context);
   }
 
   @override
   Widget build(BuildContext context) {
     Widget imageWidget;
-
     try {
-      if (source is String) {
-        if (_isFileImage(source)) {
-          imageWidget = Image.file(
-            File(source),
-            fit: fit,
-            errorBuilder: (context, error, stackTrace) =>
-                _defaultErrorImage(context),
-          );
-        } else if (_isNetworkImage(source)) {
-          imageWidget = CachedNetworkImage(
-            imageUrl: source,
-            placeholder: (context, url) =>
-                placeholder ??
-                Center(child: CustomShimmerWidget(height: height)),
-            errorWidget: (context, url, error) => _defaultErrorImage(context),
-            fit: fit,
-          );
-        } else {
-          imageWidget = Image.asset(
-            source,
-            fit: fit,
-            errorBuilder: (context, error, stackTrace) =>
-                _defaultErrorImage(context),
-          );
-        }
-      } else if (_isMemoryImage(source)) {
-        imageWidget = Image.memory(
-          source,
-          fit: fit,
-          errorBuilder: (context, error, stackTrace) =>
-              _defaultErrorImage(context),
-        );
-      } else {
-        imageWidget = _defaultErrorImage(context);
-      }
+      imageWidget = _image(context);
     } catch (_) {
       imageWidget = _defaultErrorImage(context);
     }
-
     return ClipRRect(
       borderRadius: isCircular ? BorderRadius.circular(1000) : borderRadius,
       child: SizedBox(width: width, height: height, child: imageWidget),

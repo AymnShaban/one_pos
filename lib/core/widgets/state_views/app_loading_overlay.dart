@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../constant/app_colors.dart';
+import '../../constants/app_colors.dart';
 
 class AppLoadingOverlay extends StatelessWidget {
   const AppLoadingOverlay({super.key, this.message, this.subtitle});
@@ -38,7 +38,7 @@ class AppLoadingOverlay extends StatelessWidget {
                 message ?? 'loading_report'.tr(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 15.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textDark,
                 ),

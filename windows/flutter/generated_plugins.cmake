@@ -13,6 +13,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   print_bluetooth_thermal
   printing
   record_windows
+  restart_app
   url_launcher_windows
 )
 

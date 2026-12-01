@@ -1,8 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:one_pos/core/permissions/permissions.dart';
-import 'package:one_pos/feature/auth/models/user_model.dart';
+import 'package:one_pos/features/auth/data/models/user_model.dart';
 
-/// Builds a UserModel with only the permission-relevant fields set.
 UserModel buildUser({
   bool full = false,
   bool showPrice = false,
@@ -75,18 +74,26 @@ void main() {
       expect(svc.can(AppFeature.prices), PermissionDecision.allowed);
     });
     test('branch scope enforced', () {
-      expect(svc.can(AppFeature.branchSelection, branchId: 1),
-          PermissionDecision.allowed);
-      expect(svc.can(AppFeature.branchSelection, branchId: 3),
-          PermissionDecision.denied);
+      expect(
+        svc.can(AppFeature.branchSelection, branchId: 1),
+        PermissionDecision.allowed,
+      );
+      expect(
+        svc.can(AppFeature.branchSelection, branchId: 3),
+        PermissionDecision.denied,
+      );
       expect(svc.isDenied(AppFeature.branchSelection, branchId: 3), isTrue);
     });
-    test('unmapped feature returns unknownContract but is allowed by default',
-        () {
-      expect(svc.can(AppFeature.accountingEntries),
-          PermissionDecision.unknownContract);
-      expect(svc.allows(AppFeature.accountingEntries), isTrue);
-    });
+    test(
+      'unmapped feature returns unknownContract but is allowed by default',
+      () {
+        expect(
+          svc.can(AppFeature.accountingEntries),
+          PermissionDecision.unknownContract,
+        );
+        expect(svc.allows(AppFeature.accountingEntries), isTrue);
+      },
+    );
   });
 
   group('Cashier with showPrice disabled (branch 5)', () {
@@ -108,20 +115,24 @@ void main() {
     test('prices allowed, branches unrestricted, entries unknownContract', () {
       expect(svc.can(AppFeature.prices), PermissionDecision.allowed);
       expect(svc.isBranchAllowed(7), isTrue);
-      expect(svc.can(AppFeature.accountingEntries),
-          PermissionDecision.unknownContract);
+      expect(
+        svc.can(AppFeature.accountingEntries),
+        PermissionDecision.unknownContract,
+      );
     });
   });
 
   group('Missing / empty permissions', () {
-    test('default user: authenticated, no prices, unmapped features allowed',
-        () {
-      final svc = serviceFor(buildUser());
-      expect(svc.isAuthenticated, isTrue);
-      expect(svc.canSeePrices, isFalse);
-      expect(svc.can(AppFeature.prices), PermissionDecision.denied);
-      expect(svc.allows(AppFeature.pos), isTrue); // unknownContract ⇒ allow
-    });
+    test(
+      'default user: authenticated, no prices, unmapped features allowed',
+      () {
+        final svc = serviceFor(buildUser());
+        expect(svc.isAuthenticated, isTrue);
+        expect(svc.canSeePrices, isFalse);
+        expect(svc.can(AppFeature.prices), PermissionDecision.denied);
+        expect(svc.allows(AppFeature.pos), isTrue);
+      },
+    );
 
     test('guest (no user): authenticated features denied', () {
       final svc = serviceFor(null);
@@ -142,12 +153,10 @@ void main() {
       expect(svc.isBranchAllowed(1), isTrue);
       expect(svc.isBranchAllowed(2), isFalse);
 
-      // Switch user WITHOUT refresh → stale snapshot still reflects user A.
       current = buildUser(showPrice: false, branchesList: ['2']);
       expect(svc.canSeePrices, isTrue);
       expect(svc.isBranchAllowed(1), isTrue);
 
-      // Refresh → snapshot now reflects user B.
       svc.refresh();
       expect(svc.canSeePrices, isFalse);
       expect(svc.isBranchAllowed(2), isTrue);

@@ -38,20 +38,32 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+    // BUILD-004: the release signing config is created only when
+    // key.properties provides every value. The old unconditional
+    // `as String` casts threw at configuration time, so even a debug build
+    // failed on any machine (or CI) without the release keystore.
+    val hasReleaseKeys = listOf("keyAlias", "keyPassword", "storeFile", "storePassword")
+        .all { !(keystoreProperties[it] as String?).isNullOrBlank() }
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = keystoreProperties["storeFile"]?.let { file(it) }
-            storePassword = keystoreProperties["storePassword"] as String
+        if (hasReleaseKeys) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
         }
     }
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasReleaseKeys) {
+                signingConfigs.getByName("release")
+            } else {
+                // Local / CI builds without the upload key: debug-signed so
+                // `flutter run --release` works. Never upload such a build.
+                logger.warn("key.properties missing or incomplete: release build is DEBUG-signed")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
@@ -59,3 +71,4 @@ android {
 flutter {
     source = "../.."
 }
+

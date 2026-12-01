@@ -1,4 +1,9 @@
 {
+  "keyboard": {
+    "done": "Done",
+    "next": "Next",
+    "previous": "Previous"
+  },
   "could_not_launch_whatsapp": "Could not open WhatsApp",
   "support_contact_number": "Support number",
   "call_failed": "Could not place the call",
@@ -114,6 +119,7 @@
   "no_categories": "No categories",
   "no_products": "No products found",
   "basket_details": "Basket Details",
+  "pricing_not_allowed": "You are not allowed to change prices or discounts.",
   "cart_is_empty": "Cart is empty",
   "invoice_created_successfully": "Invoice created successfully",
   "subtotal": "Subtotal",
@@ -148,6 +154,7 @@
   "export_excel": "Export to Excel",
   "stock_taking": {
     "fractional_not_supported": "Fractional quantities cannot be saved yet. Please enter whole quantities.",
+    "invalid_quantity": "Invalid quantity. Enter a number greater than zero.",
     "title": "Stock Taking",
     "select_store": "Select Store",
     "loading_stores": "Loading stores...",
@@ -160,6 +167,8 @@
     "export_cancelled": "Export cancelled",
     "export_failed": "Failed to export file: {}",
     "select_store_first": "Please select a store first",
+    "all_items": "All Items",
+    "counted_items": "Counted",
     "save_success": "Stock taking saved successfully",
     "save_error": "An error occurred while saving stock taking",
     "add_products_first": "Please add products first",
@@ -167,10 +176,19 @@
     "clear_confirmation": "Are you sure you want to clear the products?",
     "invoice_cleared": "Products cleared successfully",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "export_item": "Item",
+    "export_barcode": "Barcode",
+    "export_stock": "Stock",
+    "export_real_qty": "Actual quantity",
+    "export_diff": "Difference",
+    "export_item_count": "Item count: {}",
+    "export_dialog_title": "Save stock count"
   },
   "auth": {
     "activation_server_error": "Could not reach the activation server. Please try again later.",
+    "device_already_activated": "This device is already activated.",
+    "activation_rejected": "Activation could not be completed. Check the code or contact support.",
     "welcome_back": "Welcome Back",
     "shop_easily_and_enjoy_special_offers": "Sign in to continue",
     "username": "Username",
@@ -198,9 +216,39 @@
     "invalid_activation_code": "Invalid activation code",
     "code_captured": "Code captured — review and confirm",
     "need_help": "Need help?",
-    "need_help_subtitle": "To get a copy of the program or contact technical support, you can access Help & Support from here."
+    "need_help_subtitle": "To get a copy of the program or contact technical support, you can access Help & Support from here.",
+    "activation_header_subtitle": "Activate your copy and get started",
+    "paste_code_hint": "Paste the full code and it fills in automatically",
+    "paste": "Paste",
+    "code_complete": "Code complete",
+    "confirm_activation": "Confirm activation",
+    "retry_activation": "Try again",
+    "first_time_activation": "First time activating?",
+    "request_activation_code": "Request a code or activation card",
+    "need_help_short": "Need help?",
+    "technical_support": "Technical support",
+    "contact_support_cta": "Need help? Contact support",
+    "enter_username_hint": "Enter your username",
+    "remember_me": "Remember me",
+    "forgot_password": "Forgot password?",
+    "device_activated": "Device activated",
+    "activation_info_title": "How can I get an activation code?",
+    "activation_info_body": "Request an activation code or activation card from The One company to activate your software version.",
+    "activation_info_hint": "Enter the activation code in the fields above, then tap Activate.",
+    "support_section_title": "Have a question?",
+    "support_section_body": "To request a price quotation, get a copy of the software, or learn more, contact our support team.",
+    "support_contact_cta": "Contact Support",
+    "support_faq_cta": "Frequently Asked Questions",
+    "paste_empty": "There is no code to paste.",
+    "paste_invalid_characters": "The copied code contains invalid characters. Only English letters and digits are allowed.",
+    "paste_too_long": "The copied code is longer than an activation code (16 characters). Make sure you copied the right code.",
+    "paste_incomplete": "Part of the code was pasted. Complete the remaining fields."
   },
   "home": {
+    "top_items_count": "Top {} items",
+    "items_count": "{} items",
+    "low_stock_negative_legend": "Red = negative balance",
+    "low_stock_minimum_legend": "Yellow = below minimum",
     "invoice_items_profit": "Invoice Items Profit",
     "invoice_items_profit_subtitle": "Analyze invoice item profits",
     "expenses_analysis": "Expense Analysis",
@@ -264,6 +312,20 @@
     "cashier": "Cashier",
     "branches_distribution": "Sales Distribution by Branch",
     "weekly_sales": "Sales over 7 days",
+    "weekly_sales_legend_daily": "Daily sales",
+    "weekly_sales_legend_peak": "Highest sales day",
+    "weekly_sales_legend_today": "Today",
+    "weekly_sales_no_data": "No data",
+    "weekly_sales_total": "Total sales",
+    "weekly_sales_invoices": "Sales invoices",
+    "weekly_sales_not_available": "Not available",
+    "weekday_1": "Mon",
+    "weekday_2": "Tue",
+    "weekday_3": "Wed",
+    "weekday_4": "Thu",
+    "weekday_5": "Fri",
+    "weekday_6": "Sat",
+    "weekday_7": "Sun",
     "salmiya": "Salmiya",
     "hawalli": "Hawalli",
     "farwaniya": "Farwaniya",
@@ -307,7 +369,8 @@
     "please_log_in_to_manage_favorites": "Please log in to manage favorites",
     "please_log_in_to_manage_cart": "Please log in to manage cart",
     "unit": "Unit",
-    "only_active": "Only active"
+    "only_active": "Only active",
+    "stale_products": "Offline: showing products saved at {time}. Prices and stock may have changed."
   },
   "invoices": {
     "title": "Invoice Management",
@@ -404,7 +467,8 @@
     "reset_success": "Activation reset successfully",
     "printing": "Printing",
     "receipt_designer": "Print Settings",
-    "receipt_designer_subtitle": "Customize the printed receipt"
+    "receipt_designer_subtitle": "Customize the printed receipt",
+    "deactivation_network_error": "No internet connection. The device was not deactivated, please try again."
   },
   "support": {
     "title": "Support & Contact",
@@ -501,6 +565,44 @@
     "review": "Review",
     "order_saved_successfully": "Purchase invoice saved successfully"
   },
+  "document_printing": {
+    "render_failed": "Could not prepare the document. Try again.",
+    "print_failed": "Printing failed. Try again.",
+    "share_failed": "Could not share the document.",
+    "save_failed": "Could not save the document.",
+    "pdf_saved": "Document PDF saved",
+    "share": "Share",
+    "save": "Save PDF",
+    "filters": "Selected filters",
+    "no_records": "No records for the selected filters",
+    "end_of_document": "End of document",
+    "generated_at": "Printed at",
+    "tax_number": "Tax No.",
+    "settings_title": "Reports & vouchers printing",
+    "settings_subtitle": "Automatic printing and default printer",
+    "settings_save_failed": "Could not save the printing setting",
+    "auto_print_hint": "When enabled, the document prints automatically after you view the report or save the voucher, using the last printer you printed with. Opening a report or changing filters never prints.",
+    "auto_print": "Print automatically",
+    "default_printer": "Default printer",
+    "no_default_printer": "Not set — you will be asked on the first print",
+    "forget_printer": "Forget",
+    "records_count": "Records",
+    "net": "Net",
+    "report_period": "Period",
+    "voucher_dates": "Voucher dates",
+    "grand_totals": "Grand totals",
+    "summary": "Summary",
+    "invoice_dates": "Invoice dates",
+    "data_months": "Months with data",
+    "monthly_totals": "Monthly totals",
+    "month": "Month",
+    "months_breakdown": "Monthly breakdown",
+    "document": "Document",
+    "accounts_count": "Accounts",
+    "cash_account": "Cash / bank account",
+    "receiver_signature": "Receiver signature",
+    "accountant_signature": "Accountant signature"
+  },
   "printing": {
     "timeout": "The printer did not respond in time. Check that it is on and in range.",
     "title": "Print Receipt",
@@ -508,6 +610,8 @@
     "select_printer": "Select a printer",
     "no_printers": "No paired printers. Pair one in Bluetooth settings first.",
     "no_bluetooth": "Bluetooth is unavailable",
+    "bluetooth_off": "Bluetooth is turned off. Turn it on to use the printer.",
+    "built_in_unavailable": "No built-in printer was found on this device.",
     "permission_denied": "Bluetooth permission denied",
     "print": "Print",
     "pdf_print": "PDF & Print",
@@ -530,7 +634,8 @@
     "pdf_saved": "Invoice PDF saved",
     "save_cancelled": "Save cancelled",
     "save_failed": "Could not save the PDF",
-    "share_failed": "Could not open sharing"
+    "share_failed": "Could not open sharing",
+    "partial_print": "The receipt may be only partially printed. Check the printed paper before printing again."
   },
   "receipt_designer": {
     "saving": "Saving…",
@@ -564,6 +669,7 @@
     "logo_height": "Logo height",
     "spacing": "Spacing",
     "upload_logo": "Upload Logo",
+    "logo_failed": "The logo could not be saved. Please try again.",
     "simplified_tax_invoice": "Simplified Tax Invoice",
     "sales_invoice": "Sales Invoice",
     "sales_return": "Sales Return",
@@ -646,7 +752,10 @@
     "spacing_normal": "Normal",
     "spacing_relaxed": "Relaxed",
     "saved_for_printing": "Saved — this design is now used for printing",
-    "paper_a4": "A4"
+    "paper_a4": "A4",
+    "temporary_storage": "The saved designs file could not be opened. Changes made in this session will not be kept after the app restarts.",
+    "use_default_logo": "Use the default logo",
+    "default_logo_hint": "The default logo is shown. Upload your logo to replace it."
   },
   "invoice_details": {
     "title": "Invoice Details",
@@ -725,6 +834,7 @@
     "select_items": "Please select items",
     "select_branch_and_pattern": "Please select branch and pattern",
     "enter_payment_method_and_amount": "Please enter payment method and amount",
+    "invalid_payment_amount": "Invalid payment amount. Enter a number greater than zero, or leave it empty to pay the full remaining amount",
     "item_removed_successfully": "Item removed successfully",
     "order_saved_successfully": "Order saved successfully",
     "order_not_saved": "Order not saved. Please try again",
@@ -799,7 +909,9 @@
     "invoice_no": "Invoice No",
     "account": "Account",
     "total": "Total",
-    "remaining": "Remaining"
+    "remaining": "Remaining",
+    "select_customer": "Select the customer before saving",
+    "select_payment_method": "Select the collection method before saving"
   },
   "time_period": "Date Range",
   "revenue_analysis": "Revenue Analysis",
@@ -882,7 +994,7 @@
   "search": "Search",
   "no_data_available": "No data available",
   "select_parent_account": "Select Parent Account",
-  "cancel": "إلغاء",
+  "cancel": "Cancel",
   "months": "Months",
   "expense_analysis_monthly": "Monthly Expense Analysis",
   "accounts_selected": "accounts selected",
@@ -1013,6 +1125,7 @@
   "no_vouchers_found": "No vouchers found",
   "back_to_filters": "Back to Filters",
   "daily_operations": "Daily Operations",
+  "statement_accounts_count": "Statement covers {} accounts — choose one to view",
   "client_statement": "Client Statement",
   "select_client_and_period": "Select Client and Period",
   "choose_client": "Choose Client",
@@ -1524,7 +1637,106 @@
       "get_store_setup": {
         "running": "Checking store setup…",
         "done": "Setup checked"
+      },
+      "open_screen": {
+        "running": "Opening screen…",
+        "done": "Screen opened"
+      },
+      "print_report": {
+        "running": "Preparing report for printing…",
+        "done": "Report ready to print"
+      },
+      "logout": {
+        "running": "Signing out…",
+        "done": "Signed out"
+      },
+      "deactivate_device": {
+        "running": "Deactivating device…",
+        "done": "Device deactivated"
+      },
+      "get_company_info": {
+        "running": "Checking TheOne System website info…",
+        "done": "Website info checked"
       }
-    }
-  }
+    },
+    "confirm": {
+      "logout_title": "Log out?",
+      "logout_message": "The assistant wants to sign you out. You will need your username and password to sign in again. Unsaved work on open screens will be lost.",
+      "logout_action": "Log out",
+      "deactivate_title": "Deactivate this device?",
+      "deactivate_message": "The assistant wants to cancel this device's activation on the server. Activation data and your session on this device will be cleared, and the app cannot be used until a new activation code is entered.",
+      "deactivate_action": "Deactivate"
+    },
+    "action": {
+      "navigated": "Screen opened",
+      "print_ready": "Print sheet opened",
+      "print_title": "Print report",
+      "logged_out": "Signing out…",
+      "deactivated": "Device deactivated"
+    },
+    "awaiting_confirmation": "Waiting for your confirmation",
+    "action_cancelled": "Cancelled — nothing was done",
+    "card_company_info": "TheOne System",
+    "source_website": "Source: theonesystemco.com",
+    "suggestion_print_sales": "Print today's sales report",
+    "suggestion_open_report": "Open the sales report",
+    "suggestion_company": "How do I contact TheOne System support?",
+    "error_ungrounded": "I couldn't retrieve this data from the system, so I won't show unverified figures. Please try again.",
+    "unverified_numbers": "Some figures in this text are not in the system data — rely on the cards above."
+  },
+  "network_errors": {
+    "cancelled": "The request was cancelled",
+    "connect_timeout": "The connection timed out",
+    "receive_timeout": "Timed out waiting for the server's response",
+    "send_timeout": "Timed out sending the request",
+    "connection_failed": "Could not connect",
+    "unauthorized": "You are not authorized",
+    "forbidden": "You do not have permission to perform this action",
+    "unavailable": "The service is currently unavailable",
+    "file_too_large": "The file is too large",
+    "not_found": "The requested item was not found",
+    "opened_elsewhere": "The app was opened on another device",
+    "code_verification": "Code verification failed",
+    "unexpected": "An unexpected error occurred. Please try again.",
+    "server_error": "Server error (code {status})"
+  },
+  "permission": {
+    "required_title": "Permission required",
+    "open_settings": "Open settings",
+    "not_now": "Not now",
+    "camera_settings": "Camera access was permanently denied. Open the app settings and allow the camera to scan barcodes.",
+    "bluetooth_settings": "Nearby devices (Bluetooth) access was permanently denied. Open the app settings and allow it to print on a Bluetooth printer."
+  },
+  "basket": {
+    "refresh": "Refresh basket",
+    "quantity_prompt_decrease": "Quantity is high. Enter the desired total quantity",
+    "quantity_prompt_increase": "Quantity is getting high. Enter the desired total quantity:"
+  },
+  "splash": {
+    "checking_updates": "Checking for updates",
+    "downloading_update": "Downloading update"
+  },
+  "cannot_select_account_and_client": "You cannot select both an account and a client. Clear the account?",
+  "voucher_saved_success": "Voucher saved successfully",
+  "filters": {
+    "select_placeholder": "Select…",
+    "add_chip": "Add"
+  },
+  "price_type": {
+    "price": "Price",
+    "cost": "Cost",
+    "wholesale": "Wholesale",
+    "half_wholesale": "Half wholesale",
+    "export": "Export",
+    "delegate": "Sales rep",
+    "retail": "Retail",
+    "consumer": "Consumer",
+    "last_purchase": "Last purchase",
+    "numbered": "Price {}"
+  },
+  "date_picker": {
+    "today": "Today"
+  },
+  "write_result_unknown": "The server did not confirm this operation. It may already have been saved — check the list before trying again.",
+  "write_result_unknown_title": "Result not confirmed"
 }

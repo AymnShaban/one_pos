@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:firebase_app_check/firebase_app_check.dart';
@@ -19,8 +18,7 @@ enum FirebaseBootstrapStatus {
 class FirebaseBootstrap {
   const FirebaseBootstrap._();
 
-  static FirebaseBootstrapStatus _status =
-      FirebaseBootstrapStatus.notStarted;
+  static FirebaseBootstrapStatus _status = FirebaseBootstrapStatus.notStarted;
 
   static FirebaseBootstrapStatus get status => _status;
 
@@ -29,7 +27,7 @@ class FirebaseBootstrap {
 
   static bool get isFirebaseReady =>
       _status == FirebaseBootstrapStatus.ready ||
-          _status == FirebaseBootstrapStatus.readyWithoutAppCheck;
+      _status == FirebaseBootstrapStatus.readyWithoutAppCheck;
 
   static bool platformHasFirebase({
     bool isWeb = kIsWeb,
@@ -78,14 +76,12 @@ class FirebaseBootstrap {
 
       _log(
         'App Check activated successfully '
-            '(${useDebugProvider ? 'debug' : 'production'} provider'
-            '${useDebugProvider && _debugToken.isNotEmpty ? ', token from --dart-define' : ''})',
+        '(${useDebugProvider ? 'debug' : 'production'} provider'
+        '${useDebugProvider && _debugToken.isNotEmpty ? ', token from --dart-define' : ''})',
       );
 
       _status = FirebaseBootstrapStatus.ready;
 
-      // Not awaited: startup must not block on attestation. The result is
-      // kept in [appCheckTokenCheck] / [appCheckTokenOk] for diagnostics.
       unawaited(appCheckTokenCheck = verifyAppCheckToken());
 
       return _status;
@@ -94,12 +90,9 @@ class FirebaseBootstrap {
 
       _log('App Check activation FAILED: $appCheckError', stackTrace);
 
-      return _status =
-          FirebaseBootstrapStatus.readyWithoutAppCheck;
+      return _status = FirebaseBootstrapStatus.readyWithoutAppCheck;
     }
   }
-
-  // App Check providers
 
   static const String _debugToken = String.fromEnvironment(
     'APP_CHECK_DEBUG_TOKEN',
@@ -108,41 +101,27 @@ class FirebaseBootstrap {
   static bool get useDebugProvider => !kReleaseMode;
 
   @visibleForTesting
-  static AndroidAppCheckProvider androidProvider({
-    bool? debug,
-  }) =>
+  static AndroidAppCheckProvider androidProvider({bool? debug}) =>
       (debug ?? useDebugProvider)
-          ? AndroidDebugProvider(
-        debugToken: _debugToken.isEmpty ? null : _debugToken,
-      )
-          : const AndroidPlayIntegrityProvider();
+      ? AndroidDebugProvider(
+          debugToken: _debugToken.isEmpty ? null : _debugToken,
+        )
+      : const AndroidPlayIntegrityProvider();
 
   @visibleForTesting
-  static AppleAppCheckProvider appleProvider({
-    bool? debug,
-  }) =>
+  static AppleAppCheckProvider appleProvider({bool? debug}) =>
       (debug ?? useDebugProvider)
-          ? AppleDebugProvider(
-        debugToken: _debugToken.isEmpty ? null : _debugToken,
-      )
-          : const AppleAppAttestWithDeviceCheckFallbackProvider();
-
-  // Diagnostics
+      ? AppleDebugProvider(debugToken: _debugToken.isEmpty ? null : _debugToken)
+      : const AppleAppAttestWithDeviceCheckFallbackProvider();
 
   static String? appCheckError;
 
   static bool appCheckTokenOk = false;
 
-  /// Category of the last token failure (null when OK / not checked).
   static AppCheckFailureCategory? appCheckFailureCategory;
 
-  /// The startup token check started by [init] (null before activation).
   static Future<bool>? appCheckTokenCheck;
 
-  /// Requests one App Check token to verify the whole chain (attestation
-  /// provider → Firebase App Check exchange). The token itself is never
-  /// logged or stored; only success/failure, the FirebaseException
-  /// plugin/code and a redacted description.
   static Future<bool> verifyAppCheckToken() async {
     _log('App Check token check started');
 
@@ -151,8 +130,9 @@ class FirebaseBootstrap {
 
       appCheckTokenOk = token != null && token.isNotEmpty;
       appCheckError = appCheckTokenOk ? null : 'No token returned';
-      appCheckFailureCategory =
-          appCheckTokenOk ? null : AppCheckFailureCategory.noToken;
+      appCheckFailureCategory = appCheckTokenOk
+          ? null
+          : AppCheckFailureCategory.noToken;
 
       _log(
         appCheckTokenOk
@@ -174,20 +154,16 @@ class FirebaseBootstrap {
     return appCheckTokenOk;
   }
 
-  /// Splits an App Check token failure by where it happened. Pure; used for
-  /// logs and by the assistant's error classification.
   static AppCheckFailureCategory categorizeAppCheckFailure(Object e) {
     final text = (e is FirebaseException ? '${e.code} ${e.message}' : '$e')
         .toLowerCase();
     if (text.contains('too many attempts')) {
       return AppCheckFailureCategory.throttled;
     }
-    // The device / Play could not produce a verdict at all.
     if (text.contains('integrity api error') ||
         text.contains('integrityserviceexception')) {
       return AppCheckFailureCategory.attestationProvider;
     }
-    // A verdict was produced, Firebase App Check refused to exchange it.
     if (text.contains('app attestation failed') ||
         RegExp(r'code: ?4\d\d').hasMatch(text)) {
       return AppCheckFailureCategory.exchangeRejected;
@@ -196,8 +172,6 @@ class FirebaseBootstrap {
     return AppCheckFailureCategory.unknown;
   }
 
-  /// Transport-level failure (no connectivity / DNS / timeout), as opposed to
-  /// an attestation verdict.
   static bool isNetworkErrorText(String text) {
     final t = text.toLowerCase();
     return t.contains('unknownhostexception') ||
@@ -218,26 +192,15 @@ class FirebaseBootstrap {
       SafeLog.info('firebase_bootstrap', message, stackTrace: stackTrace);
 }
 
-/// Where an App Check token request failed.
 enum AppCheckFailureCategory {
-  /// Play Integrity / App Attest could not produce a verdict (Play services
-  /// missing/outdated, binding failed, Integrity API error codes…).
   attestationProvider,
 
-  /// A verdict was sent but the Firebase App Check exchange rejected it
-  /// (HTTP 403 "App attestation failed"): device/app integrity requirements
-  /// not met, app not recognized by Play, signing SHA-256 not registered,
-  /// Play Console not linked to the Cloud project, or (debug) an
-  /// unregistered debug token.
   exchangeRejected,
 
-  /// The SDK is backing off after recent failures.
   throttled,
 
-  /// No connectivity to the attestation or exchange endpoint.
   network,
 
-  /// getToken returned null/empty.
   noToken,
 
   unknown,

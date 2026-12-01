@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 
-import '../constant/app_colors.dart';
+import '../constants/app_colors.dart';
 import 'app_text_theme.dart';
+import 'app_typography.dart';
 
 mixin AppThemeData on ThemeData {
-  /// Max width of dialogs so they don't stretch edge-to-edge on tablets.
   static const double dialogMaxWidth = 460;
 
   static ThemeData light(BuildContext context) => ThemeData(
     brightness: Brightness.light,
     primaryColor: AppColors.mainAppColor,
     primaryColorLight: AppColors.mainAppColor,
-    // Built-in widgets (date picker, switches, progress, focus) use the
-    // brand color instead of Material's default purple seed.
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.mainAppColor,
       primary: AppColors.mainAppColor,
@@ -25,12 +23,9 @@ mixin AppThemeData on ThemeData {
     ),
     scaffoldBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
-      iconTheme: IconThemeData(color: AppColors.mainAppColor),
+      iconTheme: const IconThemeData(color: AppColors.mainAppColor),
       backgroundColor: Colors.white,
-      // Was headlineLarge (35sp) for any AppBar title without its own style.
-      titleTextStyle: AppTextTheme.titleSmallBold.copyWith(
-        color: AppColors.textDark,
-      ),
+      titleTextStyle: AppTypography.appBarTitle,
       surfaceTintColor: Colors.white,
       elevation: 0,
     ),
@@ -39,19 +34,42 @@ mixin AppThemeData on ThemeData {
       selectionColor: Colors.teal,
       selectionHandleColor: Colors.teal,
     ),
-    fontFamily: 'Alexandria',
-    // Modest Material slots (default Text, ListTile, inputs, dialogs).
-    // Previously these mapped to the large named styles (bodyMedium 25sp,
-    // bodyLarge 30sp, headlineLarge 35sp), oversizing every unstyled Text.
+    fontFamily: AppTypography.fontFamily,
     textTheme: AppTextTheme.materialTextTheme,
 
     inputDecorationTheme: InputDecorationTheme(
-      // Was 20sp; field error text is now caption-sized (same color).
-      errorStyle: AppTextTheme.caption.copyWith(color: AppColors.mainAppColor),
+      labelStyle: AppTypography.inputLabel,
+      floatingLabelStyle: AppTypography.inputLabel.copyWith(
+        color: AppColors.mainAppColor,
+      ),
+      hintStyle: AppTypography.inputHint,
+      helperStyle: AppTypography.helper,
+      errorStyle: AppTypography.error.copyWith(color: AppColors.mainAppColor),
     ),
-    iconTheme: IconThemeData(color: AppColors.mainAppColor),
+    listTileTheme: ListTileThemeData(
+      titleTextStyle: AppTypography.cardTitle,
+      subtitleTextStyle: AppTypography.helper,
+    ),
+    tabBarTheme: TabBarThemeData(
+      labelStyle: AppTypography.button,
+      unselectedLabelStyle: AppTypography.button.copyWith(
+        fontWeight: AppFontWeights.medium,
+      ),
+    ),
+    popupMenuTheme: PopupMenuThemeData(textStyle: AppTypography.inputValue),
+    dropdownMenuTheme: DropdownMenuThemeData(
+      textStyle: AppTypography.inputValue,
+    ),
+    chipTheme: ChipThemeData(labelStyle: AppTypography.label),
+    tooltipTheme: TooltipThemeData(
+      textStyle: AppTypography.caption.copyWith(color: AppColors.whiteColor),
+    ),
+    dataTableTheme: DataTableThemeData(
+      headingTextStyle: AppTypography.tableHeader,
+      dataTextStyle: AppTypography.tableCell,
+    ),
+    iconTheme: const IconThemeData(color: AppColors.mainAppColor),
 
-    // ── Dialogs ────────────────────────────────────────────────────────
     dialogTheme: DialogThemeData(
       backgroundColor: AppColors.whiteColor,
       surfaceTintColor: Colors.transparent,
@@ -64,20 +82,14 @@ mixin AppThemeData on ThemeData {
       constraints: const BoxConstraints(maxWidth: dialogMaxWidth),
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       iconColor: AppColors.mainAppColor,
-      titleTextStyle: AppTextTheme.body1Bold.copyWith(
-        color: AppColors.textDark,
-      ),
-      contentTextStyle: AppTextTheme.body2.copyWith(
-        color: AppColors.textMuted,
-        height: 1.5,
-      ),
+      titleTextStyle: AppTypography.dialogTitle,
+      contentTextStyle: AppTypography.dialogContent,
     ),
 
-    // ── SnackBars (raw SnackBars inherit this; AppSnackBar adds types) ─
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.textDark,
-      contentTextStyle: AppTextTheme.body2.copyWith(
+      contentTextStyle: AppTypography.body.copyWith(
         color: AppColors.whiteColor,
       ),
       actionTextColor: AppColors.backgroundColor2,
@@ -87,7 +99,6 @@ mixin AppThemeData on ThemeData {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
 
-    // ── Bottom sheets ─────────────────────────────────────────────────
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.whiteColor,
       surfaceTintColor: Colors.transparent,
@@ -97,11 +108,10 @@ mixin AppThemeData on ThemeData {
       ),
     ),
 
-    // ── Buttons (dialog actions and anything not styling itself) ──────
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: AppColors.mainAppColor,
-        textStyle: AppTextTheme.body2Bold,
+        textStyle: AppTypography.button,
         minimumSize: const Size(64, 44),
       ),
     ),
@@ -109,7 +119,7 @@ mixin AppThemeData on ThemeData {
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.mainAppColor,
         foregroundColor: AppColors.whiteColor,
-        textStyle: AppTextTheme.body2Bold,
+        textStyle: AppTypography.button,
         minimumSize: const Size(64, 46),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
@@ -118,7 +128,7 @@ mixin AppThemeData on ThemeData {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.mainAppColor,
         side: const BorderSide(color: AppColors.mainAppColor),
-        textStyle: AppTextTheme.body2Bold,
+        textStyle: AppTypography.button,
         minimumSize: const Size(64, 46),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),

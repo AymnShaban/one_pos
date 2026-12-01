@@ -1,0 +1,27 @@
+import 'price_type_model.dart';
+
+const priceTypes = [
+  PriceTypeModel(id: 0, name: 'price_type.price'),
+  PriceTypeModel(id: 1, name: 'price_type.cost'),
+  PriceTypeModel(id: 2, name: 'price_type.wholesale'),
+  PriceTypeModel(id: 3, name: 'price_type.half_wholesale'),
+  PriceTypeModel(id: 4, name: 'price_type.export'),
+  PriceTypeModel(id: 5, name: 'price_type.delegate'),
+  PriceTypeModel(id: 6, name: 'price_type.retail'),
+  PriceTypeModel(id: 7, name: 'price_type.consumer'),
+  PriceTypeModel(id: 8, name: 'price_type.last_purchase'),
+  PriceTypeModel(id: 9, name: 'price_type.numbered', number: 7),
+  PriceTypeModel(id: 10, name: 'price_type.numbered', number: 8),
+  PriceTypeModel(id: 11, name: 'price_type.numbered', number: 9),
+  PriceTypeModel(id: 12, name: 'price_type.numbered', number: 10),
+  PriceTypeModel(id: 13, name: 'price_type.numbered', number: 11),
+  PriceTypeModel(id: 14, name: 'price_type.numbered', number: 12),
+  PriceTypeModel(id: 15, name: 'price_type.numbered', number: 13),
+  PriceTypeModel(id: 16, name: 'price_type.numbered', number: 14),
+  PriceTypeModel(id: 17, name: 'price_type.numbered', number: 15),
+  PriceTypeModel(id: 18, name: 'price_type.numbered', number: 16),
+  PriceTypeModel(id: 19, name: 'price_type.numbered', number: 17),
+  PriceTypeModel(id: 20, name: 'price_type.numbered', number: 18),
+  PriceTypeModel(id: 21, name: 'price_type.numbered', number: 19),
+  PriceTypeModel(id: 22, name: 'price_type.numbered', number: 20),
+];

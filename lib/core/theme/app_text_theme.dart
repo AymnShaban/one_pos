@@ -1,129 +1,96 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../constant/app_colors.dart';
+import '../constants/app_colors.dart';
+import 'app_typography.dart';
 
 abstract interface class AppTextTheme {
   static final TextStyle _baseStyle = TextStyle(
-    fontFamily: 'Cairo',
-    //fontFamily: 'Hacen',
-    // letterSpacing: 0.5,
-    height: 1.5,
+    fontFamily: AppTypography.fontFamily,
+    height: AppLineHeights.body,
     color: AppColors.black,
   );
 
-  static TextStyle get heading1 =>
-      _baseStyle.copyWith(fontSize: 24.sp, fontWeight: FontWeight.bold);
+  static TextStyle _s(
+    double size, [
+    FontWeight weight = AppFontWeights.regular,
+    double height = AppLineHeights.body,
+  ]) => _baseStyle.copyWith(
+    fontSize: size.sp,
+    fontWeight: weight,
+    height: height,
+  );
 
-  static TextStyle get heading2 =>
-      _baseStyle.copyWith(fontSize: 18.sp, fontWeight: FontWeight.bold);
+  static const FontWeight _b = AppFontWeights.bold;
+  static const double _h = AppLineHeights.heading;
+  static const double _l = AppLineHeights.label;
 
-  static TextStyle get body1 => _baseStyle.copyWith(fontSize: 16.sp);
-  static TextStyle get body1Bold =>
-      _baseStyle.copyWith(fontSize: 16.sp, fontWeight: FontWeight.w900);
+  static TextStyle get heading1 => _s(AppFontSizes.stat, _b, _h);
+  static TextStyle get heading2 => _s(AppFontSizes.title, _b, _h);
 
-  static TextStyle get body2 => _baseStyle.copyWith(fontSize: 14.sp);
-  static TextStyle get body2Bold =>
-      _baseStyle.copyWith(fontSize: 14.sp, fontWeight: FontWeight.bold);
+  static TextStyle get body1 => _s(AppFontSizes.subtitle);
+  static TextStyle get body1Bold => _s(AppFontSizes.subtitle, _b, _h);
 
-  static TextStyle get caption => _baseStyle.copyWith(fontSize: 12.sp);
-  static TextStyle get captionBold =>
-      _baseStyle.copyWith(fontSize: 12.sp, fontWeight: FontWeight.bold);
+  static TextStyle get body2 => _s(AppFontSizes.body);
+  static TextStyle get body2Bold => _s(AppFontSizes.body, _b);
 
-  static TextStyle get bodyLarge => _baseStyle.copyWith(fontSize: 30.sp);
+  static TextStyle get caption =>
+      _s(AppFontSizes.caption, AppFontWeights.regular, _l);
+  static TextStyle get captionBold => _s(AppFontSizes.caption, _b, _l);
 
-  static TextStyle get bodyMedium => _baseStyle.copyWith(fontSize: 25.sp);
+  static TextStyle get bodyLarge => _s(30, AppFontWeights.regular, _h);
+  static TextStyle get bodyMedium =>
+      _s(AppFontSizes.stat, AppFontWeights.regular, _h);
+  static TextStyle get bodySmall => _s(AppFontSizes.body);
 
-  static TextStyle get bodySmall => _baseStyle.copyWith(fontSize: 14.sp);
+  static TextStyle get labelLarge =>
+      _s(AppFontSizes.body, AppFontWeights.medium, _l);
+  static TextStyle get labelMedium =>
+      _s(AppFontSizes.caption, AppFontWeights.medium, _l);
+  static TextStyle get labelSmall6 => _s(6, AppFontWeights.regular, _l);
+  static TextStyle get labelSmall8 => _s(8, AppFontWeights.regular, _l);
+  static TextStyle get labelSmall9 => _s(9, AppFontWeights.regular, _l);
+  static TextStyle get labelSmall9Bold => _s(9, _b, _l);
+  static TextStyle get labelMedium11 =>
+      _s(AppFontSizes.small, AppFontWeights.regular, _l);
+  static TextStyle get labelMedium11Bold => _s(AppFontSizes.small, _b, _l);
+  static TextStyle get labelSmall =>
+      _s(AppFontSizes.micro, AppFontWeights.regular, _l);
 
-  static TextStyle get labelLarge => _baseStyle.copyWith(fontSize: 14.sp);
+  static TextStyle get titleLarge => _s(22, AppFontWeights.regular, _h);
+  static TextStyle get titleLargeBold => _s(22, _b, _h);
+  static TextStyle get titleMedium =>
+      _s(AppFontSizes.headline, AppFontWeights.regular, _h);
+  static TextStyle get titleSmall =>
+      _s(AppFontSizes.title, AppFontWeights.regular, _h);
+  static TextStyle get titleSmallBold => _s(AppFontSizes.title, _b, _h);
 
-  static TextStyle get labelMedium => _baseStyle.copyWith(fontSize: 12.sp);
-  static TextStyle get labelSmall6 => _baseStyle.copyWith(fontSize: 6.sp);
-  static TextStyle get labelSmall8 => _baseStyle.copyWith(fontSize: 8.sp);
-  static TextStyle get labelSmall9 => _baseStyle.copyWith(fontSize: 9.sp);
-  static TextStyle get labelSmall9Bold =>
-      _baseStyle.copyWith(fontSize: 9.sp, fontWeight: FontWeight.bold);
-  static TextStyle get labelMedium11 => _baseStyle.copyWith(fontSize: 11.sp);
-  static TextStyle get labelMedium11Bold =>
-      _baseStyle.copyWith(fontSize: 11.sp, fontWeight: FontWeight.bold);
-  static TextStyle get labelSmall => _baseStyle.copyWith(fontSize: 10.sp);
-  static TextStyle get titleLarge => _baseStyle.copyWith(fontSize: 22.sp);
-  static TextStyle get titleLargeBold =>
-      _baseStyle.copyWith(fontSize: 22.sp, fontWeight: FontWeight.bold);
+  static TextStyle get displayLarge => _s(34, AppFontWeights.regular, _h);
+  static TextStyle get displayMedium =>
+      _s(AppFontSizes.display, AppFontWeights.regular, _h);
+  static TextStyle get displaySmall => _s(22, AppFontWeights.regular, _h);
 
-  static TextStyle get titleMedium => _baseStyle.copyWith(fontSize: 20.sp);
+  static TextStyle get headlineLarge => _s(34, _b, _h);
+  static TextStyle get headlineMedium =>
+      _s(AppFontSizes.display, AppFontWeights.regular, _h);
+  static TextStyle get headlineSmall =>
+      _s(AppFontSizes.stat, AppFontWeights.regular, _h);
 
-  static TextStyle get titleSmall => _baseStyle.copyWith(fontSize: 18.sp);
-  static TextStyle get titleSmallBold =>
-      _baseStyle.copyWith(fontSize: 18.sp, fontWeight: FontWeight.bold);
-
-  static TextStyle get displayLarge => _baseStyle.copyWith(fontSize: 34.sp);
-
-  static TextStyle get displayMedium => _baseStyle.copyWith(fontSize: 28.sp);
-
-  static TextStyle get displaySmall => _baseStyle.copyWith(fontSize: 22.sp);
-
-  static TextStyle get headlineLarge =>
-      _baseStyle.copyWith(fontSize: 35.sp, fontWeight: FontWeight.bold);
-
-  static TextStyle get headlineMedium => _baseStyle.copyWith(fontSize: 28.sp);
-
-  static TextStyle get headlineSmall => _baseStyle.copyWith(fontSize: 24.sp);
-
-  /// Material text slots for `ThemeData.textTheme`: what built-in widgets and
-  /// any `Text` without an explicit style use (DefaultTextStyle = bodyMedium,
-  /// ListTile title = bodyLarge, inputs = bodyLarge, ...). Modest phone sizes
-  /// (body 14, titles 16–18, small 12, headings 20–22); the device scale
-  /// (`AppFontScale`, via `.sp`) enlarges them on tablets.
-  ///
-  /// The named styles above (bodyMedium = 25sp, headlineLarge = 35sp, ...) are
-  /// left unchanged for the widgets that reference them directly.
   static TextTheme get materialTextTheme => TextTheme(
-    displayLarge: _baseStyle.copyWith(
-      fontSize: 28.sp,
-      fontWeight: FontWeight.bold,
-    ),
-    displayMedium: _baseStyle.copyWith(
-      fontSize: 24.sp,
-      fontWeight: FontWeight.bold,
-    ),
-    displaySmall: _baseStyle.copyWith(
-      fontSize: 22.sp,
-      fontWeight: FontWeight.bold,
-    ),
-    headlineLarge: _baseStyle.copyWith(
-      fontSize: 22.sp,
-      fontWeight: FontWeight.bold,
-    ),
-    headlineMedium: _baseStyle.copyWith(
-      fontSize: 20.sp,
-      fontWeight: FontWeight.bold,
-    ),
-    headlineSmall: _baseStyle.copyWith(
-      fontSize: 18.sp,
-      fontWeight: FontWeight.bold,
-    ),
-    titleLarge: _baseStyle.copyWith(
-      fontSize: 18.sp,
-      fontWeight: FontWeight.bold,
-    ),
-    titleMedium: _baseStyle.copyWith(
-      fontSize: 16.sp,
-      fontWeight: FontWeight.w600,
-    ),
-    titleSmall: _baseStyle.copyWith(
-      fontSize: 14.sp,
-      fontWeight: FontWeight.w600,
-    ),
-    bodyLarge: _baseStyle.copyWith(fontSize: 16.sp),
-    bodyMedium: _baseStyle.copyWith(fontSize: 14.sp),
-    bodySmall: _baseStyle.copyWith(fontSize: 12.sp),
-    labelLarge: _baseStyle.copyWith(
-      fontSize: 14.sp,
-      fontWeight: FontWeight.w600,
-    ),
-    labelMedium: _baseStyle.copyWith(fontSize: 12.sp),
-    labelSmall: _baseStyle.copyWith(fontSize: 11.sp),
+    displayLarge: _s(AppFontSizes.display, _b, _h),
+    displayMedium: _s(AppFontSizes.stat, _b, _h),
+    displaySmall: _s(22, _b, _h),
+    headlineLarge: _s(22, _b, _h),
+    headlineMedium: _s(AppFontSizes.headline, _b, _h),
+    headlineSmall: _s(AppFontSizes.title, _b, _h),
+    titleLarge: _s(AppFontSizes.title, _b, _h),
+    titleMedium: _s(AppFontSizes.subtitle, AppFontWeights.semiBold, _h),
+    titleSmall: _s(AppFontSizes.body, AppFontWeights.semiBold),
+    bodyLarge: _s(AppFontSizes.subtitle),
+    bodyMedium: _s(AppFontSizes.body),
+    bodySmall: _s(AppFontSizes.caption, AppFontWeights.regular, _l),
+    labelLarge: _s(AppFontSizes.body, AppFontWeights.semiBold, _l),
+    labelMedium: _s(AppFontSizes.caption, AppFontWeights.medium, _l),
+    labelSmall: _s(AppFontSizes.small, AppFontWeights.medium, _l),
   );
 }

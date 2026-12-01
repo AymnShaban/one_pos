@@ -1,6 +1,4 @@
-
-import '../helper/helper.dart';
-
+import '../utils/helper.dart';
 
 class KpiItem {
   final String label;
@@ -33,17 +31,28 @@ class KpiGrid extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(k.label, style: TextStyle(fontSize: 11.sp, color: AppColors.textMuted)),
+              Text(
+                k.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11.sp, color: AppColors.textMuted),
+              ),
               SizedBox(height: 4.h),
-              Directionality(
-                textDirection: TextDirection.ltr,
-                child: Text(
-                  k.value,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 16.sp,
-                    color: k.valueColor ?? AppColors.textDark,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(
+                      k.value,
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16.sp,
+                        color: k.valueColor ?? AppColors.textDark,
+                      ),
+                    ),
                   ),
                 ),
               ),

@@ -1,15 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../constant/app_colors.dart';
+import '../../constants/app_colors.dart';
 import '../../theme/app_text_theme.dart';
 
-/// Reusable dialogs. Shape, background, max width (tablets) and text colors
-/// come from the app's `DialogThemeData`; these helpers only add structure
-/// (optional icon, actions, destructive styling) and keep content scrollable
-/// for small screens / an open keyboard.
 abstract final class AppDialog {
-  /// Confirmation dialog. Resolves `true` only when the user confirms.
   static Future<bool> confirm(
     BuildContext context, {
     required String title,
@@ -64,7 +59,6 @@ abstract final class AppDialog {
     return result ?? false;
   }
 
-  /// Informational / alert dialog with a single dismiss button.
   static Future<void> info(
     BuildContext context, {
     String? title,
@@ -97,7 +91,6 @@ abstract final class AppDialog {
     );
   }
 
-  /// Non-dismissible loading dialog. Close it with `Navigator.pop(context)`.
   static Future<void> loading(
     BuildContext context, {
     String? message,

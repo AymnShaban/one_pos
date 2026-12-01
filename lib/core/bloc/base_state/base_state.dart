@@ -18,6 +18,8 @@ extension BaseStateX<T> on BaseState<T> {
   bool get isEmpty => isSuccess && items.isEmpty;
 
   bool get hasData => data != null;
+
+  bool get hasLoadMoreError => isSuccess && failure != null && items.isNotEmpty;
 }
 
 class BaseState<T> extends Equatable {
@@ -50,7 +52,6 @@ class BaseState<T> extends Equatable {
     List<T>? items,
     Failure? failure,
     Map<String, dynamic>? metadata,
-    // API-017: `x ?? this.x` can't reset nullable fields; these flags can.
     bool clearError = false,
     bool clearData = false,
   }) {
