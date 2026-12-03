@@ -192,7 +192,7 @@ class DateRangeSection extends StatelessWidget {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    DateFormat('dd/MM/yyyy').format(date),
+                    AppDateFormat.localizedDmy(date),
                     style: TextStyle(
                       fontSize: 14.sp,
                       color: AppColors.textDark,

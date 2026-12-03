@@ -26,9 +26,7 @@ class VoucherFieldStyles {
     );
   }
 
-  static String formatDate(DateTime date) {
-    return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-  }
+  static String formatDate(DateTime date) => AppDateFormat.ymdDash(date);
 }
 
 class VoucherFieldLabel extends StatelessWidget {

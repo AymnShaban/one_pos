@@ -164,7 +164,7 @@ extension _CheckoutButtonExt on _BasketPosSummaryState {
 
     final request = CreateInvoiceRequest(
       invoicePatternId: setupState.selectedPattern!.patternId,
-      invoiceDate: DateFormat('yyyy-MM-dd', 'en_US').format(DateTime.now()),
+      invoiceDate: AppDateFormat.ymdDash(DateTime.now()),
       companyBranchId: selectedBranch!.branchId,
       remainder: remaining,
       currencyId: setupState.selectedCurrency!.currencyId,

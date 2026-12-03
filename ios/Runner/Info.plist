@@ -66,8 +66,6 @@
         <key>NSBluetoothPeripheralUsageDescription</key>
         <string>نحتاج إلى استخدام Bluetooth للاتصال بالطابعات الحرارية.</string>
 
-        <key>NFCReaderUsageDescription</key>
-        <string>نحتاج إلى NFC لقراءة بطاقة تفعيل التطبيق.</string>
 		<key>UIMainStoryboardFile</key>
 		<string>Main</string>
 		<key>UISupportedInterfaceOrientations</key>

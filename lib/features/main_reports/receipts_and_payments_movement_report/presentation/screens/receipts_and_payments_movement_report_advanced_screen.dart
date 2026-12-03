@@ -51,7 +51,7 @@ class _ReceiptsAndPaymentsMovementReportAdvancedFiltersScreenState
       appBar: ReportAppBar(
         title: "advanced_filter".tr(),
         subtitle: "display_options_order".tr(),
-        icon: Icons.compare_arrows,
+
         onBack: _close,
       ),
       body: SingleChildScrollView(

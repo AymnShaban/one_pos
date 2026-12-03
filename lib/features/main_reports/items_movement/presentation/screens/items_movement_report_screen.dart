@@ -166,7 +166,6 @@ class _ItemMovementFiltersScreenState extends State<ItemMovementFiltersScreen> {
         appBar: ReportAppBar(
           title: 'item_movement_report'.tr(),
           subtitle: 'select_filters_for_item_movement_report'.tr(),
-          icon: Icons.inventory_2,
         ),
         body: ReportLoadingBody<ItemMovementBloc, _ReportState>(
           isLoading: _isLoading,

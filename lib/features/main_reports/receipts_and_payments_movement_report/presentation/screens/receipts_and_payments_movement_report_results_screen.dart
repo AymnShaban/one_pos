@@ -73,7 +73,7 @@ class _ReceiptsAndPaymentsMovementReportResultsScreenState
       appBar: ReportAppBar(
         title: "receipts_and_payments_movement".tr(),
         subtitle: widget.filters?.period ?? _dateRange,
-        icon: Icons.compare_arrows,
+
         actions: [
           VouchersMovementActions(
             report: widget.reportData,
@@ -141,7 +141,7 @@ class _VouchersEmptyScaffold extends StatelessWidget {
       backgroundColor: AppColors.slateBg,
       appBar: ReportAppBar(
         title: "receipts_and_payments_movement".tr(),
-        icon: Icons.compare_arrows,
+
         actions: [actions],
       ),
       body: AppEmptyView(

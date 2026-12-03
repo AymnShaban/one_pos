@@ -27,7 +27,7 @@ class MainScreen extends StatefulWidget {
       ],
       child: const VoucherCreationScreen(),
     ),
-   // const EmployeeAffairsScreen(),
+    // const EmployeeAffairsScreen(),
     BlocProvider(
       create: (_) => getIt<SettingsBloc>(),
       child: const SettingsTab(),
@@ -113,6 +113,8 @@ class _BottomNavBar extends StatelessWidget {
 
   const _BottomNavBar({required this.currentIndex});
 
+  static const double _verticalPadding = 4;
+
   static const List<_NavItemData> _items = [
     _NavItemData(Icons.home_outlined, Icons.home_rounded, 'nav_home'),
     _NavItemData(Icons.sell_outlined, Icons.sell_rounded, 'home.pos'),
@@ -152,9 +154,11 @@ class _BottomNavBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: 4.w,
+            vertical: _verticalPadding,
+          ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(
               _items.length,
               (i) => _BottomNavItem(
@@ -190,17 +194,20 @@ class _BottomNavItem extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12.r),
         onTap: () => context.read<NavBloc>().add(ChangeNavTab(index)),
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 6.h),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: kMinInteractiveDimension,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 selected ? data.activeIcon : data.icon,
                 color: color,
-                size: 22.sp,
+                size: 22,
               ),
-              SizedBox(height: 4.h),
+              const SizedBox(height: 2),
               Text(
                 data.labelKey.tr(),
                 maxLines: 1,

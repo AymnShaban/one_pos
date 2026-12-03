@@ -14,11 +14,7 @@ class DailyOperationList extends StatelessWidget {
 
   static const int _maxVisibleBills = 5;
 
-  static String _today() {
-    final now = DateTime.now();
-    String two(int v) => v.toString().padLeft(2, '0');
-    return '${two(now.day)}/${two(now.month)}/${now.year}';
-  }
+  static String _today() => AppDateFormat.dmySlash(DateTime.now());
 
   @override
   Widget build(BuildContext context) {

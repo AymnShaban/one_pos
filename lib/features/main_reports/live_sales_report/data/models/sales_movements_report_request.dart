@@ -26,14 +26,9 @@ class SalesMovementsReportRequest extends Equatable {
   });
 
   Map<String, dynamic> toJson() {
-    String fmt(DateTime d) =>
-        '${d.year.toString().padLeft(4, '0')}-'
-        '${d.month.toString().padLeft(2, '0')}-'
-        '${d.day.toString().padLeft(2, '0')}';
-
     return {
-      'fromDate': fmt(fromDate),
-      'toDate': fmt(toDate),
+      'fromDate': AppDateFormat.ymdDash(fromDate),
+      'toDate': AppDateFormat.ymdDash(toDate),
       'selectedCompanyBranchDtos': branchIds
           .map((id) => id.toString())
           .toList(),

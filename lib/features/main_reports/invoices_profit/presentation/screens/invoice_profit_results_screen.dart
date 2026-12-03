@@ -24,10 +24,8 @@ class InvoiceProfitResultsScreen extends StatelessWidget {
     List<InvoiceProfitItem> invoices,
   ) {
     if (filters != null) {
-      String f(DateTime d) =>
-          '${d.day.toString().padLeft(2, '0')}/'
-          '${d.month.toString().padLeft(2, '0')}/${d.year}';
-      return '${f(filters.fromDate)} - ${f(filters.toDate)}';
+      return '${AppDateFormat.dmySlash(filters.fromDate)} - '
+          '${AppDateFormat.dmySlash(filters.toDate)}';
     }
     final dates = [
       for (final inv in invoices)
@@ -52,7 +50,7 @@ class InvoiceProfitResultsScreen extends StatelessWidget {
       appBar: ReportAppBar(
         title: "invoice_profits".tr(),
         subtitle: dateRange.isEmpty ? null : "${"from".tr()} $dateRange",
-        icon: Icons.receipt_long,
+
         accentColor: AppColors.orange,
         actions: [
           DocumentPrintActions(

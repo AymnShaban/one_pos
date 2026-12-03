@@ -154,7 +154,6 @@ class _ClientStatementFiltersScreenState
         appBar: ReportAppBar(
           title: 'client_statement'.tr(),
           subtitle: 'select_accounts_and_period'.tr(),
-          icon: Icons.account_balance_wallet,
         ),
         body: ReportLoadingBody<CustomerStatementReportBloc, _StatementState>(
           isLoading: _isLoading,

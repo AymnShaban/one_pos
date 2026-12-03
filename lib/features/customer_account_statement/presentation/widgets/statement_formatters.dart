@@ -1,13 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../core/utils/helper.dart';
+import '../../../../core/utils/number_format.dart';
 import '../../data/models/customer_account_response_model.dart';
 
 class StatementFormatters {
   const StatementFormatters._();
 
-  static final NumberFormat _currency = NumberFormat('#,##0.000', 'en_US');
-  static final DateFormat _date = DateFormat('dd/MM/yyyy');
   static final List<DateFormat> _parsers = [
     'dd / MM / yyyy',
     'dd/MM/yyyy',
@@ -17,9 +16,9 @@ class StatementFormatters {
     'yyyy-MM-ddTHH:mm:ss.SSS',
   ].map(DateFormat.new).toList(growable: false);
 
-  static String currency(double amount) => _currency.format(amount);
+  static String currency(double amount) => formatGrouped(amount);
 
-  static String date(DateTime date) => _date.format(date);
+  static String date(DateTime date) => AppDateFormat.localizedDmy(date);
 
   static double amount(String? value) => double.tryParse(value ?? '0') ?? 0.0;
 

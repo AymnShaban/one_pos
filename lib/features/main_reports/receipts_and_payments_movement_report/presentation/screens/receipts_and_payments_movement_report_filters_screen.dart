@@ -22,8 +22,6 @@ class VouchersBasicFiltersScreen extends StatefulWidget {
 
 class _VouchersBasicFiltersScreenState
     extends State<VouchersBasicFiltersScreen> {
-  static final DateFormat _apiDateFormat = DateFormat('yyyy-MM-dd', 'en_US');
-
   DateTime fromDate = ReportPeriod.yearToDateStart();
   DateTime toDate = ReportPeriod.yearToDateEnd();
   String exchangeRate = "1";
@@ -100,8 +98,8 @@ class _VouchersBasicFiltersScreenState
 
     final request = EtMovementReportRequestModel(
       request: EtMovementRequest(
-        startDate: _apiDateFormat.format(fromDate),
-        endDate: _apiDateFormat.format(toDate),
+        startDate: AppDateFormat.ymdDash(fromDate),
+        endDate: AppDateFormat.ymdDash(toDate),
         orderByCode: sortIndex == 1,
         isArabic: context.isArabic,
         costCenter: context
@@ -176,7 +174,6 @@ class _VouchersBasicFiltersScreenState
         appBar: ReportAppBar(
           title: "vouchers_movement".tr(),
           subtitle: "basic_filters".tr(),
-          icon: Icons.compare_arrows,
         ),
         body: ReportLoadingBody<VouchersBloc, VouchersState>(
           isLoading: _isLoading,

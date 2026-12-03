@@ -12,7 +12,6 @@ import 'package:one_pos/features/auth/data/models/activation_model.dart';
 import 'package:one_pos/features/auth/presentation/screens/activation_screen.dart';
 import 'package:one_pos/features/auth/presentation/widgets/activation_help_section.dart';
 import 'package:one_pos/features/auth/presentation/widgets/activation_method_card.dart';
-import 'package:one_pos/features/auth/presentation/widgets/nfc_activation_sheet.dart';
 import 'package:one_pos/core/errors/either.dart';
 import 'package:one_pos/core/errors/failure.dart';
 import 'package:one_pos/features/support/presentation/screens/faq_screen.dart';
@@ -73,10 +72,8 @@ void main() {
   const permissionChannel = MethodChannel(
     'flutter.baseflow.com/permissions/methods',
   );
-  const nfcChannel = MethodChannel('plugins.flutter.io/nfc_manager');
 
   bool cameraGranted = false;
-  bool nfcAvailable = false;
 
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
@@ -85,7 +82,6 @@ void main() {
 
   setUp(() {
     cameraGranted = false;
-    nfcAvailable = false;
 
     binding.defaultBinaryMessenger.setMockMethodCallHandler(permissionChannel, (
       call,
@@ -100,20 +96,6 @@ void main() {
           return null;
       }
     });
-
-    binding.defaultBinaryMessenger.setMockMethodCallHandler(nfcChannel, (
-      call,
-    ) async {
-      switch (call.method) {
-        case 'Nfc#isAvailable':
-          return nfcAvailable;
-        case 'Nfc#startSession':
-        case 'Nfc#stopSession':
-          return null;
-        default:
-          return null;
-      }
-    });
   });
 
   tearDown(() {
@@ -121,7 +103,6 @@ void main() {
       permissionChannel,
       null,
     );
-    binding.defaultBinaryMessenger.setMockMethodCallHandler(nfcChannel, null);
   });
 
   Future<ActivationBloc> pumpActivationScreen(
@@ -182,13 +163,13 @@ void main() {
       expect(find.byType(ElevatedButton), findsOneWidget);
     });
 
-    testWidgets('shows the Barcode and NFC options', (tester) async {
+    testWidgets('shows the Barcode option without NFC', (tester) async {
       await pumpActivationScreen(tester);
-      expect(find.byType(ActivationMethodCard), findsNWidgets(2));
+      expect(find.byType(ActivationMethodCard), findsOneWidget);
       expect(find.byIcon(Icons.qr_code_scanner_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.contactless_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.contactless_rounded), findsNothing);
       expect(find.text('Scan Barcode'), findsOneWidget);
-      expect(find.text('NFC Activation'), findsOneWidget);
+      expect(find.text('NFC Activation'), findsNothing);
     });
 
     testWidgets('renders in English (LTR) without exception', (tester) async {
@@ -351,59 +332,6 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.byType(ActivationScreen), findsOneWidget);
-    });
-  });
-
-  group('Activation screen – NFC', () {
-    testWidgets('tapping NFC opens the NFC sheet', (tester) async {
-      nfcAvailable = true;
-      await pumpActivationScreen(tester);
-
-      await tester.ensureVisible(find.byType(ActivationMethodCard).at(1));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(ActivationMethodCard).at(1));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(NfcActivationSheet), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('shows an unavailable message on unsupported/disabled NFC', (
-      tester,
-    ) async {
-      nfcAvailable = false;
-      await pumpActivationScreen(tester);
-
-      await tester.ensureVisible(find.byType(ActivationMethodCard).at(1));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(ActivationMethodCard).at(1));
-      await tester.pumpAndSettle();
-
-      expect(
-        find.text(
-          'NFC is not available. Make sure your device supports NFC and it is enabled.',
-        ),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('cancelling the NFC sheet cleans up without error', (
-      tester,
-    ) async {
-      nfcAvailable = true;
-      await pumpActivationScreen(tester);
-
-      await tester.ensureVisible(find.byType(ActivationMethodCard).at(1));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(ActivationMethodCard).at(1));
-      await tester.pumpAndSettle();
-      expect(find.byType(NfcActivationSheet), findsOneWidget);
-
-      await tester.tap(find.text('Cancel').last);
-      await tester.pumpAndSettle();
-
-      expect(find.byType(NfcActivationSheet), findsNothing);
-      expect(tester.takeException(), isNull);
     });
   });
 

@@ -1,9 +1,6 @@
 part of '../../../invoice_collection_imports.dart';
 
-String formatCollectionDate(DateTime date) =>
-    '${date.year}/'
-    '${date.month.toString().padLeft(2, '0')}/'
-    '${date.day.toString().padLeft(2, '0')}';
+String formatCollectionDate(DateTime date) => AppDateFormat.ymdSlash(date);
 
 class CollectionDateButton extends StatelessWidget {
   final String value;

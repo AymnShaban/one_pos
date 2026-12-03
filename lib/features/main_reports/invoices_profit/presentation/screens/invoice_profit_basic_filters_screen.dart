@@ -217,7 +217,7 @@ class _InvoiceProfitBasicFiltersScreenState
         appBar: ReportAppBar(
           title: "invoice_profits".tr(),
           subtitle: "basic_filters".tr(),
-          icon: Icons.receipt_long,
+
           accentColor: AppColors.orange,
         ),
         body: ReportLoadingBody<InvoiceProfitBloc, _ReportState>(

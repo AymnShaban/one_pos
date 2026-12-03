@@ -129,7 +129,7 @@ class _ExpenseAnalysisFiltersScreenState
         appBar: ReportAppBar(
           title: "expense_analysis".tr(),
           subtitle: "report_options".tr(),
-          icon: Icons.trending_down,
+
           accentColor: AppColors.red,
         ),
         body: ReportLoadingBody<ExpenseReportBloc, ExpenseReportState>(

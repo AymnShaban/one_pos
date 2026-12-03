@@ -115,7 +115,7 @@ void main() {
         'F',
       ], PastedCodeStatus.incomplete);
     });
-    test('barcode/NFC parser is unchanged', () {
+    test('barcode parser is unchanged', () {
       expect(parseActivationCode('7283 9d98 f38d 43sa'), '7283-9D98-F38D-43SA');
       expect(parseActivationCode('123'), isNull);
     });

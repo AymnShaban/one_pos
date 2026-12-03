@@ -17,7 +17,6 @@ class _VoucherMovementCardState extends State<VoucherMovementCard> {
   @override
   Widget build(BuildContext context) {
     final item = widget.item;
-    final dateFormat = DateFormat('dd/MM/yyyy');
 
     return Container(
       margin: EdgeInsets.only(top: 10.h),
@@ -34,29 +33,29 @@ class _VoucherMovementCardState extends State<VoucherMovementCard> {
             child: VoucherMovementCardHeader(
               item: item,
               isOpen: _open,
-              formattedDate: dateFormat.format(item.etDate),
+              formattedDate: AppDateFormat.localizedDmy(item.etDate),
             ),
           ),
           ReportExpandableDetails(
             isOpen: _open,
-            children: _open ? _buildDetails(item, dateFormat) : const [],
+            children: _open ? _buildDetails(item) : const [],
           ),
         ],
       ),
     );
   }
 
-  List<Widget> _buildDetails(EtMovementItem item, DateFormat dateFormat) {
+  List<Widget> _buildDetails(EtMovementItem item) {
     bool has(String? v) => v != null && v.isNotEmpty;
     return [
       _row("voucher_type", item.typeName(context.isArabic)),
       _row("voucher_number", item.etNumber.toString()),
-      _row("date", dateFormat.format(item.etDate)),
+      _row("date", AppDateFormat.localizedDmy(item.etDate)),
       _row("account", item.acName),
       _row("balance", formatNumber(item.balance, decimals: 3)),
       if (has(item.chkNum)) _row("check_number", item.chkNum!),
       if (item.chkDate != null)
-        _row("due_date", dateFormat.format(item.chkDate!)),
+        _row("due_date", AppDateFormat.localizedDmy(item.chkDate!)),
       if (has(item.empName)) _row("rep_name", item.empName!),
       if (has(item.receivedFrom)) _row("received_from", item.receivedFrom!),
       if (has(item.deliveredTo)) _row("delivered_to", item.deliveredTo!),

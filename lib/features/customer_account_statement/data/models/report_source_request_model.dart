@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:one_pos/core/utils/app_date_format.dart';
 
 import '../../../../core/network/config/network_config.dart';
 import 'customer_statement_request_data.dart';
@@ -32,8 +32,6 @@ class ReportSourceModel {
 }
 
 class CustomerStatementRequestModel {
-  static final DateFormat _apiDate = DateFormat('yyyy-MM-dd', 'en_US');
-
   final CustomerStatementRequestData? request;
   final List<ReportSourceModel>? selectedReportSources;
 
@@ -78,8 +76,8 @@ class CustomerStatementRequestModel {
         selectedToAccountDto: toAccountId,
         selectedCurrencyDto: currencyId ?? '1',
         currencyRate: '1',
-        fromDate: _apiDate.format(fromDate),
-        toDate: _apiDate.format(toDate),
+        fromDate: AppDateFormat.ymdDash(fromDate),
+        toDate: AppDateFormat.ymdDash(toDate),
         selectedCostCenterDto: '',
         selectedCmbBranchDto: '',
         txtContain: '',

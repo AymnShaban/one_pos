@@ -4,7 +4,7 @@ class SettingsAppFooter extends StatelessWidget {
   final String version;
   const SettingsAppFooter({super.key, required this.version});
 
-  static const String productName = 'TheOne POS';
+  static const String productName = 'TheOne AI';
 
   @override
   Widget build(BuildContext context) {

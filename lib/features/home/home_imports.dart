@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import '../../core/responsive/capped_screen_size.dart';
 import '../../core/utils/money_format.dart' show formatAmount, ltrIsolate;
+import '../../core/theme/app_system_ui.dart';
+import 'package:flutter/services.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';

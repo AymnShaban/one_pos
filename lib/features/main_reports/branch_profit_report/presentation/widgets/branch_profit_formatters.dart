@@ -1,12 +1,9 @@
-import 'package:easy_localization/easy_localization.dart';
+import '../../../../../core/utils/number_format.dart';
 
 abstract final class BranchProfitFormatters {
-  static final NumberFormat _currency = NumberFormat('#,##0.000', 'en_US');
-  static final NumberFormat _whole = NumberFormat('#,##0', 'en_US');
+  static String currency(double amount) => formatGrouped(amount);
 
-  static String currency(double amount) => _currency.format(amount);
-
-  static String whole(double amount) => _whole.format(amount);
+  static String whole(double amount) => formatGrouped(amount, decimals: 0);
 
   static String compact(double amount) {
     if (amount >= 1000) {

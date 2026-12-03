@@ -49,7 +49,6 @@ void main() {
         appBar: ReportAppBar(
           title: 'Account Statement',
           subtitle: 'Select accounts',
-          icon: Icons.account_balance_wallet,
         ),
       ),
     );
@@ -73,7 +72,7 @@ void main() {
         builder: (context) => Scaffold(
           appBar: ReportAppBar(
             title: 'Advanced',
-            icon: Icons.tune,
+
             onBack: () => Navigator.of(context).pop('applied'),
           ),
         ),
@@ -90,15 +89,12 @@ void main() {
   testWidgets('a blank subtitle is dropped and the bar is compact', (
     tester,
   ) async {
-    const bar = ReportAppBar(title: 'Report', subtitle: '  ', icon: Icons.tune);
+    const bar = ReportAppBar(title: 'Report', subtitle: '  ');
     await tester.pumpWidget(host(const Scaffold(appBar: bar)));
 
     expect(
       bar.preferredSize.height,
-      const ReportAppBar(
-        title: 'Report',
-        icon: Icons.tune,
-      ).preferredSize.height,
+      const ReportAppBar(title: 'Report').preferredSize.height,
     );
     expect(find.text('  '), findsNothing);
   });
@@ -117,7 +113,6 @@ void main() {
           appBar: ReportAppBar(
             title: 'Account Statement',
             subtitle: 'A long customer account name ' * 3,
-            icon: Icons.account_balance_wallet,
           ),
         ),
       ),

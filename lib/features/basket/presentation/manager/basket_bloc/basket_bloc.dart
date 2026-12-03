@@ -16,6 +16,7 @@ class BasketBloc extends Bloc<BasketEvent, BaseState<ItemModel>> {
        super(const BaseState<ItemModel>()) {
     on<FetchBasketItems>(_onFetchBasketItems, transformer: restartable());
     on<DeleteBasketItem>(_onDeleteBasketItem);
+    on<RemoveBasketLine>(_onRemoveBasketLine);
     on<ClearBasket>(_onClearBasket);
     on<EditBasketItem>(_onEditBasketItem);
   }
@@ -152,6 +153,56 @@ class BasketBloc extends Bloc<BasketEvent, BaseState<ItemModel>> {
           }
         }
       },
+    );
+  }
+
+  Future<void> _onRemoveBasketLine(
+    RemoveBasketLine event,
+    Emitter<BaseState<ItemModel>> emit,
+  ) async {
+    bool sameLine(ItemModel it) =>
+        it.productId == event.item.productId &&
+        it.barCode == event.item.barCode &&
+        (it.unitValue ?? 1) == (event.item.unitValue ?? 1);
+
+    final index = state.items.indexWhere(sameLine);
+    if (index < 0) return;
+    final removed = state.items[index];
+    final metadata = {
+      'action': 'remove_line',
+      'productId': event.item.productId,
+    };
+    emit(
+      state.copyWith(
+        status: Status.success,
+        items: state.items.where((it) => !sameLine(it)).toList(),
+        metadata: metadata,
+      ),
+    );
+
+    final result = await _deleteBasketDataSource.removeBasketLine(removed);
+
+    result.fold(
+      (failure) {
+        final restored = state.items.where((it) => !sameLine(it)).toList();
+        restored.insert(index.clamp(0, restored.length), removed);
+        emit(
+          state.copyWith(
+            status: Status.failure,
+            failure: failure,
+            errorMessage: failure.message,
+            items: restored,
+            metadata: metadata,
+          ),
+        );
+      },
+      (_) => emit(
+        state.copyWith(
+          status: Status.success,
+          items: state.items.where((it) => !sameLine(it)).toList(),
+          metadata: metadata,
+        ),
+      ),
     );
   }
 

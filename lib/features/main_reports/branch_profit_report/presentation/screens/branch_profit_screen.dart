@@ -155,7 +155,6 @@ class _BranchProfitFiltersScreenState extends State<BranchProfitFiltersScreen> {
         appBar: ReportAppBar(
           title: 'home.branch_profit'.tr(),
           subtitle: 'home.branch_profit_subtitle'.tr(),
-          icon: Icons.account_balance_wallet,
         ),
         body: ReportLoadingBody<BranchProfitBloc, _ReportState>(
           isLoading: _isLoading,

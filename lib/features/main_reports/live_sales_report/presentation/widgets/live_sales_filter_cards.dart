@@ -2,11 +2,6 @@ part of '../../live_sales_report_imports.dart';
 
 enum _OptionKind { branchCurrency, weight }
 
-String _formatDate(DateTime value) =>
-    '${value.year}/'
-    '${value.month.toString().padLeft(2, '0')}/'
-    '${value.day.toString().padLeft(2, '0')}';
-
 class _OptionsCard extends StatelessWidget {
   final bool showInBranchCurrency;
   final bool showWeight;
@@ -73,7 +68,7 @@ class _DateRangeCard extends StatelessWidget {
             onToChanged: onToPicked,
             fromLabel: 'live_sales_report.from_date'.tr(),
             toLabel: 'live_sales_report.to_date'.tr(),
-            formatter: _formatDate,
+            formatter: AppDateFormat.ymdSlash,
           ),
           SizedBox(height: 12.h),
           SizedBox(

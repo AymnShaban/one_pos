@@ -7,6 +7,7 @@ abstract interface class DeleteBasketDataSource {
     num? unitValue,
     bool matchUnit = false,
   });
+  Future<Either<Failure, void>> removeBasketLine(ItemModel item);
   Future<Either<Failure, void>> clearBasket();
 }
 
@@ -29,6 +30,16 @@ class DeleteBasketDataSourceImpl implements DeleteBasketDataSource {
         unitValue: unitValue,
         matchUnit: matchUnit,
       );
+      return const Right(null);
+    } catch (e) {
+      return Left(CacheFailure(message: DioFailureMapper.unexpectedMessage()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> removeBasketLine(ItemModel item) async {
+    try {
+      await _basketCache.setBasketItemQuantity(item, 0);
       return const Right(null);
     } catch (e) {
       return Left(CacheFailure(message: DioFailureMapper.unexpectedMessage()));

@@ -67,17 +67,9 @@ class ReceiptRenderMapper {
     return (name ?? '').trim();
   }
 
-  static String _formatDate(DateTime? date) {
-    if (date == null) return '';
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${two(date.day)}/${two(date.month)}/${date.year}';
-  }
+  static String _formatDate(DateTime? date) =>
+      date == null ? '' : AppDateFormat.dmySlash(date);
 
-  static String _formatDateTime(DateTime? date) {
-    if (date == null) return '';
-    String two(int n) => n.toString().padLeft(2, '0');
-    final d = '${date.year}/${two(date.month)}/${two(date.day)}';
-    final t = '${two(date.hour)}:${two(date.minute)}';
-    return '$d  $t';
-  }
+  static String _formatDateTime(DateTime? date) =>
+      date == null ? '' : AppDateFormat.ymdSlashWithTime(date);
 }

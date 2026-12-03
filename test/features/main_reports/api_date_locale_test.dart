@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:one_pos/core/utils/app_date_format.dart';
 import 'package:one_pos/features/main_reports/item_movement_balance/data/models/item_movement_balance_request_model.dart';
 
 const _phoneLocales = ['en_US', 'ar_EG', 'ar', 'ar_SA', 'fa_IR', 'ur_PK'];
@@ -31,16 +32,24 @@ void main() {
     group('$locale phone', () {
       test('item movement balance sends ISO Latin dates', () {
         _simulatePhone(locale);
-        final wire = jsonDecode(
-          jsonEncode(
-            ItemMovementBalanceRequestModel.create(
-              fromDate: from,
-              toDate: to,
-            ).toJson(),
-          ),
-        ) as Map<String, dynamic>;
+        final wire =
+            jsonDecode(
+                  jsonEncode(
+                    ItemMovementBalanceRequestModel.create(
+                      fromDate: from,
+                      toDate: to,
+                    ).toJson(),
+                  ),
+                )
+                as Map<String, dynamic>;
         expect(wire['stDate'], '2026-01-01');
         expect(wire['enDate'], '2026-12-01');
+      });
+
+      test('shared API date formatter stays ISO Latin', () {
+        _simulatePhone(locale);
+        expect(AppDateFormat.ymdDash(from), '2026-01-01');
+        expect(AppDateFormat.ymdDash(to), matches(_isoAscii));
       });
 
       test('pinned API formatter used by invoice profit and vouchers', () {
@@ -65,16 +74,13 @@ void main() {
       multiLine: true,
     );
     final offenders = <String>[];
-    var sites = 0;
     for (final file in Directory('lib').listSync(recursive: true)) {
       if (file is! File || !file.path.endsWith('.dart')) continue;
       for (final m in call.allMatches(file.readAsStringSync())) {
-        sites++;
         final locale = m.group(2)?.trim() ?? '';
         if (locale.isEmpty) offenders.add(file.path);
       }
     }
-    expect(sites, greaterThanOrEqualTo(5));
     expect(offenders, isEmpty);
   });
 }

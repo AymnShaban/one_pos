@@ -163,7 +163,6 @@ class _ItemProfitFiltersScreenState extends State<ItemProfitFiltersScreen> {
         appBar: ReportAppBar(
           title: "item_profit_report".tr(),
           subtitle: "query_options".tr(),
-          icon: Icons.inventory_2,
         ),
         body: ReportLoadingBody<ItemProfitBloc, _ReportState>(
           isLoading: _isLoading,

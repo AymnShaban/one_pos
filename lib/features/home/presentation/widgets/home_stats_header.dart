@@ -8,7 +8,10 @@ class HomeStatsHeaderSection extends StatelessWidget {
     return BlocSelector<HomeBloc, BaseState<HomeStatsModel>, HomeStatsModel>(
       selector: (state) =>
           state.items.isEmpty ? const HomeStatsModel() : state.items.first,
-      builder: (context, stats) => HomeStatsHeader(stats: stats),
+      builder: (context, stats) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: AppSystemUi.onBrand,
+        child: HomeStatsHeader(stats: stats),
+      ),
     );
   }
 }

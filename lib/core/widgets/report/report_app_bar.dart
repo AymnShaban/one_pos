@@ -5,7 +5,7 @@ class ReportAppBar extends StatelessWidget implements PreferredSizeWidget {
   const ReportAppBar({
     super.key,
     required this.title,
-    required this.icon,
+
     this.subtitle,
     this.accentColor = AppColors.blue,
     this.onBack,
@@ -14,7 +14,7 @@ class ReportAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   final String title;
   final String? subtitle;
-  final IconData icon;
+
   final Color accentColor;
   final VoidCallback? onBack;
   final List<Widget> actions;
@@ -31,7 +31,7 @@ class ReportAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: title,
       subtitle: _subtitle,
       onBack: onBack ?? () => Navigator.of(context).maybePop(),
-      accentIcon: AppBarAccentIcon(icon: icon, color: accentColor),
+
       actions: actions,
     );
   }

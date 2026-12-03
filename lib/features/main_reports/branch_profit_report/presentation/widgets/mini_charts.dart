@@ -1,8 +1,8 @@
 import '../../../../../core/theme/app_typography.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:fl_chart/fl_chart.dart';
 
 import '../../../../../core/utils/helper.dart';
+import '../../../../../core/utils/number_format.dart';
 
 class DonutChartMini extends StatelessWidget {
   final List<double> values;
@@ -142,7 +142,7 @@ class BarChartMini extends StatelessWidget {
               getTooltipColor: (group) => Colors.white,
               getTooltipItem: (group, groupIndex, rod, rodIndex) {
                 return BarTooltipItem(
-                  '${labels[group.x.toInt()]}\n${NumberFormat('#,##0.000', 'en_US').format(rod.toY)}',
+                  '${labels[group.x.toInt()]}\n${formatGrouped(rod.toY)}',
                   TextStyle(
                     fontFamily: AppTypography.fontFamily,
                     color: const Color(0xFF1F2A3C),
@@ -171,7 +171,7 @@ class BarChartMini extends StatelessWidget {
                   return Padding(
                     padding: EdgeInsetsDirectional.only(start: 4.w),
                     child: Text(
-                      NumberFormat('#,##0', 'en_US').format(value),
+                      formatGrouped(value, decimals: 0),
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w700,

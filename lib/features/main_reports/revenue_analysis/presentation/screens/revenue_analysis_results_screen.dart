@@ -69,7 +69,7 @@ class _RevenueAnalysisResultsScreenState
       appBar: ReportAppBar(
         title: "revenue_analysis_monthly".tr(),
         subtitle: _dateRange,
-        icon: Icons.show_chart,
+
         accentColor: AppColors.teal,
         actions: [
           DocumentPrintActions(

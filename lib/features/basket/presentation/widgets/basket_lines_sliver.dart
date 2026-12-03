@@ -30,8 +30,11 @@ class BasketLinesSliver extends StatelessWidget {
             _box(const BasketTableHeader()),
             SliverList.builder(
               itemCount: items.length,
-              itemBuilder: (context, index) =>
-                  ProductBasketItem(item: items[index], bloc: bloc),
+              itemBuilder: (context, index) => ProductBasketItem(
+                key: ProductBasketItem.lineKey(items[index]),
+                item: items[index],
+                bloc: bloc,
+              ),
             ),
           ],
         );

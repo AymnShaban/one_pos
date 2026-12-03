@@ -12,8 +12,6 @@ class TopSellingItemTile extends StatelessWidget {
     required this.maxQty,
   });
 
-  static final NumberFormat _revenueFormat = NumberFormat('#,##0.000', 'en_US');
-
   static const List<(Color, Color)> _podium = [
     (Color(0xFFFFF4C2), Color(0xFF9A6A00)),
     (Color(0xFFEEF0F4), Color(0xFF64748B)),
@@ -85,7 +83,7 @@ class TopSellingItemTile extends StatelessWidget {
           SizedBox(width: 14.w),
           _TopSellingFigures(
             qty: item.totalQty.toStringAsFixed(0),
-            revenue: _revenueFormat.format(item.totalRevenue),
+            revenue: formatGrouped(item.totalRevenue),
           ),
         ],
       ),

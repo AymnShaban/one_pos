@@ -124,7 +124,7 @@ class _InvoiceProfitAdvancedFiltersScreenState
       appBar: ReportAppBar(
         title: "advanced_filter".tr(),
         subtitle: "report_options_and_views".tr(),
-        icon: Icons.receipt_long,
+
         accentColor: AppColors.orange,
         onBack: _returnResult,
       ),

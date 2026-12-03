@@ -157,7 +157,7 @@ class _LiveSalesReportViewState extends State<_LiveSalesReportView> {
       appBar: ReportAppBar(
         title: 'live_sales_report.title'.tr(),
         subtitle: 'home.live_sales_subtitle'.tr(),
-        icon: Icons.point_of_sale,
+
         accentColor: AppColors.red,
       ),
       body: SingleChildScrollView(

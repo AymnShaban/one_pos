@@ -57,7 +57,7 @@ class _ItemMovementDetailsScreenState extends State<ItemMovementDetailsScreen> {
       appBar: ReportAppBar(
         title: 'item_movement_report'.tr(),
         subtitle: dateRange,
-        icon: Icons.inventory_2,
+
         actions: [
           DocumentPrintActions(
             autoPrint: widget.autoPrint,

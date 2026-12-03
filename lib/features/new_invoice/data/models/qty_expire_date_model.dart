@@ -36,8 +36,7 @@ class QtyExpireDateModel extends Equatable {
   String get formattedExpireDate {
     if (expireDate.isEmpty) return '';
     try {
-      final d = DateTime.parse(expireDate);
-      return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+      return AppDateFormat.ymdDash(DateTime.parse(expireDate));
     } catch (_) {
       return expireDate;
     }

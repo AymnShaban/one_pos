@@ -52,7 +52,7 @@ class _BranchProfitResultsScreenState extends State<BranchProfitResultsScreen> {
       appBar: ReportAppBar(
         title: 'branch_profit.title'.tr(),
         subtitle: 'branch_profit.subtitle'.tr(),
-        icon: Icons.account_balance_wallet,
+
         actions: [
           DocumentPrintActions(
             autoPrint: widget.autoPrint,

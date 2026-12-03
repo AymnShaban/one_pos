@@ -26,7 +26,7 @@ class TopSellingItemModel extends Equatable {
   }
 
   String getFormattedRevenue() {
-    return NumberFormat('#,##0.000', 'en_US').format(totalRevenue);
+    return formatGrouped(totalRevenue);
   }
 
   @override

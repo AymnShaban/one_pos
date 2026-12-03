@@ -8,11 +8,6 @@
          taps the microphone in the assistant chat. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-    <!-- NFC activation-card reading (nfc_manager). Marked not-required so the
-         app still installs on devices without NFC; availability is checked at
-         runtime before starting a session. -->
-    <uses-permission android:name="android.permission.NFC" />
-    <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" tools:replace="android:required" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />

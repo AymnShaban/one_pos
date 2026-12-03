@@ -28,6 +28,15 @@ class DeleteBasketItem extends BasketEvent {
   List<Object?> get props => [productId, productBarcode, unitValue, matchUnit];
 }
 
+class RemoveBasketLine extends BasketEvent {
+  final ItemModel item;
+
+  const RemoveBasketLine(this.item);
+
+  @override
+  List<Object?> get props => [item];
+}
+
 class ClearBasket extends BasketEvent {
   const ClearBasket();
 

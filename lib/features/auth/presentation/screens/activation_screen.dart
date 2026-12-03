@@ -16,7 +16,6 @@ import '../widgets/activation/auth_or_divider.dart';
 import '../widgets/activation_help_section.dart';
 import '../widgets/activation_instructions_card.dart';
 import '../widgets/auth_ui/auth_ui.dart';
-import '../widgets/nfc_activation_sheet.dart';
 import 'login_screen.dart';
 
 class ActivationScreen extends StatelessWidget {
@@ -27,12 +26,6 @@ class ActivationScreen extends StatelessWidget {
       context,
       onBarcodeScanned: (raw) => _applyScannedCode(context, raw),
     );
-  }
-
-  static Future<void> _activateWithNfc(BuildContext context) async {
-    final code = await NfcActivationSheet.show(context);
-    if (!context.mounted || code == null) return;
-    _applyCode(context, code);
   }
 
   static void _applyScannedCode(BuildContext context, String raw) {
@@ -151,10 +144,7 @@ class ActivationScreen extends StatelessWidget {
             const SizedBox(height: 8),
             AuthOrDivider(label: 'auth.or_activate_using'.tr()),
             const SizedBox(height: 14),
-            ActivationMethodsRow(
-              onScanBarcode: () => _scanBarcode(context),
-              onNfc: () => _activateWithNfc(context),
-            ),
+            ActivationMethodsRow(onScanBarcode: () => _scanBarcode(context)),
           ],
           footer: const ActivationHelpSection(),
         ),

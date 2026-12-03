@@ -74,7 +74,7 @@ class _ClientStatementResultsScreenState
       appBar: ReportAppBar(
         title: 'client_statement'.tr(),
         subtitle: statementAccountName(_account, context.isArabic),
-        icon: Icons.account_balance_wallet,
+
         actions: [
           DocumentPrintActions(
             autoPrint: widget.autoPrint,

@@ -33,6 +33,10 @@ class _NoDelete implements DeleteBasketDataSource {
   }) async => const Right(null);
 
   @override
+  Future<Either<Failure, void>> removeBasketLine(ItemModel item) async =>
+      const Right(null);
+
+  @override
   Future<Either<Failure, void>> clearBasket() async => const Right(null);
 }
 

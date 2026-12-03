@@ -6,12 +6,17 @@ class ProductBasketItem extends StatefulWidget {
 
   const ProductBasketItem({super.key, required this.item, required this.bloc});
 
+  static Key lineKey(ItemModel item) => ValueKey<String>(
+    'basket_line_${item.productId}_${item.barCode}_${item.unitValue ?? 1}',
+  );
+
   @override
   State<ProductBasketItem> createState() => _ProductBasketItemState();
 }
 
 class _ProductBasketItemState extends State<ProductBasketItem> {
   bool _isProcessing = false;
+  bool _dismissed = false;
 
   Future<void> _showQuantityDialog({required bool isFromDecrement}) async {
     final title = isFromDecrement
@@ -57,35 +62,16 @@ class _ProductBasketItemState extends State<ProductBasketItem> {
     context.read<BasketBloc>().add(const FetchBasketItems());
   }
 
-  Future<void> _deleteAllQuantity() async {
-    final customerModel = getIt<IUserCache>().getUserModel();
-    if (customerModel == null) return;
-
-    if (_isProcessing) return;
-    setState(() => _isProcessing = true);
-
-    _submitQuantity(customerModel.id, 0);
+  Future<bool> _confirmDismiss(DismissDirection direction) async {
+    if (_isProcessing || _dismissed) return false;
+    final confirmed = await BasketDeleteDialog.show(context);
+    return confirmed == true && mounted && !_dismissed;
   }
 
-  void _refreshBasket() {
-    if (mounted) context.read<BasketBloc>().add(const FetchBasketItems());
-  }
-
-  Future<void> _onDismissed(DismissDirection direction) async {
-    if (direction != DismissDirection.endToStart &&
-        direction != DismissDirection.startToEnd) {
-      return;
-    }
-    final confirmed = await BasketDeleteDialog.show(
-      context,
-      onCancel: _refreshBasket,
-    );
-
-    if (confirmed == true) {
-      await _deleteAllQuantity();
-    } else {
-      _refreshBasket();
-    }
+  void _onDismissed(DismissDirection direction) {
+    if (_dismissed) return;
+    _dismissed = true;
+    widget.bloc.add(RemoveBasketLine(widget.item));
   }
 
   void _stopProcessing(BuildContext context, Status status) {
@@ -101,6 +87,7 @@ class _ProductBasketItemState extends State<ProductBasketItem> {
 
   @override
   Widget build(BuildContext context) {
+    if (_dismissed) return const SizedBox.shrink();
     final isAr = context.isArabic;
     final item = widget.item;
     final editor = BasketLineEditor(item);
@@ -116,7 +103,9 @@ class _ProductBasketItemState extends State<ProductBasketItem> {
         ),
       ],
       child: Dismissible(
-        key: ValueKey(item.productId),
+        key: ProductBasketItem.lineKey(item),
+        direction: DismissDirection.horizontal,
+        confirmDismiss: _confirmDismiss,
         onDismissed: _onDismissed,
         child: InkWell(
           onTap: _isProcessing

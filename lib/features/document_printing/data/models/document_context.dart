@@ -42,8 +42,7 @@ class DocumentContext {
 
   String get generatedAtText =>
       '${DocumentDates.day(generatedAt)}  '
-      '${DocumentDates.two(generatedAt.hour)}:'
-      '${DocumentDates.two(generatedAt.minute)}';
+      '${AppDateFormat.hourMinute(generatedAt)}';
 
   static DocumentContext load(
     ReceiptTemplateStore store, {
@@ -77,9 +76,7 @@ class DocumentContext {
 class DocumentDates {
   const DocumentDates._();
 
-  static String two(int v) => v.toString().padLeft(2, '0');
-
-  static String day(DateTime d) => '${two(d.day)}-${two(d.month)}-${d.year}';
+  static String day(DateTime d) => AppDateFormat.dmyDash(d);
 
   static final String _lri = String.fromCharCode(0x2066);
 

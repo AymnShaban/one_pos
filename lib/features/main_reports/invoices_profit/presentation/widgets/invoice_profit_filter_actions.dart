@@ -4,8 +4,6 @@ import '../../invoice_profit_imports.dart';
 import 'invoice_profit_advanced_options.dart';
 import '../../../../../core/localization/app_languages.dart';
 
-final DateFormat _apiDateFormat = DateFormat('yyyy-MM-dd', 'en_US');
-
 BillRevenueRequestModel buildInvoiceProfitRequest(
   BuildContext context, {
   required DateTime fromDate,
@@ -29,8 +27,8 @@ BillRevenueRequestModel buildInvoiceProfitRequest(
   final payWaysState = context.read<PayWaysBloc>().state;
 
   return BillRevenueRequestModel(
-    startDate: _apiDateFormat.format(fromDate),
-    endDate: _apiDateFormat.format(toDate),
+    startDate: AppDateFormat.ymdDash(fromDate),
+    endDate: AppDateFormat.ymdDash(toDate),
     mode: options.apiMode,
     groupBy: options.apiGroupBy,
     orderBy: options.apiOrderBy,

@@ -1,3 +1,4 @@
+import 'package:one_pos/core/utils/app_date_format.dart';
 import '../../../../core/errors/either.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/utils/money_format.dart';
@@ -36,13 +37,9 @@ class ToolSupport {
     return '•••• ${digits.substring(digits.length - 3)}';
   }
 
-  static String ymd(DateTime d) =>
-      '${d.year.toString().padLeft(4, '0')}-${_two(d.month)}-${_two(d.day)}';
+  static String ymd(DateTime d) => AppDateFormat.ymdDash(d);
 
-  static String displayDate(DateTime d) =>
-      '${_two(d.day)}/${_two(d.month)}/${d.year}';
-
-  static String _two(int n) => n.toString().padLeft(2, '0');
+  static String displayDate(DateTime d) => AppDateFormat.dmySlash(d);
 
   static const String datePattern = r'^\d{4}-\d{2}-\d{2}$';
 

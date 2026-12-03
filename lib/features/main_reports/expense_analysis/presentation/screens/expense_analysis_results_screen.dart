@@ -75,7 +75,7 @@ class _ExpenseAnalysisResultsScreenState
       appBar: ReportAppBar(
         title: "expense_analysis_monthly".tr(),
         subtitle: _dateRange,
-        icon: Icons.trending_down,
+
         accentColor: AppColors.red,
         actions: [
           DocumentPrintActions(

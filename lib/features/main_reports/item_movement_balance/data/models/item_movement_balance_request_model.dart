@@ -1,8 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:one_pos/core/utils/app_date_format.dart';
 
 class ItemMovementBalanceRequestModel {
-  static final DateFormat _apiDate = DateFormat('yyyy-MM-dd', 'en_US');
-
   final bool arabic;
   final String stDate;
   final String enDate;
@@ -71,8 +69,8 @@ class ItemMovementBalanceRequestModel {
   }) {
     return ItemMovementBalanceRequestModel(
       arabic: arabic,
-      stDate: _apiDate.format(fromDate),
-      enDate: _apiDate.format(toDate),
+      stDate: AppDateFormat.ymdDash(fromDate),
+      enDate: AppDateFormat.ymdDash(toDate),
       materialId: materialId,
       groupId: groupId,
       storeId: storeId,

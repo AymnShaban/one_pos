@@ -30,9 +30,9 @@ class DocumentPrintJob {
   Widget build() => builder(context);
 
   static String fileNameFor(PrintableDocumentType type, DateTime at) {
-    String two(int v) => v.toString().padLeft(2, '0');
     final stamp =
-        '${at.year}${two(at.month)}${two(at.day)}_${two(at.hour)}${two(at.minute)}';
+        '${at.year}${AppDateFormat.twoDigits(at.month)}${AppDateFormat.twoDigits(at.day)}'
+        '_${AppDateFormat.twoDigits(at.hour)}${AppDateFormat.twoDigits(at.minute)}';
     return '${type.key}_$stamp';
   }
 }

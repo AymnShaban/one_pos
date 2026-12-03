@@ -155,7 +155,6 @@ class _ItemMovementBalanceFiltersScreenState
         appBar: ReportAppBar(
           title: 'item_movement_balance_report'.tr(),
           subtitle: 'select_filters_for_report'.tr(),
-          icon: Icons.inventory,
         ),
         body: ReportLoadingBody<ItemMovementBalanceBloc, _ReportState>(
           isLoading: _isLoading,

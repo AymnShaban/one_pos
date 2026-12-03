@@ -1,3 +1,4 @@
+import 'package:one_pos/core/utils/app_date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -72,14 +73,10 @@ class QuickReplyBar extends StatelessWidget {
       lastDate: today,
     );
     if (to == null) return;
-    String ymd(DateTime d) =>
-        '${d.year.toString().padLeft(4, '0')}-'
-        '${d.month.toString().padLeft(2, '0')}-'
-        '${d.day.toString().padLeft(2, '0')}';
     onSend(
       ChatUi.tr('ai_assistant.qr_custom_value', {
-        'from': ymd(from),
-        'to': ymd(to),
+        'from': AppDateFormat.ymdDash(from),
+        'to': AppDateFormat.ymdDash(to),
       }),
     );
   }

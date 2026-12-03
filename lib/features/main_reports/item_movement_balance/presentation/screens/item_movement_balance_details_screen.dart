@@ -57,7 +57,7 @@ class _ItemMovementBalanceDetailsScreenState
       appBar: ReportAppBar(
         title: 'item_movement_balance_report'.tr(),
         subtitle: dateRange,
-        icon: Icons.inventory,
+
         actions: [
           DocumentPrintActions(
             autoPrint: widget.autoPrint,

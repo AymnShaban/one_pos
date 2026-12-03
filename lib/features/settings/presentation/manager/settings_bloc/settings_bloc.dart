@@ -60,9 +60,7 @@ class SettingsBloc extends Bloc<SettingsEvent, BaseState<UserSettingsModel>> {
       final iat = map['iat'];
       if (iat is! int) return '';
       final dt = DateTime.fromMillisecondsSinceEpoch(iat * 1000).toLocal();
-      String two(int v) => v.toString().padLeft(2, '0');
-      return '${dt.year}/${two(dt.month)}/${two(dt.day)}  '
-          '${two(dt.hour)}:${two(dt.minute)}';
+      return AppDateFormat.ymdSlashWithTime(dt);
     } catch (_) {
       return '';
     }

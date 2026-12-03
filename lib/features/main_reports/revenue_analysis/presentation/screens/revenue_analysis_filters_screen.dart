@@ -139,7 +139,7 @@ class _RevenueAnalysisFiltersScreenState
         appBar: ReportAppBar(
           title: "revenue_analysis".tr(),
           subtitle: "report_options".tr(),
-          icon: Icons.show_chart,
+
           accentColor: AppColors.teal,
         ),
         body: ReportLoadingBody<RevenueReportBloc, RevenueReportState>(

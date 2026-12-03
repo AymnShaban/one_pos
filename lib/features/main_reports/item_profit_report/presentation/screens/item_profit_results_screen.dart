@@ -45,19 +45,11 @@ class _ItemProfitResultsScreenState extends State<ItemProfitResultsScreen> {
     for (final branch in data.branchGroups) ...branch.bills,
   ];
 
-  static String _formatDate(String value) {
-    final date = DateTime.tryParse(value);
-    if (date == null) return value;
-    return "${date.year.toString().padLeft(4, '0')}/"
-        "${date.month.toString().padLeft(2, '0')}/"
-        "${date.day.toString().padLeft(2, '0')}";
-  }
-
   @override
   Widget build(BuildContext context) {
     final data = widget.reportData;
     final dateRange =
-        "${_formatDate(data.startDate)} ${'to'.tr()} ${_formatDate(data.endDate)}";
+        "${AppDateFormat.ymdSlashFromString(data.startDate)} ${'to'.tr()} ${AppDateFormat.ymdSlashFromString(data.endDate)}";
     final billsCount = "${_bills.length} ${'bills'.tr()}";
 
     return Scaffold(
@@ -65,7 +57,7 @@ class _ItemProfitResultsScreenState extends State<ItemProfitResultsScreen> {
       appBar: ReportAppBar(
         title: "item_profit_results".tr(),
         subtitle: dateRange,
-        icon: Icons.inventory_2,
+
         actions: [
           DocumentPrintActions(
             autoPrint: widget.autoPrint,
